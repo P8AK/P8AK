@@ -130,7 +130,7 @@ footer{background:var(--acc);padding:24px max(5vw,20px);font-size:15px}
 .bars{margin-top:20px}
 .bars li{margin-top:16px;font-size:16px}
 .bars div{display:flex;justify-content:space-between;gap:14px}
-.bars .fig{white-space:nowrap}
+.bars .fig{flex:none;white-space:nowrap}
 .bars i{display:block;height:14px;border-radius:7px;background:#e4dfd9;margin-top:6px;overflow:hidden}
 .bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--acc)}
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
