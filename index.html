@@ -1,506 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vinayak Pathak | Product • UX • Strategy • Technology</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinayak Pathak, product manager</title>
+<meta name="description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus research-led cases on Zepto, Uber and Nykaa.">
+<meta name="theme-color" content="#ff4a1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vinayak Pathak, product manager">
+<meta property="og:description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus research-led cases on Zepto, Uber and Nykaa.">
+<meta property="og:url" content="https://p8ak.github.io/P8AK/">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://p8ak.github.io/P8AK/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><nav class="in" aria-label="Main">
+  <a class="name" href="#main">Vinayak Pathak</a>
+  <a href="#projects">Work</a>
+  <a class="hide" href="#journey">Experience</a>
+  <a class="hide" href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav></div>
 
-<style>
-:root{
- --bg:#0a0a0f;--surface:#111118;--card:#15151e;--text:#f7f7fb;--muted:#a6a6b3;
- --primary:#a855f7;--secondary:#ec4899;--accent:#22d3ee;--border:#262632;
- --grad:linear-gradient(135deg,#a855f7 0%,#ec4899 52%,#22d3ee 100%);
- --shadow:0 20px 60px rgba(0,0,0,.28);
-}
-[data-theme="light"]{--bg:#fafafa;--surface:#f1f1f5;--card:#fff;--text:#16161c;--muted:#626270;--border:#dedee7;--shadow:0 18px 45px rgba(25,25,40,.10)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Sora',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
-.header{position:fixed;inset:0 0 auto;background:rgba(10,10,15,.62);backdrop-filter:blur(18px);z-index:1000;border-bottom:1px solid transparent}
-[data-theme="light"] .header{background:rgba(250,250,250,.72)}
-.header.scrolled{border-color:var(--border);box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.header-content{height:72px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-weight:700;font-size:1.05rem}.logo span{color:var(--primary)}
-.nav{display:flex;gap:1.25rem;align-items:center}.nav a{font-size:.82rem;color:var(--muted);transition:.25s}.nav a:hover{color:var(--text)}
-.theme-toggle{display:inline-block;width:50px;height:26px}.theme-toggle input{display:none}.toggle-slider{height:26px;border-radius:30px;background:var(--grad);padding:3px;position:relative}.toggle-knob{width:20px;height:20px;border-radius:50%;background:#fff;display:grid;place-items:center;position:absolute;left:3px;transition:.25s}.theme-toggle input:checked+.toggle-slider .toggle-knob{transform:translateX(24px)}
-.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:650px;height:650px;right:-220px;top:50px;background:radial-gradient(circle,rgba(168,85,247,.22),transparent 68%);filter:blur(10px)}
-.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:4rem;align-items:center}
-.eyebrow{display:inline-flex;gap:.55rem;align-items:center;color:#d8b4fe;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.25);padding:.45rem .8rem;border-radius:999px;font-size:.75rem;margin-bottom:1.25rem}
-.dot{width:7px;height:7px;background:#22d3ee;border-radius:50%;box-shadow:0 0 12px #22d3ee}
-.hero h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.98;letter-spacing:-.06em;margin-bottom:1.5rem}
-.gradient{background:var(--grad);-webkit-background-clip:text;color:transparent}
-.hero-copy{font-size:1.1rem;color:var(--muted);max-width:680px}.hero-copy strong{color:var(--text)}
-.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.2rem;border-radius:11px;border:1px solid var(--border);font:inherit;font-size:.85rem;cursor:pointer;transition:.25s}
-.btn-primary{background:var(--grad);color:white;border:0;box-shadow:0 12px 30px rgba(168,85,247,.2)}.btn-secondary{background:var(--card)}.btn:hover{transform:translateY(-3px)}
-.hero-card{background:linear-gradient(145deg,rgba(168,85,247,.14),rgba(34,211,238,.05));border:1px solid var(--border);border-radius:24px;padding:1.4rem;box-shadow:var(--shadow);transform:rotate(2deg)}
-.hero-card-inner{background:var(--card);border-radius:18px;padding:1.4rem}.mini-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.stat{padding:1rem;border:1px solid var(--border);border-radius:14px}.stat b{display:block;font-size:1.5rem}.stat span{font-size:.7rem;color:var(--muted)}
-section{padding:100px 0;position:relative}.section-head{display:flex;justify-content:space-between;gap:2rem;align-items:end;margin-bottom:2.5rem}.section-title{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em}.section-kicker{color:var(--primary);font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin-bottom:.45rem}.section-desc{color:var(--muted);max-width:520px;font-size:.9rem}
-.about{background:var(--surface);border-block:1px solid var(--border)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}.about p{color:var(--muted);margin-bottom:1rem}.about p strong{color:var(--text)}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}.chip{border:1px solid var(--border);background:var(--card);padding:.5rem .75rem;border-radius:999px;font-size:.72rem;color:var(--muted)}
-.skills-grid,.project-grid,.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.skill-card,.project,.cert{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.5rem;transition:.3s}.skill-card:hover,.project:hover,.cert:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.5);box-shadow:var(--shadow)}
-.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(168,85,247,.12);color:var(--primary);margin-bottom:1rem}.skill-card h3,.project h3,.cert h3{font-size:1rem;margin-bottom:.7rem}.skill-card p,.project p,.cert p{font-size:.8rem;color:var(--muted)}.skill-list{list-style:none;margin-top:.9rem}.skill-list li{font-size:.75rem;color:var(--muted);padding:.3rem 0;border-bottom:1px dashed var(--border)}
-.impact{background:var(--surface);border-block:1px solid var(--border)}.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:18px;overflow:hidden}.impact-item{background:var(--surface);padding:1.7rem}.impact-item b{font-size:2rem;display:block}.impact-item span{color:var(--muted);font-size:.72rem}
-.timeline{position:relative;max-width:900px;margin:auto}.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--border)}.timeline-item{width:50%;padding:0 2.2rem 2.2rem;position:relative}.timeline-item.left{text-align:right}.timeline-item.right{margin-left:50%}.timeline-item:after{content:"";position:absolute;top:8px;width:11px;height:11px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 5px rgba(168,85,247,.1)}.timeline-item.left:after{right:-5px}.timeline-item.right:after{left:-5px}.timeline-content{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem}.timeline-date{color:var(--primary);font-size:.7rem;font-weight:700}.timeline-content h3{font-size:.95rem;margin:.3rem 0}.timeline-content p,.timeline-content li{font-size:.75rem;color:var(--muted)}.timeline-content ul{padding-left:1.1rem}
-.project-grid{grid-template-columns:repeat(2,1fr)}.project.featured{grid-column:span 2;background:linear-gradient(145deg,rgba(168,85,247,.12),var(--card))}
-.project-tag{display:inline-block;font-size:.65rem;color:#d8b4fe;border:1px solid rgba(168,85,247,.25);border-radius:999px;padding:.3rem .55rem;margin-bottom:.8rem}.project p{margin-bottom:1rem}.project-meta{display:flex;gap:.5rem;flex-wrap:wrap}.project-meta span{font-size:.65rem;color:var(--muted);border:1px solid var(--border);padding:.3rem .5rem;border-radius:7px}
-.case-links{margin-top:1rem}.btn-outline{background:transparent;color:var(--primary);border-color:rgba(168,85,247,.45);font-size:.75rem}
-.contact{background:var(--surface);border-top:1px solid var(--border)}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:1rem}.contact-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.6rem}.contact-row{display:flex;gap:.8rem;align-items:center;margin:1rem 0;color:var(--muted);font-size:.8rem}.contact-row i{color:var(--primary);width:18px}.socials{display:flex;gap:.6rem;margin-top:1.5rem}.socials a{width:40px;height:40px;border:1px solid var(--border);border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:.2s}.socials a:hover{color:var(--text);border-color:var(--primary)}
-.form-group{margin-bottom:1rem}.form-group label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:.4rem}.form-group input,.form-group textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem;color:var(--text);font:inherit;font-size:.8rem}.form-group input:focus,.form-group textarea:focus{outline:0;border-color:var(--primary)}
-.footer{padding:2rem 0;color:var(--muted);font-size:.7rem;text-align:center;border-top:1px solid var(--border)}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:2000;align-items:center;justify-content:center;padding:1rem}.modal-container{width:min(950px,95vw);height:min(82vh,760px);background:var(--bg);border-radius:18px;overflow:hidden}.modal-header{height:55px;display:flex;align-items:center;justify-content:space-between;padding:0 1rem;border-bottom:1px solid var(--border)}.modal-header h3{font-size:.9rem}.modal-close{background:none;border:0;color:var(--text);font-size:1.2rem;cursor:pointer}.modal-body,.modal-body iframe{width:100%;height:calc(100% - 55px);border:0}
-.loading-overlay{position:fixed;inset:0;background:var(--bg);z-index:9999;display:grid;place-items:center}.loader{width:38px;height:38px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.reveal-element{opacity:0;transform:translateY(24px);transition:.7s}.revealed{opacity:1;transform:none}
-@media(max-width:800px){.nav{display:none}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-card{max-width:420px;margin:auto}.skills-grid,.cert-grid{grid-template-columns:1fr}.impact-grid{grid-template-columns:1fr 1fr}.project-grid{grid-template-columns:1fr}.project.featured{grid-column:auto}.timeline:before{left:7px}.timeline-item,.timeline-item.right{width:100%;margin-left:0;padding-left:2rem;text-align:left}.timeline-item.left:after,.timeline-item.right:after{left:2px;right:auto}.section-head{display:block}.section-desc{margin-top:.8rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal-element{opacity:1;transform:none}}
-
-.case-showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.case-mini{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.35rem;display:flex;gap:1rem;align-items:flex-start;transition:.3s}
-.case-mini:hover{transform:translateY(-5px);border-color:rgba(168,85,247,.5);box-shadow:var(--shadow)}
-.case-number{font-size:.72rem;font-weight:700;color:var(--primary);padding-top:.2rem}
-.case-mini h3{font-size:1rem;margin:.2rem 0 .6rem}
-.case-mini p{font-size:.75rem;color:var(--muted)}
-.case-modal-body{padding:1.5rem;overflow:auto;height:calc(100% - 55px)}
-.case-modal-body h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);margin:1.3rem 0 .5rem}
-.case-modal-body p,.case-modal-body li{font-size:.82rem;color:var(--muted)}
-.case-modal-body ul{padding-left:1.2rem}
-.case-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1rem 0}
-.case-stat{border:1px solid var(--border);border-radius:12px;padding:.9rem;background:var(--surface)}
-.case-stat b{display:block;font-size:1.15rem}.case-stat span{font-size:.65rem;color:var(--muted)}
-@media(max-width:800px){.case-showcase{grid-template-columns:1fr}.case-stat-grid{grid-template-columns:1fr 1fr}}
-</style>
-
-</head><body>
-
-<div class="loading-overlay" id="loadingOverlay"><div class="loader"></div></div>
-<div class="cursor" id="cursor"></div><div class="cursor-follower" id="cursorFollower"></div>
-<header class="header" id="header">
- <div class="container header-content">
-  <a class="logo" href="#">VP<span>.</span></a>
-  <nav class="nav">
-   <a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#case-studies">Case Studies</a><a href="#contact">Contact</a>
-  </nav>
-  <label class="theme-toggle" for="theme-checkbox"><input type="checkbox" id="theme-checkbox"><div class="toggle-slider"><div class="toggle-knob"><i class="fas fa-moon" style="color:#333;font-size:9px"></i></div></div></label>
- </div>
-</header>
-
-<main>
-<section class="hero">
- <div class="container hero-grid">
+<main id="main">
+<section class="band hot hero"><div class="in">
   <div>
-   <div class="eyebrow"><span class="dot"></span> Product • UX • Strategy • Technology</div>
-   <h1>Hi, I'm <span class="gradient">Vinayak.</span></h1>
-   <p class="hero-copy">A <strong>Computer Science Engineering graduate from KIIT</strong> with hands-on experience across product thinking, UX research, technology and market strategy — turning ambiguous problems into clear product decisions and user experiences.</p>
-   <div class="hero-actions">
-    <button class="btn btn-primary" onclick="openPDFModal('vinayak-resume.pdf')"><i class="fas fa-file-alt"></i> View Resume</button>
-    <a href="#projects" class="btn btn-secondary"><i class="fas fa-arrow-down"></i> Explore My Work</a>
-   </div>
+    <h1>I find where people get stuck, then build the way through.</h1>
+    <p class="lede">I’m Vinayak, a Computer Science graduate from KIIT moving into product management. I’ve tested telecom software at Amdocs, researched markets at Insight Alpha, and just shipped my own app.</p>
+    <div class="acts"><a class="btn solid" href="#projects">See the work</a><a class="btn" href="vinayak-resume.pdf">Resume (PDF)</a></div>
   </div>
-  <div class="hero-card">
-   <div class="hero-card-inner">
-    <span class="mini-label">What I bring</span>
-    <h3 style="margin-top:.5rem;font-size:1.35rem">Builder mindset + business thinking.</h3>
-    <p style="font-size:.75rem;color:var(--muted);margin-top:.6rem">Product · UX · Strategy · AI · Technology</p>
-    <div class="stat-row">
-      <div class="stat"><b>50+</b><span>defects identified & retested</span></div>
-      <div class="stat"><b>4</b><span>DBSS modules tested</span></div>
-      <div class="stat"><b>300+</b><span>companies profiled</span></div>
-      <div class="stat"><b>2,585</b><span>ZIP codes modelled</span></div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
+  <div class="bill"><div class="slip">
+    <header><b>Work, itemised</b><span>2025–26</span></header>
+    <ul>
+      <li><a href="work/evenly.html"><span><strong>Evenly</strong><small>Live app for splitting bills</small></span><span class="fig">26<small>interviews</small></span></a></li>
+      <li><a href="work/zepto.html"><span><strong>Zepto</strong><small>Growing basket size</small></span><span class="fig">67<small>respondents</small></span></a></li>
+      <li><a href="work/uber.html"><span><strong>Uber</strong><small>Fixing the pickup</small></span><span class="fig">12<small>interviews</small></span></a></li>
+      <li><a href="work/nykaa.html"><span><strong>Nykaa</strong><small>Buying a gift with confidence</small></span><span class="fig">₹1,500<small>gift budget</small></span></a></li>
+      <li><a href="sdoh-health-forecasting.pdf"><span><strong>Health forecasting</strong><small>Co-authored research paper</small></span><span class="fig">2,585<small>ZIP codes</small></span></a></li>
+    </ul>
+    <span class="stamp">Open to APM roles</span>
+  </div></div>
+</div></section>
 
-<section class="about reveal-element" id="about">
- <div class="container">
-  <div class="section-head"><div><div class="section-kicker">01 / About</div><h2 class="section-title">More than a job title.</h2></div><p class="section-desc">I’m building toward product roles, but my path has deliberately crossed technology, research, strategy and social impact.</p></div>
-  <div class="about-grid">
-    <div><p>I'm a <strong>Computer Science Engineering graduate from KIIT</strong> with experience spanning software engineering, product management, UX research, market research and strategy.</p>
-    <p>I enjoy working from the problem outward: understanding users, framing the opportunity, validating assumptions and turning insights into focused product solutions.</p></div>
-    <div><p>My recent product work includes <strong>Zepto, Nykaa and Uber</strong>, while my professional experience includes testing telecom platforms at Amdocs and building structured market intelligence at Insight Alpha.</p>
-    <p>I'm particularly interested in <strong>Product / APM roles</strong> where product judgment, data, UX and technical execution come together.</p></div>
-   </div>
-   <div class="chips"><span class="chip">Product Discovery</span><span class="chip">Product Strategy</span><span class="chip">User Research</span><span class="chip">JTBD</span><span class="chip">Problem Framing</span><span class="chip">PRDs</span><span class="chip">RICE</span><span class="chip">UX & AI</span><span class="chip">Python & SQL</span><span class="chip">Agile</span></div>
+<section class="band table feature" id="projects"><div class="in">
+  <div>
+    <h2>Evenly gets friends paid back without anyone having to ask</h2>
+    <p class="lede soft">My product capstone, taken from interviews to a live app in December 2026. Snap the bill, tap who had what, and each friend gets a private link showing only what they owe.</p>
+    <ul class="facts">
+      <li><span class="fig">10 of 16</span>hadn’t fully settled their last outing</li>
+      <li><span class="fig">15</span>ideas ranked with RICE before building</li>
+      <li><span class="fig">10 days</span>to build it with Claude Code</li>
+    </ul>
+    <div class="acts"><a class="btn solid" href="work/evenly.html">Read the case study</a><a class="btn" href="https://p8ak.github.io/evenly/">Open the app</a></div>
   </div>
- </section>
+  <div class="phones">
+    <img src="assets/evenly-table.webp" width="385" height="844" alt="Evenly group screen: a trip’s shared costs drawn as pizza, drinks and tickets on a wooden table">
+    <img src="assets/evenly-bill.webp" width="780" height="1688" alt="Evenly reading a restaurant bill and splitting four items between three friends">
+  </div>
+</div></section>
 
-<section id="impact" class="impact reveal-element">
-  <div class="container">
-   <div class="section-head"><div><div class="section-kicker">02 / Impact</div><h2 class="section-title">A few numbers.</h2></div></div>
-   <div class="impact-grid">
-    <div class="impact-item"><b>50+</b><span>defects identified, documented and retested at Amdocs</span></div>
-    <div class="impact-item"><b>95%+</b><span>first-release stability supported at Amdocs</span></div>
-    <div class="impact-item"><b>300+</b><span>companies profiled through market intelligence research</span></div>
-    <div class="impact-item"><b>40%</b><span>research and lead-generation throughput improvement</span></div>
-   </div>
-  </div>
- </section>
+<section class="band" id="case-studies"><div class="in">
+  <h2>Three products I took apart</h2>
+  <article class="case"><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A shopping basket holding three items, with two empty outlines beside them">
+  <rect width="560" height="400" fill="#4a1f86"/><path d="M0 312h560v88H0z" fill="#35135f"/>
+  <ellipse cx="280" cy="350" rx="190" ry="16" fill="#250b46"/>
+  <path d="M168 190C176 66 384 66 392 190" fill="none" stroke="#f4b740" stroke-width="13" stroke-linecap="round"/>
+  <g><path d="M152 118h54v100h-54z" fill="#fff"/><path d="M152 118l12-24h30l12 24z" fill="#dcd3ea"/><path d="M152 150h54v34h-54z" fill="#ff4a1c"/><path d="M190 118h16v100h-16z" fill="#1b1a18" opacity=".12"/></g>
+  <g><circle cx="248" cy="170" r="35" fill="#ff7a4f"/><path d="M262 138a35 35 0 0 1-16 67 35 35 0 0 0 16-67z" fill="#d8431b"/><path d="M247 136c2-13 10-19 20-20-1 12-8 19-20 20z" fill="#7fc46b"/></g>
+  <g fill="none" stroke="#c9b3ea" stroke-width="4" stroke-dasharray="10 9"><rect x="296" y="112" width="48" height="100" rx="8"/><circle cx="380" cy="172" r="28"/></g>
+  <path d="M112 200h336l-32 138a16 16 0 0 1-16 12H160a16 16 0 0 1-16-12z" fill="#ffcf5c"/><path d="M362 200h86l-32 138a16 16 0 0 1-16 12h-62z" fill="#e5a62c"/>
+  <path d="M102 188h356a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10H102a10 10 0 0 1-10-10v-10a10 10 0 0 1 10-10z" fill="#ffe09a"/>
+  <g stroke="#a87412" stroke-width="9" stroke-linecap="round"><path d="M176 246l12 72M228 246l5 72M280 246v72M332 246l-5 72M384 246l-12 72"/></g>
+</svg></div><div>
+    <h3>Zepto: grow the basket without adding friction</h3>
+    <p>Zepto already wins on speed, so why do baskets stay small? A survey of 67 people showed four kinds of shopper, which led to three feature ideas ranked by reach, impact, confidence and effort.</p>
+    <a class="more" href="work/zepto.html">Read the Zepto case</a></div></article>
+  <article class="case"><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A location pin in the middle of a road, and a dotted walk to a tea stall where the car is waiting">
+  <rect width="560" height="400" fill="#8fd0d1"/><circle cx="452" cy="76" r="34" fill="#fff3c9"/>
+  <path d="M0 128h74V70h84v58h54V96h96v32h78V56h78v72h96v116H0z" fill="#6bb4b8"/>
+  <path d="M0 236h560v164H0z" fill="#1d3f47"/><path d="M0 236h560v18H0z" fill="#d9e4df"/><path d="M0 254h560v7H0z" fill="#9fb4b0"/>
+  <path d="M20 338h70M130 338h70M350 338h70M460 338h70" stroke="#f4f1ec" stroke-width="7" opacity=".55"/>
+  <g><path d="M352 130h152v106H352z" fill="#fff"/><path d="M456 130h48v106h-48z" fill="#d5dedb"/><path d="M340 104h176l12 40H328z" fill="#ff4a1c"/><path d="M374 104h34l-3 40h-38zM442 104h34l10 40h-39z" fill="#fff"/><path d="M340 188h176v15H340z" fill="#8a4a25"/><path d="M384 170h22l-4 18h-14zM418 170h22l-4 18h-14z" fill="#b8763f"/><path d="M340 203h12v33h-12zM504 203h12v33h-12z" fill="#6d3718"/></g>
+  <path d="M148 324C190 282 250 262 334 250" fill="none" stroke="#ffd35c" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/>
+  <ellipse cx="126" cy="342" rx="34" ry="9" fill="#0f272d"/><path d="M126 340c-34-46-50-70-50-98a50 50 0 0 1 100 0c0 28-16 52-50 98z" fill="#fff"/><path d="M126 340c34-46 50-70 50-98a50 50 0 0 0-50-50c22 10 30 28 30 50 0 28-10 54-30 98z" fill="#cbd8d6"/><circle cx="126" cy="242" r="18" fill="#1d3f47"/>
+  <ellipse cx="428" cy="306" rx="82" ry="8" fill="#0f272d"/><path d="M352 278c2-10 10-14 22-15l22-25h54l26 25c18 1 28 6 28 20v18H352z" fill="#f4f1ec"/><path d="M352 288h152v13H352z" fill="#c4cdca"/><path d="M400 246h20v18h-35zM428 246h19l18 18h-37z" fill="#1d3f47"/><circle cx="384" cy="301" r="14" fill="#111"/><circle cx="472" cy="301" r="14" fill="#111"/><circle cx="384" cy="301" r="5" fill="#aaa"/><circle cx="472" cy="301" r="5" fill="#aaa"/>
+</svg></div><div>
+    <h3>Uber: the ride is booked, the pickup isn’t</h3>
+    <p>A precise pin can still be a bad place to meet. In my interviews, 9 of 12 people had considered or been through a cancellation at pickup, and people were already using shops and gates to find each other.</p>
+    <a class="more" href="work/uber.html">Read the Uber case</a></div></article>
+  <article class="case"><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A shelf crowded with beauty products above one wrapped gift box">
+  <rect width="560" height="400" fill="#f8c3d3"/><path d="M0 332h560v68H0z" fill="#e88fab"/>
+  <g transform="translate(48 34)"><g fill="#d95f86">
+  <path d="M6 26h28v72H6z"/><path d="M58 50h50v48H58z"/><path d="M132 16h26v82h-26z"/><path d="M184 58h58v40h-58z"/><path d="M268 30h32v68h-32z"/><path d="M326 50h48v48h-48z"/><path d="M400 20h28v78h-28z"/></g>
+  <g fill="#a93660"><path d="M12 10h16v16H12zM68 40h30v10H68zM137 0h16v16h-16zM190 48h46v10h-46zM276 14h16v16h-16zM334 40h32v10h-32zM406 4h16v16h-16z"/></g></g>
+  <path d="M30 132h500v14H30z" fill="#fff"/><path d="M30 146h500v7H30z" fill="#d98aa5"/>
+  <ellipse cx="284" cy="358" rx="136" ry="13" fill="#b9547a"/>
+  <path d="M172 232h216v124H172z" fill="#fff"/><path d="M334 232h54v124h-54z" fill="#f0dbe2"/>
+  <path d="M158 204h244v36H158z" fill="#fff"/><path d="M158 234h244v6H158z" fill="#e3c5cf"/><path d="M340 204h62v36h-62z" fill="#f0dbe2"/>
+  <path d="M262 204h36v152h-36z" fill="#ff4a1c"/><path d="M286 204h12v152h-12z" fill="#c93510"/>
+  <path d="M280 204c-24-46-84-44-78-16 4 18 44 20 78 16zM280 204c24-46 84-44 78-16-4 18-44 20-78 16z" fill="#ff4a1c"/><path d="M280 204c-18-24-52-30-56-18-2 10 26 18 56 18zM280 204c18-24 52-30 56-18 2 10-26 18-56 18z" fill="#c93510"/><circle cx="280" cy="203" r="12" fill="#ff7a55"/>
+</svg></div><div>
+    <h3>Nykaa: from “I need a gift” to a confident purchase</h3>
+    <p>I took a real gifting brief, Rakshabandhan on a ₹1,500 budget, and mapped every step from login to payment, looking for the moments where choice turned into effort.</p>
+    <a class="more" href="work/nykaa.html">Read the Nykaa case</a></div></article>
+</div></section>
 
-<section id="skills" class="reveal-element">
- <div class="container">
-  <div class="section-head"><div><div class="section-kicker">03 / Toolkit</div><h2 class="section-title">How I work.</h2></div><p class="section-desc">A hybrid toolkit built from engineering, research and business-facing experiences.</p></div>
-  <div class="skills-grid">
-    <div class="skill-card"><div class="icon"><i class="fas fa-cubes"></i></div><h3>Product</h3><p>Structured product thinking from discovery through prioritisation and execution.</p><ul class="skill-list"><li>Product Discovery & Strategy</li><li>JTBD & Problem Framing</li><li>PRDs & User Stories</li><li>RICE & Roadmapping</li><li>Agile</li></ul></div>
-    <div class="skill-card"><div class="icon"><i class="fas fa-compass-drafting"></i></div><h3>UX & AI</h3><p>Research-led experiences supported by modern AI product thinking.</p><ul class="skill-list"><li>User Research & User Journeys</li><li>Wireframing & Prototyping</li><li>Figma</li><li>AI-assisted Research</li><li>AI Product Thinking</li></ul></div>
-    <div class="skill-card"><div class="icon"><i class="fas fa-code"></i></div><h3>Data & Technology</h3><p>Technical fluency to analyse data and collaborate with engineering teams.</p><ul class="skill-list"><li>Python & SQL</li><li>PostgreSQL & DBeaver</li><li>Jira, Postman & Cypress</li><li>Git & APIs</li><li>Excel & Data Analysis</li></ul></div>
-   </div>
-  </div>
- </section>
+<section class="band tint"><div class="in">
+  <h2>Research, strategy and social ventures</h2>
+  <ul class="rows">
+    <li><h3>Health forecasting by ZIP code</h3><div><p>Co-authored an IEEE conference paper predicting health outcomes across 2,585 California ZIP codes from social and economic data. XGBoost reached a test R² of 0.992.</p><a class="more" href="sdoh-health-forecasting.pdf">Read the paper (PDF)</a></div></li>
+    <li><h3>BLITZ sports hydration</h3><div><p>Positioning, pricing and launch plan for a natural, sugar-free drink made for everyday active people.</p><a class="more" href="work/blitz.html">Read the BLITZ case</a></div></li>
+    <li><h3>Sanraksha soap upcycling</h3><p>A circular model that collects part-used hotel soap and turns it into new bars, with a cost structure for the first 1,000 units.</p></li>
+    <li><h3>Heritage Haven</h3><p>A marketplace concept connecting Odisha’s artisans with shoppers and corporate gifting buyers.</p></li>
+  </ul>
+</div></section>
 
-<section class="impact reveal-element">
-  <div class="container">
-   <div class="section-head"><div><div class="section-kicker">04 / Experience</div><h2 class="section-title">Work & impact journey.</h2></div><p class="section-desc">A path across software engineering, product learning, market intelligence and social-impact work.</p></div>
-   <div class="timeline" id="journey">
-    <div class="timeline-item right"><div class="timeline-content"><span class="timeline-date">Jan 2026 – Jun 2026</span><h3>Software Engineering Intern · Amdocs</h3><ul><li>Validated sanity, integration and production test suites across <strong>4 DBSS platform modules</strong> serving telecom systems with millions of subscribers.</li><li>Identified, documented and retested <strong>50+ defects</strong> across the release lifecycle.</li><li>Collaborated with development and infrastructure teams, contributing to <strong>95%+ first-release stability</strong>.</li><li>Verified end-to-end workflows across Selfcare, SRM and CareUI using Postman and PostgreSQL, contributing to ~20% lower post-deployment defect leakage.</li></ul></div></div>
-    <div class="timeline-item left"><div class="timeline-content"><span class="timeline-date">2026</span><h3>AI-First Product Management · Airtribe</h3><ul><li>Focused on product discovery, user research, problem framing, JTBD, PRDs, user stories and prioritisation.</li><li>Applied product strategy, UX, AI product thinking and Agile practices through hands-on case work.</li></ul></div></div>
-    <div class="timeline-item right"><div class="timeline-content"><span class="timeline-date">Jun 2025 – Aug 2025</span><h3>Market Research & Strategy Intern · Insight Alpha</h3><ul><li>Profiled <strong>300+ companies</strong> across PE, hedge funds and family offices, supporting 15+ client engagements.</li><li>Automated research and lead-generation workflows using AI tools, LinkedIn Sales Navigator and data-enrichment APIs.</li><li>Improved research and lead-generation throughput by approximately <strong>40%</strong>.</li></ul></div></div>
-    <div class="timeline-item left"><div class="timeline-content"><span class="timeline-date">May 2024 – Jun 2024</span><h3>IT Intern · ONGC Videsh Ltd.</h3><ul><li>Mapped SAP workflows across <strong>3 business units</strong> and documented business processes.</li><li>Supported requirements analysis for digital transformation initiatives.</li></ul></div></div>
-    <div class="timeline-item right"><div class="timeline-content"><span class="timeline-date">Jul 2023 – Oct 2023</span><h3>Research Intern · Growth Foundation of India</h3><ul><li>Conducted research, prepared funding proposals and collaborated with stakeholders on tribal health and education initiatives.</li></ul></div></div>
-    <div class="timeline-item left"><div class="timeline-content"><span class="timeline-date">2023 – 2024</span><h3>Enactus KISS–KIIT</h3><ul><li>Led GTM strategy for <strong>2 social projects</strong>.</li><li>Contributed to ideation, research, competitions, presentations and social-venture development.</li></ul></div></div>
-   </div>
-  </div>
- </section>
+<section class="band table" id="journey"><div class="in">
+  <h2>Experience</h2>
+  <ul class="rows">
+    <li><div><h3>Amdocs</h3><span class="when soft">Software Engineering Intern<br>Jan–Jun 2026</span></div><ul>
+      <li>Validated releases across 4 telecom platform modules that serve millions of subscribers.</li>
+      <li>Found, documented and retested 50+ defects, contributing to 95%+ first-release stability.</li>
+      <li>Checked end-to-end customer workflows with Postman and PostgreSQL, contributing to about 20% fewer defects slipping past release.</li></ul></li>
+    <li><div><h3>Insight Alpha</h3><span class="when soft">Market Research &amp; Strategy Intern<br>Jun–Aug 2025</span></div><ul>
+      <li>Profiled 300+ private equity firms, hedge funds and family offices for 15+ client engagements.</li>
+      <li>Automated research and lead generation with AI tools and data APIs, raising throughput by about 40%.</li></ul></li>
+    <li><div><h3>ONGC Videsh</h3><span class="when soft">IT Intern<br>May–Jun 2024</span></div><p>Mapped SAP workflows across 3 business units and supported requirements analysis for digital transformation.</p></li>
+    <li><div><h3>Growth Foundation of India</h3><span class="when soft">Research Intern<br>Jul–Oct 2023</span></div><p>Researched tribal health and education initiatives and prepared funding proposals with stakeholders.</p></li>
+    <li><div><h3>Enactus KISS–KIIT</h3><span class="when soft">2023–2024</span></div><p>Led go-to-market strategy for 2 social projects.</p></li>
+  </ul>
+</div></section>
 
-<section id="projects" class="reveal-element">
- <div class="container">
-  <div class="section-head"><div><div class="section-kicker">05 / Selected work</div><h2 class="section-title">Projects I think with.</h2></div><p class="section-desc">Recent product cases supported by research, UX thinking, prioritisation and measurable outcomes.</p></div>
-  <div class="project-grid">
-<article class="project featured"><span class="project-tag">RESEARCH · MACHINE LEARNING · IEEE</span><h3>SDOH-Based ZIP Code Area Health Forecasting</h3><p>Built predictive models across <strong>2,585 ZIP codes</strong> using Social Determinants of Health data. Compared machine-learning approaches and achieved an XGBoost test R² of <strong>0.992</strong>, while identifying factors associated with health outcomes.</p><div class="project-meta"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>pandas</span><span>IEEE Co-author</span></div></article>
-        <article class="project featured"><span class="project-tag">PRODUCT CASE · QUICK COMMERCE</span><h3>Zepto — Growing AOV Without Adding Friction</h3><p>Research-led product strategy to increase basket size by understanding where users stop adding items. Segmented 67 respondents, identified urgency-led and comparison behaviours, then proposed Smart Complements, Usual Basket Reorder and a Zepto AI Assistant.</p><div class="project-meta"><span>67 respondents</span><span>Segmentation</span><span>RICE</span><span>Metrics</span></div><div class="case-links"><button class="btn btn-outline" onclick="openCaseStudy('zepto')">View case study</button></div></article>
-    <article class="project featured"><span class="project-tag">UX CASE STUDY · BEAUTY COMMERCE</span><h3>Nykaa — From “I Need a Gift” to Purchase Confidence</h3><p>Mapped a Rakshabandhan gifting journey on Nykaa, from login and discovery through product evaluation and checkout. Identified decision overload, slow category scanning and under-personalised cross-sell opportunities.</p><div class="project-meta"><span>User journey</span><span>UX</span><span>Discovery</span><span>Social proof</span></div><div class="case-links"><button class="btn btn-outline" onclick="openCaseStudy('nykaa')">View case study</button></div></article>
-    <article class="project featured"><span class="project-tag">PRODUCT RESEARCH · MOBILITY</span><h3>Uber — The Ride Is Booked, The Pickup Isn’t</h3><p>Explored the gap between a precise GPS pin and a usable real-world pickup point. Interviews across Delhi, Indore, Dehradun, Ghaziabad and Bangalore surfaced landmark-based coordination, walking and pickup cancellations as recurring friction points.</p><div class="project-meta"><span>User research</span><span>Mobility</span><span>Pickup UX</span><span>Experiment design</span></div><div class="case-links"><button class="btn btn-outline" onclick="openCaseStudy('uber')">View case study</button></div></article>
-    <article class="project"><span class="project-tag">CONSUMER STRATEGY</span><h3>BLITZ — Hydration as a Lifestyle</h3><p>Developed positioning, distribution and marketing strategy for a natural, sugar-free sports hydration concept, including influencer-led engagement, UGC, meme marketing, AR gamification, retail expansion and event sponsorships.</p><div class="project-meta"><span>Positioning</span><span>GTM</span><span>Brand strategy</span></div><div class="case-links"><button class="btn btn-outline" onclick="openCaseStudy('blitz')">View case study</button></div></article>
-    <article class="project"><span class="project-tag">SOCIAL INNOVATION</span><h3>Sanraksha — Soap Upcycling</h3><p>Explored a circular model for collecting partially-used hotel soaps, processing them into reusable bars and creating a viable cost structure for the first 1,000 units.</p><div class="project-meta"><span>Circular economy</span><span>Unit economics</span><span>Impact</span></div></article>
-    <article class="project"><span class="project-tag">MARKETPLACE · GTM</span><h3>Heritage Haven</h3><p>A marketplace concept connecting Odisha artisans with customers and corporate gifting buyers, with research into artisan discovery, product positioning and corporate hamper opportunities.</p><div class="project-meta"><span>Marketplace</span><span>Research</span><span>GTM</span></div></article>
-   </div>
-  </div>
- </section>
+<section class="band"><div class="in split">
+  <div id="skills"><h2>What I work with</h2><ul class="plain">
+    <li><b>Product</b>Discovery, jobs to be done, PRDs, user stories, RICE, roadmaps, success metrics</li>
+    <li><b>Research and design</b>Interviews, surveys, user journeys, wireframes, prototypes, Figma</li>
+    <li><b>Data</b>SQL, PostgreSQL, Python, Excel</li>
+    <li><b>AI and engineering</b>Claude Code, Supabase, Git, APIs, Postman, Cypress, Jira</li></ul></div>
+  <div id="credentials"><h2>Learning and recognition</h2><ul class="plain">
+    <li><b>Enactus India, Early Stage winner</b>National Exposition 2024. <a href="Enactus%20India%20National%20Exposition%202024.pdf">Certificate</a></li>
+    <li><b>E-Conjecture, national finalist</b>Economics and public policy event, IIM Indore. <a href="Vinayak%20Pathak_E%20-conjecture.pdf">Certificate</a></li>
+    <li><b>AI-First Product Management</b>Airtribe, 2026</li>
+    <li><b>Strategy and Game Theory for Management</b>IIM Ahmedabad on Coursera, 2025. <a href="Coursera%20GKGRPO2ZQM0D.pdf">Certificate</a></li>
+    <li><b>B.Tech, Computer Science Engineering</b>KIIT, Bhubaneswar, 2026</li></ul></div>
+</div></section>
 
-<section id="case-studies" class="about reveal-element">
-  <div class="container">
-   <div class="section-head"><div><div class="section-kicker">06 / Case studies</div><h2 class="section-title">How I solve problems.</h2></div><p class="section-desc">Recent product work across quick commerce, beauty commerce, mobility and consumer strategy.</p></div>
-   <div class="case-showcase">
-    <div class="case-mini"><span class="case-number">01</span><div><span class="project-tag">ZEPTO · AOV</span><h3>Find the moment the basket gets stuck.</h3><p>67 respondents → behavioural segmentation → three product interventions → RICE prioritisation → measurable success metrics.</p></div></div>
-    <div class="case-mini"><span class="case-number">02</span><div><span class="project-tag">NYKAA · UX</span><h3>Reduce decision effort without removing discovery.</h3><p>Mapped a gifting journey and identified where discoverability, choice overload and contextual recommendations shape purchase confidence.</p></div></div>
-    <div class="case-mini"><span class="case-number">03</span><div><span class="project-tag">UBER · PICKUP</span><h3>Make the real-world pickup point understandable.</h3><p>Interview-led research reframed the problem from “better GPS” to helping rider and driver reach the same physical meeting point.</p></div></div>
-   </div>
-  </div>
- </section>
-
-<section class="reveal-element" id="credentials">
- <div class="container">
-  <div class="section-head"><div><div class="section-kicker">07 / Recognition</div><h2 class="section-title">Credentials & recognition.</h2></div></div>
-  <div class="cert-grid">
-   <article class="cert"><div class="icon"><i class="fas fa-trophy"></i></div><h3>Enactus India Winner</h3><p>Early Stage Category · 2024</p><button class="btn btn-outline" onclick="openPDFModal('Enactus India National Exposition 2024.pdf')">View certificate</button></article>
-   <article class="cert"><div class="icon"><i class="fas fa-award"></i></div><h3>E-Conjecture Finalist</h3><p>IIM Indore</p><button class="btn btn-outline" onclick="openPDFModal('Vinayak Pathak_E -conjecture.pdf')">View certificate</button></article>
-   <article class="cert"><div class="icon"><i class="fas fa-chess"></i></div><h3>Strategy & Game Theory</h3><p>IIM Ahmedabad · Coursera</p><button class="btn btn-outline" onclick="openPDFModal('Coursera GKGRPO2ZQM0D.pdf')">View certificate</button></article>
-  </div>
- </div>
-</section>
-
-<section class="contact reveal-element" id="contact">
- <div class="container">
-  <div class="section-head"><div><div class="section-kicker">08 / Contact</div><h2 class="section-title">Let's build something.</h2></div><p class="section-desc">Open to early-career Product, APM and product-adjacent roles where I can combine UX, strategy, data and technical execution.</p></div>
-  <div class="contact-grid">
-   <div class="contact-card"><h3>Reach me</h3><div class="contact-row"><i class="fas fa-envelope"></i><a href="mailto:pathakvinayak31@gmail.com">pathakvinayak31@gmail.com</a></div><div class="contact-row"><i class="fas fa-map-marker-alt"></i><span>New Delhi, India</span></div><div class="socials"><a href="https://linkedin.com/in/vinayakpathak" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></div></div>
-   <form class="contact-card" action="mailto:pathakvinayak31@gmail.com" method="post" enctype="text/plain"><div class="form-group"><label>Name</label><input type="text" name="Name" required placeholder="Your name"></div><div class="form-group"><label>Email</label><input type="email" name="Email" required placeholder="you@example.com"></div><div class="form-group"><label>Message</label><textarea name="Message" rows="4" required placeholder="Tell me what you're working on..."></textarea></div><button type="submit" class="btn btn-primary">Send message <i class="fas fa-arrow-right"></i></button></form>
-  </div>
- </div>
-</section>
+<section class="band hot" id="contact"><div class="in end">
+  <div><h2>Hiring for a product team? Let’s talk.</h2>
+    <p class="lede">I’m looking for associate product manager and early-career product roles.</p>
+    <div class="acts"><a class="btn solid" href="mailto:pathakvinayak31@gmail.com">Email me</a><button class="btn" id="copy-email" type="button" data-email="pathakvinayak31@gmail.com" hidden>Copy email address</button></div></div>
+  <ul><li><a href="https://linkedin.com/in/vinayakpathak">LinkedIn</a></li><li><a href="https://github.com/P8AK">GitHub</a></li><li><a href="vinayak-resume.pdf">Resume (PDF)</a></li></ul>
+</div></section>
 </main>
-<footer class="footer"><div class="container"><p>© 2026 Vinayak Pathak · Product, UX, strategy & technology.</p></div></footer>
 
-<div class="modal-overlay" id="pdfModal"><div class="modal-container"><div class="modal-header"><h3 id="modalTitle">Document Viewer</h3><button class="modal-close" onclick="closePDFModal()"><i class="fas fa-times"></i></button></div><div class="modal-body" id="caseModalBody"></div></div></div>
-
-<script>
-        // Enhanced JavaScript with All Features
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeTheme();
-            initializeTabs();
-            initializeModal();
-            initializeScrollAnimations();
-                        initializeLoadingScreen();
-            initializeHeaderEffects();
-        });
-
-        // Loading Screen
-        function initializeLoadingScreen() {
-            const loadingOverlay = document.getElementById('loadingOverlay');
-            
-            window.addEventListener('load', () => {
-                setTimeout(() => {
-                    loadingOverlay.classList.add('hidden');
-                    setTimeout(() => {
-                        loadingOverlay.style.display = 'none';
-                    }, 500);
-                }, 1000);
-            });
-        }
-
-        // Theme Toggle
-        function initializeTheme() {
-            const themeToggle = document.getElementById('theme-checkbox');
-            const html = document.documentElement;
-            
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            html.setAttribute('data-theme', savedTheme);
-            
-            if (savedTheme === 'dark') {
-                themeToggle.checked = true;
-            }
-            
-            themeToggle.addEventListener('change', function() {
-                const newTheme = this.checked ? 'dark' : 'light';
-                html.setAttribute('data-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
-                
-                // Recreate particles with new theme
-                createParticles();
-            });
-        }
-
-        // Enhanced Tab Functionality
-        function initializeTabs() {
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            const tabContents = document.querySelectorAll('.tab-content');
-            
-            tabButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const targetTab = this.getAttribute('data-tab');
-                    
-                    // Add loading effect
-                    this.style.transform = 'scale(0.95)';
-                    setTimeout(() => {
-                        this.style.transform = '';
-                    }, 150);
-                    
-                    tabButtons.forEach(btn => btn.classList.remove('active'));
-                    tabContents.forEach(content => content.classList.remove('active'));
-                    
-                    this.classList.add('active');
-                    const targetContent = document.getElementById(targetTab);
-                    if (targetContent) {
-                        targetContent.classList.add('active');
-                    }
-                });
-            });
-        }
-
-
-        const caseStudies = {
-          zepto:{title:"Zepto — Growing AOV Without Adding Friction",body:`<h4>Problem</h4><p>Zepto is already winning on speed. The case asked why baskets remain small and what happens between the first item and checkout.</p><div class="case-stat-grid"><div class="case-stat"><b>67</b><span>survey respondents</span></div><div class="case-stat"><b>₹372</b><span>estimated baseline AOV</span></div><div class="case-stat"><b>40.3%</b><span>urgency-led opening behaviour</span></div></div><h4>Research & segmentation</h4><p>The research explored shopper behaviour, basket size, triggers and switching. Segments included Urgent Top-Uppers, Comparison Shoppers, Threshold Shoppers and Loyal Repeaters.</p><h4>Product opportunities</h4><ul><li><strong>Smart Complements:</strong> context-aware add-ons on product pages.</li><li><strong>Usual Basket Reorder:</strong> predicted essentials with relevant complements.</li><li><strong>Zepto AI:</strong> conversational shopping that creates a curated basket from a need.</li></ul><h4>Prioritisation</h4><p>Used RICE across the three concepts, balancing reach, impact, confidence and effort. Smart Complements was positioned as the shortest-path experiment; Usual Basket Reorder addressed repeat behaviour; Zepto AI was treated as a longer-term bet.</p><h4>Success metrics</h4><p>North Star: weekly Average Order Value, segmented by shopper type. Supporting metrics included complement attach rate, AOV lift, category diversity, notification-to-basket conversion, query-to-cart conversion and repeat usage.</p>`},
-          nykaa:{title:"Nykaa — From “I Need a Gift” to Purchase Confidence",body:`<h4>Scenario</h4><p>Recipient: sister · Occasion: Rakshabandhan · Budget: ~₹1,500 · Platform: Nykaa · Goal: something premium and gift-worthy.</p><h4>User mindset</h4><p>“I know who I'm buying for and how much I want to spend; I just need Nykaa to help me decide what to buy.”</p><h4>Journey</h4><p>Mapped login → home → gift store → categories → product listing → evaluation → bag → checkout/payment.</p><h4>Key observations</h4><ul><li><strong>Home:</strong> strong discoverability, but competing entry points can increase decision effort.</li><li><strong>Categories:</strong> clear structure, but long-form navigation is less scannable.</li><li><strong>Gift Store:</strong> occasion-led curation reduces the need to choose a category first.</li><li><strong>Product listing:</strong> Most Gifted, Bestsellers and Customer Top Rated helped narrow choices.</li><li><strong>Bag:</strong> transparent pricing and gift-box visibility built confidence, but “Last minute additions” felt under-personalised.</li><li><strong>Checkout:</strong> payment flexibility and visible savings reduced uncertainty.</li></ul><h4>Opportunity</h4><p>Strengthen guided gifting discovery, contextual social proof and recommendation relevance when the user is willing to add another item.</p>`},
-          uber:{title:"Uber — The Ride Is Booked, The Pickup Isn’t",body:`<h4>Problem</h4><p>After booking, riders and drivers can still struggle to meet in busy or complex locations. A precise GPS pin does not always translate into an accessible real-world meeting point.</p><h4>Research</h4><p>Interviews explored recent difficult pickups, how people describe their location, where friction happens, what they do when things go wrong and what information would help. Interviews covered Delhi, Indore, Dehradun, Ghaziabad and Bangalore.</p><h4>Key findings</h4><ul><li>GPS is not always enough in complex environments.</li><li>People walk toward the vehicle to complete the handoff.</li><li>Calls and messages are the fallback coordination mechanism.</li><li>Landmarks, shops, gates and recognizable businesses are already used naturally.</li><li>Reported additional pickup time ranged from roughly 1–20 minutes.</li><li>9/12 respondents considered or experienced cancellation in the pickup context.</li></ul><h4>Problem reframing</h4><p>The opportunity is not simply “make the pin more accurate.” It is to help both sides reach the same real-world point with less coordination effort.</p><h4>Validation & guardrails</h4><p>Primary metric: driver-arrival → rider-boarding time. Supporting outcomes: pickup-related cancellations, calls/messages per pickup and repeat success of selected landmarks. Safety guardrails include avoiding inaccessible or unsafe stopping points.</p>`},
-          blitz:{title:"BLITZ — Hydration as a Lifestyle",body:`<h4>Idea</h4><p>Position BLITZ as an everyday natural, sugar-free sports hydration drink for students, professionals, travellers and active consumers.</p><h4>Strategy</h4><ul><li>Local sourcing from Indian fruit farmers.</li><li>Regional warehouses and cloud-based inventory for faster supply management.</li><li>Direct-to-retail and bulk purchasing to optimise costs.</li><li>Influencer-led engagement, UGC and humour-driven content.</li><li>AR fitness challenges and community-led social engagement.</li></ul><h4>Go-to-market</h4><p>Proposed premium and penetration pricing, a monthly fitness-pack subscription, expansion into stores, gyms and sports stores, plus partnerships with sports leagues, marathons, fitness expos and youth-focused events.</p>`}
-        };
-        function openCaseStudy(key){const modal=document.getElementById('pdfModal'),body=document.getElementById('caseModalBody'),title=document.getElementById('modalTitle'),data=caseStudies[key];if(!data)return;title.textContent=data.title;body.innerHTML=data.body;modal.style.display='flex';document.body.style.overflow='hidden';}
-
-        // Enhanced Modal Functionality
-        function initializeModal() {
-            const modal = document.getElementById('pdfModal');
-            
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    closePDFModal();
-                }
-            });
-            
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && modal.style.display === 'flex') {
-                    closePDFModal();
-                }
-            });
-        }
-
-        function openPDFModal(pdfPath) {
-            const modal=document.getElementById('pdfModal');
-            const body=document.getElementById('caseModalBody');
-            const title=document.getElementById('modalTitle');
-            title.textContent=getDocumentTitle(pdfPath);
-            body.innerHTML='<p style="padding:1rem 0;color:var(--muted)">This document can be connected here as a PDF when deployed.</p>';
-            modal.style.display='flex';
-            document.body.style.overflow='hidden';
-        }
-
-        function closePDFModal() {
-            const modal=document.getElementById('pdfModal');
-            const body=document.getElementById('caseModalBody');
-            modal.style.display='none';
-            body.innerHTML='';
-            document.body.style.overflow='auto';
-        }
-
-        function getDocumentTitle(filename) {
-            const nameMap = {
-                'vinayak-resume.pdf': 'Resume - Vinayak Pathak',
-                
-                
-                
-                'zomato-street-food.pdf': 'Case Study - Zomato Street Food',
-                'team-mr-x.pdf': 'Case Study - Blitz Hydration Strategy',
-                'sdoh-health-forecasting.pdf': 'Research - SDOH Health Forecasting',
-                'Coursera GKGRPO2ZQM0D.pdf': 'Certificate - Strategy & Game Theory',
-                'Vinayak Pathak_E -conjecture.pdf': 'Certificate - E-Conjecture Finalist',
-                'Enactus India National Exposition 2024.pdf': 'Certificate - Enactus India Winner',
-                'Business Analytics Certificate.pdf': 'Certificate - Business Analytics'
-            };
-            return nameMap[filename] || 'Document Viewer';
-        }
-
-        // Advanced Scroll Animations with Intersection Observer
-        function initializeScrollAnimations() {
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            
-            const observer = new IntersectionObserver(function(entries) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                        
-                        // Add staggered animation for grid items
-                        if (entry.target.classList.contains('grid')) {
-                            const cards = entry.target.querySelectorAll('.card');
-                            cards.forEach((card, index) => {
-                                setTimeout(() => {
-                                    card.classList.add('revealed');
-                                }, index * 100);
-                            });
-                        }
-                    }
-                });
-            }, observerOptions);
-            
-            document.querySelectorAll('.reveal-element, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
-                observer.observe(el);
-            });
-        }
-
-        // Custom Cursor
-        function initializeCustomCursor() {
-            const cursor = document.getElementById('cursor');
-            const cursorFollower = document.getElementById('cursorFollower');
-            
-            if (window.innerWidth > 768) {
-                let mouseX = 0, mouseY = 0;
-                let followerX = 0, followerY = 0;
-                
-                document.addEventListener('mousemove', (e) => {
-                    mouseX = e.clientX;
-                    mouseY = e.clientY;
-                    
-                    cursor.style.left = mouseX + 'px';
-                    cursor.style.top = mouseY + 'px';
-                });
-                
-                // Smooth follower animation
-                function animateFollower() {
-                    followerX += (mouseX - followerX) * 0.1;
-                    followerY += (mouseY - followerY) * 0.1;
-                    
-                    cursorFollower.style.left = followerX + 'px';
-                    cursorFollower.style.top = followerY + 'px';
-                    
-                    requestAnimationFrame(animateFollower);
-                }
-                animateFollower();
-                
-                // Cursor interactions
-                document.querySelectorAll('a, button, .btn').forEach(el => {
-                    el.addEventListener('mouseenter', () => {
-                        cursor.classList.add('expand');
-                    });
-                    el.addEventListener('mouseleave', () => {
-                        cursor.classList.remove('expand');
-                    });
-                });
-            }
-        }
-
-        // Magnetic Effects
-        function initializeMagneticEffects() {
-            if (window.innerWidth > 768) {
-                document.querySelectorAll('.magnetic-btn').forEach(btn => {
-                    btn.addEventListener('mousemove', (e) => {
-                        const rect = btn.getBoundingClientRect();
-                        const x = e.clientX - rect.left - rect.width / 2;
-                        const y = e.clientY - rect.top - rect.height / 2;
-                        
-                        btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
-                    });
-                    
-                    btn.addEventListener('mouseleave', () => {
-                        btn.style.transform = '';
-                    });
-                });
-            }
-        }
-
-        // Floating Particles
-        function initializeParticles() {
-            createParticles();
-        }
-
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            particlesContainer.innerHTML = '';
-            
-            for (let i = 0; i < 50; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 6 + 's';
-                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
-                particlesContainer.appendChild(particle);
-            }
-        }
-
-        // Header Effects
-        function initializeHeaderEffects() {
-            const header = document.getElementById('header');
-            
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 100) {
-                    header.classList.add('scrolled');
-                } else {
-                    header.classList.remove('scrolled');
-                }
-            });
-        }
-
-        // Smooth scrolling for navigation links
-        document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-        });
-
-        // Add CSS fade-out animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes fadeOut {
-                from { opacity: 1; }
-                to { opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
-    
-</script>
-</body></html>
+<footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
