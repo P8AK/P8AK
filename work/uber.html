@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Uber case study, Vinayak Pathak</title>
 <meta name="description" content="Why a precise GPS pin can still be a bad place to meet, and how to fix the pickup.">
-<meta name="theme-color" content="#ff4a1c">
+<meta name="theme-color" content="#8fd6ff">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Uber case study, Vinayak Pathak">
 <meta property="og:description" content="Why a precise GPS pin can still be a bad place to meet, and how to fix the pickup.">
@@ -16,7 +17,7 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -25,12 +26,13 @@
   <a class="name" href="../index.html">Vinayak Pathak</a>
   <a href="../index.html#projects">Work</a>
   <a class="hide" href="../index.html#journey">Experience</a>
-  <a class="hide" href="../index.html#skills">Skills</a>
-  <a href="../index.html#contact">Contact</a>
+  <a class="hide" href="../vinayak-resume.pdf">Resume</a>
+  <a class="hide" href="../index.html#contact">Contact</a>
+  <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
 </nav></div>
 
 <main id="main">
-<header class="band hot head"><div class="in"><div><h1>Uber: the ride is booked, the pickup isn’t</h1><p class="lede">In busy or complex places, a precise GPS pin doesn’t always lead to a spot where rider and driver can meet.</p></div><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A location pin in the middle of a road, and a dotted walk to a tea stall where the car is waiting">
+<header class="band c-uber head"><div class="in"><div><h1>Uber: the ride is booked, the pickup isn’t</h1><p class="lede">In busy or complex places, a precise GPS pin doesn’t always lead to a spot where rider and driver can meet.</p></div><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A location pin in the middle of a road, and a dotted walk to a tea stall where the car is waiting">
   <rect width="560" height="400" fill="#8fd0d1"/><circle cx="452" cy="76" r="34" fill="#fff3c9"/>
   <path d="M0 128h74V70h84v58h54V96h96v32h78V56h78v72h96v116H0z" fill="#6bb4b8"/>
   <path d="M0 236h560v164H0z" fill="#1d3f47"/><path d="M0 236h560v18H0z" fill="#d9e4df"/><path d="M0 254h560v7H0z" fill="#9fb4b0"/>
@@ -41,6 +43,7 @@
   <ellipse cx="428" cy="306" rx="82" ry="8" fill="#0f272d"/><path d="M352 278c2-10 10-14 22-15l22-25h54l26 25c18 1 28 6 28 20v18H352z" fill="#f4f1ec"/><path d="M352 288h152v13H352z" fill="#c4cdca"/><path d="M400 246h20v18h-35zM428 246h19l18 18h-37z" fill="#1d3f47"/><circle cx="384" cy="301" r="14" fill="#111"/><circle cx="472" cy="301" r="14" fill="#111"/><circle cx="384" cy="301" r="5" fill="#aaa"/><circle cx="472" cy="301" r="5" fill="#aaa"/>
 </svg></div></div></header>
 <div class="band"><div class="in">
+<div class="try" data-demo="uber"></div>
 <section class="part"><h2>What I learned</h2><div><ul class="facts"><li><span class="fig">12</span>interviews</li><li><span class="fig">9 of 12</span>considered or experienced a cancellation at pickup</li><li><span class="fig">1–20 min</span>extra pickup time reported</li></ul></div></section>
 <section class="part"><h2>What people already do</h2><div><p>I asked about recent difficult pickups across Delhi, Indore, Dehradun, Ghaziabad and Bangalore: how people described where they were, and what they did when it went wrong.</p><ul class="pts">
   <li>They walk towards the car to finish the handoff themselves.</li>
@@ -54,5 +57,6 @@
 </main>
 
 <footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
+<script type="module" src="../app.js"></script>
 </body>
 </html>

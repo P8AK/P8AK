@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zepto case study, Vinayak Pathak</title>
 <meta name="description" content="How Zepto could raise average order value without slowing shoppers down.">
-<meta name="theme-color" content="#ff4a1c">
+<meta name="theme-color" content="#8fd6ff">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zepto case study, Vinayak Pathak">
 <meta property="og:description" content="How Zepto could raise average order value without slowing shoppers down.">
@@ -16,7 +17,7 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -25,12 +26,13 @@
   <a class="name" href="../index.html">Vinayak Pathak</a>
   <a href="../index.html#projects">Work</a>
   <a class="hide" href="../index.html#journey">Experience</a>
-  <a class="hide" href="../index.html#skills">Skills</a>
-  <a href="../index.html#contact">Contact</a>
+  <a class="hide" href="../vinayak-resume.pdf">Resume</a>
+  <a class="hide" href="../index.html#contact">Contact</a>
+  <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
 </nav></div>
 
 <main id="main">
-<header class="band hot head"><div class="in"><div><h1>Zepto: grow the basket without adding friction</h1><p class="lede">Zepto already wins on speed. This case asks what happens between the first item and checkout, and why baskets stay small.</p></div><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A shopping basket holding three items, with two empty outlines beside them">
+<header class="band c-zepto head"><div class="in"><div><h1>Zepto: grow the basket without adding friction</h1><p class="lede">Zepto already wins on speed. This case asks what happens between the first item and checkout, and why baskets stay small.</p></div><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A shopping basket holding three items, with two empty outlines beside them">
   <rect width="560" height="400" fill="#4a1f86"/><path d="M0 312h560v88H0z" fill="#35135f"/>
   <ellipse cx="280" cy="350" rx="190" ry="16" fill="#250b46"/>
   <path d="M168 190C176 66 384 66 392 190" fill="none" stroke="#f4b740" stroke-width="13" stroke-linecap="round"/>
@@ -42,6 +44,7 @@
   <g stroke="#a87412" stroke-width="9" stroke-linecap="round"><path d="M176 246l12 72M228 246l5 72M280 246v72M332 246l-5 72M384 246l-12 72"/></g>
 </svg></div></div></header>
 <div class="band"><div class="in">
+<div class="try" data-demo="zepto"></div>
 <section class="part"><h2>What I learned</h2><div><ul class="facts"><li><span class="fig">67</span>survey respondents</li><li><span class="fig">₹372</span>estimated average order today</li><li><span class="fig">40.3%</span>open the app because something is urgent</li></ul></div></section>
 <section class="part"><h2>Four kinds of shopper</h2><div><p>The survey covered basket size, what triggers an order and when people switch apps. Behaviour split respondents into four groups.</p><ul class="pts">
   <li>Urgent top-uppers</li>
@@ -60,5 +63,6 @@
 </main>
 
 <footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
+<script type="module" src="../app.js"></script>
 </body>
 </html>

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vinayak Pathak, product manager</title>
-<meta name="description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus research-led cases on Zepto, Uber and Nykaa.">
-<meta name="theme-color" content="#ff4a1c">
+<meta name="description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus playable cases on Zepto, Uber and Nykaa.">
+<meta name="theme-color" content="#8fd6ff">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vinayak Pathak, product manager">
-<meta property="og:description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus research-led cases on Zepto, Uber and Nykaa.">
+<meta property="og:description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus playable cases on Zepto, Uber and Nykaa.">
 <meta property="og:url" content="https://p8ak.github.io/P8AK/">
 <meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +17,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,117 +26,90 @@
   <a class="name" href="#main">Vinayak Pathak</a>
   <a href="#projects">Work</a>
   <a class="hide" href="#journey">Experience</a>
-  <a class="hide" href="#skills">Skills</a>
-  <a href="#contact">Contact</a>
+  <a class="hide" href="vinayak-resume.pdf">Resume</a>
+  <a class="hide" href="#contact">Contact</a>
+  <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
 </nav></div>
 
 <main id="main">
-<section class="band hot hero"><div class="in">
-  <div>
-    <h1>I find where people get stuck, then build the way through.</h1>
-    <p class="lede">I’m Vinayak, a Computer Science graduate from KIIT moving into product management. I’ve tested telecom software at Amdocs, researched markets at Insight Alpha, and just shipped my own app.</p>
-    <div class="acts"><a class="btn solid" href="#projects">See the work</a><a class="btn" href="vinayak-resume.pdf">Resume (PDF)</a></div>
+<section class="town-hero" aria-label="Interactive town">
+  <div class="stage" id="town" tabindex="0" role="group" aria-label="A small 3D town. Use the arrow keys to drive, or choose a place."></div>
+  <div class="hello">
+    <h1>Hi, I’m Vinayak. Drive around my work.</h1>
+    <p class="lede">I’m a Computer Science graduate from KIIT moving into product management. Every building here is something I researched, tested or built.</p>
+    <div class="acts"><a class="btn solid" href="#projects">Skip to the work</a><a class="btn" href="vinayak-resume.pdf">Resume (PDF)</a></div>
   </div>
-  <div class="bill"><div class="slip">
-    <header><b>Work, itemised</b><span>2025–26</span></header>
-    <ul>
-      <li><a href="work/evenly.html"><span><strong>Evenly</strong><small>Live app for splitting bills</small></span><span class="fig">26<small>interviews</small></span></a></li>
-      <li><a href="work/zepto.html"><span><strong>Zepto</strong><small>Growing basket size</small></span><span class="fig">67<small>respondents</small></span></a></li>
-      <li><a href="work/uber.html"><span><strong>Uber</strong><small>Fixing the pickup</small></span><span class="fig">12<small>interviews</small></span></a></li>
-      <li><a href="work/nykaa.html"><span><strong>Nykaa</strong><small>Buying a gift with confidence</small></span><span class="fig">₹1,500<small>gift budget</small></span></a></li>
-      <li><a href="sdoh-health-forecasting.pdf"><span><strong>Health forecasting</strong><small>Co-authored research paper</small></span><span class="fig">2,585<small>ZIP codes</small></span></a></li>
-    </ul>
-    <span class="stamp">Open to APM roles</span>
-  </div></div>
+  <div class="hud">
+    <div id="place" hidden aria-live="polite"><h2></h2><p></p><div class="acts"><a class="btn solid" href="#projects"></a><a class="btn" href="#projects"></a></div></div>
+    <div class="hint">Tap a place<b class="keys">, or use the arrow keys</b><span id="count">0 of 7 places visited</span><button type="button" id="overview">Back to the overview</button></div>
+  </div>
+</section>
+
+<div id="projects"></div>
+<section class="band play c-evenly" id="play-evenly"><div class="in">
+  <div class="copy"><h2>Evenly gets friends paid back without the awkward ask</h2>
+    <p class="lede">My product capstone: a live app, taken from 26 interviews to launch in December 2026. Friends open a private link and see only what they owe.</p><p>In my survey, 10 of 16 people hadn’t fully settled their last outing together.</p>
+    <div class="acts"><a class="btn solid" href="work/evenly.html">Read the case study</a><a class="btn" href="https://p8ak.github.io/evenly/">Open the real app</a></div>
+    <p class="fine">This is a small copy of the idea, made for this page.</p></div>
+  <div data-demo="evenly"></div>
 </div></section>
 
-<section class="band table feature" id="projects"><div class="in">
-  <div>
-    <h2>Evenly gets friends paid back without anyone having to ask</h2>
-    <p class="lede soft">My product capstone, taken from interviews to a live app in December 2026. Snap the bill, tap who had what, and each friend gets a private link showing only what they owe.</p>
-    <ul class="facts">
-      <li><span class="fig">10 of 16</span>hadn’t fully settled their last outing</li>
-      <li><span class="fig">15</span>ideas ranked with RICE before building</li>
-      <li><span class="fig">10 days</span>to build it with Claude Code</li>
-    </ul>
-    <div class="acts"><a class="btn solid" href="work/evenly.html">Read the case study</a><a class="btn" href="https://p8ak.github.io/evenly/">Open the app</a></div>
-  </div>
-  <div class="phones">
-    <img src="assets/evenly-table.webp" width="385" height="844" alt="Evenly group screen: a trip’s shared costs drawn as pizza, drinks and tickets on a wooden table">
-    <img src="assets/evenly-bill.webp" width="780" height="1688" alt="Evenly reading a restaurant bill and splitting four items between three friends">
-  </div>
+<section class="band play c-zepto flip" id="play-zepto"><div class="in">
+  <div class="copy"><h2>Zepto: grow the basket without adding friction</h2>
+    <p class="lede">Zepto already wins on speed, so why do baskets stay small? A survey of 67 people showed four kinds of shopper, and pointed to suggestions that arrive at the right moment.</p>
+    <div class="acts"><a class="btn" href="work/zepto.html">Read the case study</a></div>
+    <p class="fine">The ₹372 average is my estimate from the case. Item prices are examples.</p></div>
+  <div data-demo="zepto"></div>
 </div></section>
 
-<section class="band" id="case-studies"><div class="in">
-  <h2>Three products I took apart</h2>
-  <article class="case"><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A shopping basket holding three items, with two empty outlines beside them">
-  <rect width="560" height="400" fill="#4a1f86"/><path d="M0 312h560v88H0z" fill="#35135f"/>
-  <ellipse cx="280" cy="350" rx="190" ry="16" fill="#250b46"/>
-  <path d="M168 190C176 66 384 66 392 190" fill="none" stroke="#f4b740" stroke-width="13" stroke-linecap="round"/>
-  <g><path d="M152 118h54v100h-54z" fill="#fff"/><path d="M152 118l12-24h30l12 24z" fill="#dcd3ea"/><path d="M152 150h54v34h-54z" fill="#ff4a1c"/><path d="M190 118h16v100h-16z" fill="#1b1a18" opacity=".12"/></g>
-  <g><circle cx="248" cy="170" r="35" fill="#ff7a4f"/><path d="M262 138a35 35 0 0 1-16 67 35 35 0 0 0 16-67z" fill="#d8431b"/><path d="M247 136c2-13 10-19 20-20-1 12-8 19-20 20z" fill="#7fc46b"/></g>
-  <g fill="none" stroke="#c9b3ea" stroke-width="4" stroke-dasharray="10 9"><rect x="296" y="112" width="48" height="100" rx="8"/><circle cx="380" cy="172" r="28"/></g>
-  <path d="M112 200h336l-32 138a16 16 0 0 1-16 12H160a16 16 0 0 1-16-12z" fill="#ffcf5c"/><path d="M362 200h86l-32 138a16 16 0 0 1-16 12h-62z" fill="#e5a62c"/>
-  <path d="M102 188h356a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10H102a10 10 0 0 1-10-10v-10a10 10 0 0 1 10-10z" fill="#ffe09a"/>
-  <g stroke="#a87412" stroke-width="9" stroke-linecap="round"><path d="M176 246l12 72M228 246l5 72M280 246v72M332 246l-5 72M384 246l-12 72"/></g>
-</svg></div><div>
-    <h3>Zepto: grow the basket without adding friction</h3>
-    <p>Zepto already wins on speed, so why do baskets stay small? A survey of 67 people showed four kinds of shopper, which led to three feature ideas ranked by reach, impact, confidence and effort.</p>
-    <a class="more" href="work/zepto.html">Read the Zepto case</a></div></article>
-  <article class="case"><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A location pin in the middle of a road, and a dotted walk to a tea stall where the car is waiting">
-  <rect width="560" height="400" fill="#8fd0d1"/><circle cx="452" cy="76" r="34" fill="#fff3c9"/>
-  <path d="M0 128h74V70h84v58h54V96h96v32h78V56h78v72h96v116H0z" fill="#6bb4b8"/>
-  <path d="M0 236h560v164H0z" fill="#1d3f47"/><path d="M0 236h560v18H0z" fill="#d9e4df"/><path d="M0 254h560v7H0z" fill="#9fb4b0"/>
-  <path d="M20 338h70M130 338h70M350 338h70M460 338h70" stroke="#f4f1ec" stroke-width="7" opacity=".55"/>
-  <g><path d="M352 130h152v106H352z" fill="#fff"/><path d="M456 130h48v106h-48z" fill="#d5dedb"/><path d="M340 104h176l12 40H328z" fill="#ff4a1c"/><path d="M374 104h34l-3 40h-38zM442 104h34l10 40h-39z" fill="#fff"/><path d="M340 188h176v15H340z" fill="#8a4a25"/><path d="M384 170h22l-4 18h-14zM418 170h22l-4 18h-14z" fill="#b8763f"/><path d="M340 203h12v33h-12zM504 203h12v33h-12z" fill="#6d3718"/></g>
-  <path d="M148 324C190 282 250 262 334 250" fill="none" stroke="#ffd35c" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"/>
-  <ellipse cx="126" cy="342" rx="34" ry="9" fill="#0f272d"/><path d="M126 340c-34-46-50-70-50-98a50 50 0 0 1 100 0c0 28-16 52-50 98z" fill="#fff"/><path d="M126 340c34-46 50-70 50-98a50 50 0 0 0-50-50c22 10 30 28 30 50 0 28-10 54-30 98z" fill="#cbd8d6"/><circle cx="126" cy="242" r="18" fill="#1d3f47"/>
-  <ellipse cx="428" cy="306" rx="82" ry="8" fill="#0f272d"/><path d="M352 278c2-10 10-14 22-15l22-25h54l26 25c18 1 28 6 28 20v18H352z" fill="#f4f1ec"/><path d="M352 288h152v13H352z" fill="#c4cdca"/><path d="M400 246h20v18h-35zM428 246h19l18 18h-37z" fill="#1d3f47"/><circle cx="384" cy="301" r="14" fill="#111"/><circle cx="472" cy="301" r="14" fill="#111"/><circle cx="384" cy="301" r="5" fill="#aaa"/><circle cx="472" cy="301" r="5" fill="#aaa"/>
-</svg></div><div>
-    <h3>Uber: the ride is booked, the pickup isn’t</h3>
-    <p>A precise pin can still be a bad place to meet. In my interviews, 9 of 12 people had considered or been through a cancellation at pickup, and people were already using shops and gates to find each other.</p>
-    <a class="more" href="work/uber.html">Read the Uber case</a></div></article>
-  <article class="case"><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A shelf crowded with beauty products above one wrapped gift box">
-  <rect width="560" height="400" fill="#f8c3d3"/><path d="M0 332h560v68H0z" fill="#e88fab"/>
-  <g transform="translate(48 34)"><g fill="#d95f86">
-  <path d="M6 26h28v72H6z"/><path d="M58 50h50v48H58z"/><path d="M132 16h26v82h-26z"/><path d="M184 58h58v40h-58z"/><path d="M268 30h32v68h-32z"/><path d="M326 50h48v48h-48z"/><path d="M400 20h28v78h-28z"/></g>
-  <g fill="#a93660"><path d="M12 10h16v16H12zM68 40h30v10H68zM137 0h16v16h-16zM190 48h46v10h-46zM276 14h16v16h-16zM334 40h32v10h-32zM406 4h16v16h-16z"/></g></g>
-  <path d="M30 132h500v14H30z" fill="#fff"/><path d="M30 146h500v7H30z" fill="#d98aa5"/>
-  <ellipse cx="284" cy="358" rx="136" ry="13" fill="#b9547a"/>
-  <path d="M172 232h216v124H172z" fill="#fff"/><path d="M334 232h54v124h-54z" fill="#f0dbe2"/>
-  <path d="M158 204h244v36H158z" fill="#fff"/><path d="M158 234h244v6H158z" fill="#e3c5cf"/><path d="M340 204h62v36h-62z" fill="#f0dbe2"/>
-  <path d="M262 204h36v152h-36z" fill="#ff4a1c"/><path d="M286 204h12v152h-12z" fill="#c93510"/>
-  <path d="M280 204c-24-46-84-44-78-16 4 18 44 20 78 16zM280 204c24-46 84-44 78-16-4 18-44 20-78 16z" fill="#ff4a1c"/><path d="M280 204c-18-24-52-30-56-18-2 10 26 18 56 18zM280 204c18-24 52-30 56-18 2 10-26 18-56 18z" fill="#c93510"/><circle cx="280" cy="203" r="12" fill="#ff7a55"/>
-</svg></div><div>
-    <h3>Nykaa: from “I need a gift” to a confident purchase</h3>
-    <p>I took a real gifting brief, Rakshabandhan on a ₹1,500 budget, and mapped every step from login to payment, looking for the moments where choice turned into effort.</p>
-    <a class="more" href="work/nykaa.html">Read the Nykaa case</a></div></article>
+<section class="band play c-uber" id="play-uber"><div class="in">
+  <div class="copy"><h2>Uber: the ride is booked, the pickup isn’t</h2>
+    <p class="lede">A precise pin can still be a bad place to meet. In my interviews, 9 of 12 people had considered or been through a cancellation at pickup, and people were already using landmarks to find each other.</p>
+    <div class="acts"><a class="btn" href="work/uber.html">Read the case study</a></div>
+    <p class="fine">An imaginary street, to show the idea.</p></div>
+  <div data-demo="uber"></div>
 </div></section>
 
-<section class="band tint"><div class="in">
+<section class="band play c-nykaa flip" id="play-nykaa"><div class="in">
+  <div class="copy"><h2>Nykaa: from “I need a gift” to a confident purchase</h2>
+    <p class="lede">I took a real gifting brief, Rakshabandhan on a ₹1,500 budget, and mapped every step from login to payment to see where choice turned into effort.</p>
+    <div class="acts"><a class="btn" href="work/nykaa.html">Read the case study</a></div>
+    <p class="fine">Products and prices are examples.</p></div>
+  <div data-demo="nykaa"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>How I decide what to build first</h2>
+  <p class="lede soft" style="margin:16px 0 34px">These are eight ideas from Evenly’s backlog with my real RICE scores. Pick one, change the numbers and watch the plan reorder itself.</p>
+  <div data-demo="rice"></div>
+</div></section>
+
+<section class="band tint" id="more-work"><div class="in">
   <h2>Research, strategy and social ventures</h2>
   <ul class="rows">
-    <li><h3>Health forecasting by ZIP code</h3><div><p>Co-authored an IEEE conference paper predicting health outcomes across 2,585 California ZIP codes from social and economic data. XGBoost reached a test R² of 0.992.</p><a class="more" href="sdoh-health-forecasting.pdf">Read the paper (PDF)</a></div></li>
-    <li><h3>BLITZ sports hydration</h3><div><p>Positioning, pricing and launch plan for a natural, sugar-free drink made for everyday active people.</p><a class="more" href="work/blitz.html">Read the BLITZ case</a></div></li>
+    <li><h3>Health forecasting by ZIP code</h3><p>Co-authored an IEEE conference paper predicting health outcomes across 2,585 California ZIP codes from social and economic data. XGBoost reached a test R² of 0.992.</p><a class="more" href="sdoh-health-forecasting.pdf">Read the paper (PDF)</a></li>
+    <li><h3>BLITZ sports hydration</h3><p>Positioning, pricing and launch plan for a natural, sugar-free drink made for everyday active people.</p><a class="more" href="work/blitz.html">Read the BLITZ case</a></li>
     <li><h3>Sanraksha soap upcycling</h3><p>A circular model that collects part-used hotel soap and turns it into new bars, with a cost structure for the first 1,000 units.</p></li>
     <li><h3>Heritage Haven</h3><p>A marketplace concept connecting Odisha’s artisans with shoppers and corporate gifting buyers.</p></li>
   </ul>
 </div></section>
 
-<section class="band table" id="journey"><div class="in">
-  <h2>Experience</h2>
-  <ul class="rows">
-    <li><div><h3>Amdocs</h3><span class="when soft">Software Engineering Intern<br>Jan–Jun 2026</span></div><ul>
-      <li>Validated releases across 4 telecom platform modules that serve millions of subscribers.</li>
-      <li>Found, documented and retested 50+ defects, contributing to 95%+ first-release stability.</li>
-      <li>Checked end-to-end customer workflows with Postman and PostgreSQL, contributing to about 20% fewer defects slipping past release.</li></ul></li>
-    <li><div><h3>Insight Alpha</h3><span class="when soft">Market Research &amp; Strategy Intern<br>Jun–Aug 2025</span></div><ul>
-      <li>Profiled 300+ private equity firms, hedge funds and family offices for 15+ client engagements.</li>
-      <li>Automated research and lead generation with AI tools and data APIs, raising throughput by about 40%.</li></ul></li>
-    <li><div><h3>ONGC Videsh</h3><span class="when soft">IT Intern<br>May–Jun 2024</span></div><p>Mapped SAP workflows across 3 business units and supported requirements analysis for digital transformation.</p></li>
-    <li><div><h3>Growth Foundation of India</h3><span class="when soft">Research Intern<br>Jul–Oct 2023</span></div><p>Researched tribal health and education initiatives and prepared funding proposals with stakeholders.</p></li>
-    <li><div><h3>Enactus KISS–KIIT</h3><span class="when soft">2023–2024</span></div><p>Led go-to-market strategy for 2 social projects.</p></li>
-  </ul>
+<section class="band c-road" id="journey"><div class="in">
+  <h2>The route so far</h2>
+  <div class="route">
+    <div class="stops" role="tablist" aria-label="Experience">
+      <button type="button" role="tab" id="tab-0" aria-controls="stop-0" aria-selected="true">Amdocs<small>2026</small></button>
+      <button type="button" role="tab" id="tab-1" aria-controls="stop-1" aria-selected="false">Insight Alpha<small>2025</small></button>
+      <button type="button" role="tab" id="tab-2" aria-controls="stop-2" aria-selected="false">ONGC Videsh<small>2024</small></button>
+      <button type="button" role="tab" id="tab-3" aria-controls="stop-3" aria-selected="false">Enactus KIIT<small>2023–24</small></button>
+      <button type="button" role="tab" id="tab-4" aria-controls="stop-4" aria-selected="false">Growth Foundation<small>2023</small></button>
+    </div>
+    <div class="stop" role="tabpanel" id="stop-0" aria-labelledby="tab-0"><div><h3>Amdocs</h3><span class="when">Software Engineering Intern<br>Jan–Jun 2026</span></div><ul><li>Validated releases across 4 telecom platform modules that serve millions of subscribers.</li><li>Found, documented and retested 50+ defects, contributing to 95%+ first-release stability.</li><li>Checked end-to-end customer workflows with Postman and PostgreSQL, contributing to about 20% fewer defects slipping past release.</li></ul></div>
+    <div class="stop" role="tabpanel" id="stop-1" aria-labelledby="tab-1"><div><h3>Insight Alpha</h3><span class="when">Market Research &amp; Strategy Intern<br>Jun–Aug 2025</span></div><ul><li>Profiled 300+ private equity firms, hedge funds and family offices for 15+ client engagements.</li><li>Automated research and lead generation with AI tools and data APIs, raising throughput by about 40%.</li></ul></div>
+    <div class="stop" role="tabpanel" id="stop-2" aria-labelledby="tab-2"><div><h3>ONGC Videsh</h3><span class="when">IT Intern<br>May–Jun 2024</span></div><p>Mapped SAP workflows across 3 business units and supported requirements analysis for digital transformation.</p></div>
+    <div class="stop" role="tabpanel" id="stop-3" aria-labelledby="tab-3"><div><h3>Enactus KIIT</h3><span class="when">Enactus KISS–KIIT<br>2023–2024</span></div><p>Led go-to-market strategy for 2 social projects.</p></div>
+    <div class="stop" role="tabpanel" id="stop-4" aria-labelledby="tab-4"><div><h3>Growth Foundation</h3><span class="when">Research Intern, Growth Foundation of India<br>Jul–Oct 2023</span></div><p>Researched tribal health and education initiatives and prepared funding proposals with stakeholders.</p></div>
+  </div>
 </div></section>
 
 <section class="band"><div class="in split">
@@ -152,7 +126,7 @@
     <li><b>B.Tech, Computer Science Engineering</b>KIIT, Bhubaneswar, 2026</li></ul></div>
 </div></section>
 
-<section class="band hot" id="contact"><div class="in end">
+<section class="band c-grass" id="contact"><div class="in end">
   <div><h2>Hiring for a product team? Let’s talk.</h2>
     <p class="lede">I’m looking for associate product manager and early-career product roles.</p>
     <div class="acts"><a class="btn solid" href="mailto:pathakvinayak31@gmail.com">Email me</a><button class="btn" id="copy-email" type="button" data-email="pathakvinayak31@gmail.com" hidden>Copy email address</button></div></div>
@@ -161,6 +135,6 @@
 </main>
 
 <footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

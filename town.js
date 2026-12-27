@@ -1,0 +1,449 @@
+// The 3D town on the home page. Each place on the ring road is a piece of work.
+// Tap the ground or a place to drive there, or use the arrow keys.
+import * as THREE from './assets/vendor/three.module.min.js';
+
+const TAU = Math.PI * 2;
+const ROAD = 11;        // ring road radius
+const LOTS = 17.3;      // distance of the buildings from the centre
+const ISLAND = 24;
+
+const PLACES = [
+  { id: 'evenly', name: 'Evenly café', title: 'Evenly', text: 'My live app for splitting bills. 26 interviews, then 10 days of building.', go: '#play-evenly', cta: 'Split a bill', more: 'work/evenly.html' },
+  { id: 'zepto', name: 'Zepto store', title: 'Zepto', text: 'Why do baskets stay small when delivery is this fast?', go: '#play-zepto', cta: 'Fill a basket', more: 'work/zepto.html' },
+  { id: 'research', name: 'Research lab', title: 'Health forecasting', text: 'A co-authored paper predicting health outcomes across 2,585 ZIP codes.', go: '#more-work', cta: 'See the research', more: 'sdoh-health-forecasting.pdf', moreText: 'Read the paper' },
+  { id: 'office', name: 'Office tower', title: 'Experience', text: 'Amdocs, Insight Alpha, ONGC Videsh and more, one stop at a time.', go: '#journey', cta: 'Ride the route' },
+  { id: 'uber', name: 'Uber pickup', title: 'Uber', text: 'The ride is booked. So why is the pickup still hard?', go: '#play-uber', cta: 'Move the pin', more: 'work/uber.html' },
+  { id: 'nykaa', name: 'Nykaa gifts', title: 'Nykaa', text: 'From “I need a gift” to a confident purchase.', go: '#play-nykaa', cta: 'Find a gift', more: 'work/nykaa.html' },
+  { id: 'contact', name: 'Post box', title: 'Say hello', text: 'I’m looking for associate product manager roles.', go: '#contact', cta: 'Get in touch' },
+];
+// The tall tower sits at the far side, so it never hides the scooter.
+PLACES.forEach((p, i) => { p.angle = Math.PI + ((i - 3) * TAU) / PLACES.length; });
+
+/* ---------- static geometry, merged into two meshes ---------- */
+
+class Builder {
+  constructor() { this.parts = { solid: [], glow: [] }; this.base = new THREE.Matrix4(); }
+  add(geometry, color, x, y, z, { ry = 0, rx = 0, rz = 0, sx = 1, sy = 1, sz = 1, kind = 'solid' } = {}) {
+    const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+    const local = new THREE.Matrix4().compose(
+      new THREE.Vector3(x, y, z),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)),
+      new THREE.Vector3(sx, sy, sz));
+    g.applyMatrix4(local.premultiply(this.base));
+    this.parts[kind].push({ g, c: new THREE.Color(color) });
+    return this;
+  }
+  box(w, h, d, color, x, y, z, o) { return this.add(new THREE.BoxGeometry(w, h, d), color, x, y + h / 2, z, o); }
+  cyl(r1, r2, h, color, x, y, z, o = {}) { return this.add(new THREE.CylinderGeometry(r1, r2, h, o.seg || 12), color, x, y + h / 2, z, o); }
+  ball(r, color, x, y, z, o = {}) { return this.add(new THREE.IcosahedronGeometry(r, o.detail ?? 1), color, x, y, z, o); }
+  mesh(kind, material) {
+    const list = this.parts[kind];
+    const count = list.reduce((n, p) => n + p.g.attributes.position.count, 0);
+    const position = new Float32Array(count * 3), color = new Float32Array(count * 3);
+    let at = 0;
+    for (const { g, c } of list) {
+      const src = g.attributes.position;
+      position.set(src.array, at * 3);
+      for (let i = 0; i < src.count; i++) c.toArray(color, (at + i) * 3);
+      at += src.count;
+    }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(position, 3));
+    out.setAttribute('color', new THREE.BufferAttribute(color, 3));
+    out.computeVertexNormals();
+    return new THREE.Mesh(out, material);
+  }
+}
+
+const BUILD = {
+  evenly(b) {
+    b.box(6, 3, 3.6, '#fff4df', 0, 0, -1).box(6.4, .35, 4, '#c8452d', 0, 3, -1);
+    for (let i = 0; i < 6; i++) b.box(1.02, .16, 1.5, i % 2 ? '#ffffff' : '#ff5c39', -2.55 + i * 1.02, 2.3, 1.4, { rx: .35 });
+    b.box(1.1, 1.9, .12, '#7a3b22', -1.9, 0, .84).box(2.6, 1.2, .1, '#ffe08a', .9, .8, .84, { kind: 'glow' });
+    b.cyl(1.05, 1.05, .14, '#b8733f', 1.5, 1, 3.4).cyl(.1, .1, 1, '#5c3a22', 1.5, 0, 3.4);
+    b.cyl(.55, .55, .08, '#f7c45b', 1.5, 1.14, 3.4).cyl(.44, .44, .1, '#e2542f', 1.5, 1.15, 3.4);
+    b.cyl(.05, .05, 2.6, '#f4f4f4', 1.5, 1, 3.4).cyl(.04, 1.7, .8, '#ff5c39', 1.5, 3, 3.4, { seg: 8 });
+    for (const x of [.1, 2.9]) b.cyl(.36, .36, .55, '#2f6fde', x, 0, 3.4);
+    b.box(2, 1.9, .18, '#ffffff', 1.4, 3.35, -.4).box(1.3, .14, .2, '#c9ced6', 1.4, 4.7, -.38).box(1.3, .14, .2, '#c9ced6', 1.4, 4.35, -.38).box(.8, .22, .2, '#ff5c39', 1.15, 3.8, -.38);
+  },
+  zepto(b) {
+    b.box(6.2, 3.1, 4, '#6b35c9', 0, 0, -1).box(6.5, .4, 4.3, '#4a1f96', 0, 3.1, -1);
+    b.box(2.6, 2.1, .1, '#ffd43b', -1.4, 0, 1.03).box(2.2, .1, .14, '#e0b21c', -1.4, .6, 1.06).box(2.2, .1, .14, '#e0b21c', -1.4, 1.2, 1.06);
+    b.box(2, 1.2, .1, '#ffe9a6', 1.6, .9, 1.03, { kind: 'glow' });
+    b.cyl(1.35, 1, 1.1, '#ffd43b', 0, 3.5, -.8, { seg: 10 }).ball(.55, '#ff5c39', -.5, 4.75, -.6).ball(.5, '#57b947', .5, 4.7, -1).box(.6, 1.1, .6, '#ffffff', .1, 4.3, -.2);
+    b.box(.9, .8, .9, '#c98f52', 2.4, 0, 2.4).box(.8, .7, .8, '#dba768', 2.3, .8, 2.5, { ry: .4 }).box(.9, .8, .9, '#c98f52', 1.2, 0, 2.7, { ry: -.3 });
+  },
+  research(b) {
+    b.cyl(2.7, 2.9, 2.3, '#f1f5fa', 0, 0, -1, { seg: 16 }).cyl(2.95, 2.95, .3, '#2f8f9d', 0, 2.3, -1, { seg: 16 });
+    b.add(new THREE.SphereGeometry(2.5, 16, 6, 0, TAU, 0, Math.PI / 2), '#48b6c4', 0, 2.6, -1);
+    b.cyl(.42, .55, 3, '#f1f5fa', .5, 3.4, .3, { rx: .8, seg: 10 }).cyl(.46, .46, .2, '#ffd43b', .5, 5.4, 1.55, { rx: .8, seg: 10 });
+    b.box(1.1, 1.6, .2, '#17375e', 0, 0, 1.78);
+    for (const s of [-1, 1]) b.box(.8, .8, .2, '#fff0b8', s * 1.5, .9, 1.28, { ry: s * .5, kind: 'glow' });
+    // Bar chart on the lawn
+    [.7, 1.2, 1.7, 2.3].forEach((h, i) => b.box(.45, h, .45, ['#8bd0ff', '#4aa3f0', '#2f6fde', '#ff5c39'][i], 2.1 + i * .58, 0, 2.5));
+  },
+  office(b) {
+    b.box(4.2, 7.6, 3.6, '#2f6fde', -.6, 0, -1.4).box(4.5, .35, 3.9, '#1c4aa3', -.6, 7.6, -1.4).box(2.8, 5.6, 3, '#e8eef7', 2.4, 0, -1).box(3, .3, 3.2, '#b9c6d9', 2.4, 5.6, -1);
+    for (let f = 0; f < 5; f++) for (let c = 0; c < 4; c++) b.box(.62, .8, .1, '#d9f1ff', -2.1 + c, 1.9 + f * 1.15, .42, { kind: 'glow' });
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 2; c++) b.box(.7, .8, .1, '#d9f1ff', 2.05 + c * 1.05, 1.2 + f * 1.4, .52, { kind: 'glow' });
+    b.box(1.3, 1.4, .2, '#10243e', -.6, 0, .42).cyl(.06, .06, 1.8, '#ffffff', -.6, 7.9, -1.4).ball(.2, '#ff5c39', -.6, 9.8, -1.4, { kind: 'glow' });
+  },
+  uber(b) {
+    b.box(4.4, .22, 2.2, '#c9d2dd', -.6, 0, -.6).box(4.4, 2.4, .12, '#9ed8e6', -.6, .2, -1.6);
+    for (const x of [-2.7, 1.5]) b.box(.16, 2.8, .16, '#10243e', x, .2, .2);
+    b.box(4.8, .24, 2.5, '#10243e', -.6, 2.9, -.6).box(2.6, .16, .7, '#c98f52', -.6, .8, -1);
+    b.box(2.6, 2, 2.4, '#fff4df', 3.4, 0, -2.2);
+    for (let i = 0; i < 4; i++) b.box(.72, .14, 1.2, i % 2 ? '#ffffff' : '#ff5c39', 2.33 + i * .72, 1.9, -.6, { rx: .3 });
+    b.box(2.6, .9, .4, '#a9683a', 3.4, 0, -.7).cyl(.16, .2, .4, '#c0c7cf', 3, .9, -.7).cyl(.16, .2, .4, '#c0c7cf', 3.7, .9, -.7);
+  },
+  nykaa(b) {
+    b.box(5, 3.9, 4, '#ff7fab', 0, 0, -1).box(5.5, .9, 4.5, '#ff5c92', 0, 3.9, -1);
+    b.box(.9, 3.92, 4.06, '#ffffff', 0, 0, -1).box(.92, .92, 4.56, '#ffffff', 0, 3.9, -1).box(5.52, .92, .8, '#ffffff', 0, 3.9, -1);
+    for (const s of [-1, 1]) b.add(new THREE.TorusGeometry(.75, .25, 6, 12), '#ffffff', s * .75, 5.4, -1, { sx: 1.15, rz: s * .35 });
+    b.ball(.38, '#ffd43b', 0, 5.15, -1);
+    b.box(1.3, 1.2, .12, '#fff0b8', -1.5, 1, 1.03, { kind: 'glow' }).box(1.3, 1.2, .12, '#fff0b8', 1.5, 1, 1.03, { kind: 'glow' }).box(.92, 1.9, .14, '#a92c5c', 0, 0, 1.05);
+    b.cyl(.3, .36, 1, '#ff5c92', -2.6, 0, 2.2).cyl(.18, .18, .4, '#ffd43b', -2.6, 1, 2.2).cyl(.42, .42, .6, '#ffffff', -1.7, 0, 2.7).cyl(.44, .44, .16, '#ff7fab', -1.7, .6, 2.7);
+  },
+  contact(b) {
+    b.box(1, 1.3, 1, '#7a4a2a', 0, 0, 0).box(2.4, 1.9, 3.2, '#ff5c39', 0, 1.3, 0);
+    b.add(new THREE.CylinderGeometry(1.2, 1.2, 3.2, 14, 1, false, 0, Math.PI), '#ff5c39', 0, 3.2, 0, { rx: Math.PI / 2, rz: Math.PI / 2 });
+    b.box(1.6, .2, .1, '#10243e', 0, 2.6, 1.62).box(.12, 1.5, .5, '#ffd43b', 1.3, 2.6, -.4).box(.12, .6, 1, '#ffd43b', 1.3, 3.7, -.1);
+    b.box(1.3, .85, .06, '#ffffff', 0, 2.75, 1.75, { rx: -.25 });
+  },
+};
+
+function buildStatic() {
+  const b = new Builder();
+  b.cyl(ISLAND, ISLAND + .6, 1.2, '#7fd069', 0, -1.2, 0, { seg: 56 });
+  b.cyl(ISLAND + .6, ISLAND - 5, 4.5, '#b9824f', 0, -5.7, 0, { seg: 28 });
+  const flat = (r1, r2, color, y) => b.add(new THREE.RingGeometry(r1, r2, 72), color, 0, y, 0, { rx: -Math.PI / 2 });
+  flat(ROAD - 2.3, ROAD + 2.3, '#e9edf2', .03);
+  flat(ROAD - 1.9, ROAD + 1.9, '#4b5a70', .05);
+  for (let i = 0; i < 40; i++) {
+    const a = (i / 40) * TAU;
+    b.box(.16, .02, .8, '#ffffff', Math.sin(a) * ROAD, .055, Math.cos(a) * ROAD, { ry: a + Math.PI / 2 });
+  }
+  // Fountain in the middle
+  b.cyl(3, 3.2, .5, '#e9edf2', 0, 0, 0, { seg: 20 }).cyl(2.6, 2.6, .08, '#4fc3f7', 0, .48, 0, { seg: 20 });
+  b.cyl(.4, .6, 1.7, '#e9edf2', 0, .4, 0, { seg: 10 }).cyl(1.2, .5, .4, '#e9edf2', 0, 2, 0, { seg: 12 }).cyl(1, 1, .08, '#4fc3f7', 0, 2.36, 0, { seg: 12 });
+
+  // Repeatable scatter, so the town looks the same on every visit
+  let seed = 11;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const greens = ['#3fa34d', '#57b947', '#2f8f4e'];
+  for (let i = 0; i < 90; i++) {
+    const a = rand() * TAU, outer = rand() > .3, r = outer ? 14.4 + rand() * 8.6 : 4.6 + rand() * 3.2;
+    const near = PLACES.some((p) => outer && Math.abs(Math.atan2(Math.sin(a - p.angle), Math.cos(a - p.angle))) * r < 5.4 && r < 22);
+    if (near) continue;
+    const x = Math.sin(a) * r, z = Math.cos(a) * r, s = .7 + rand() * .6, g = greens[Math.floor(rand() * 3)];
+    if (rand() > .45) b.cyl(.16 * s, .22 * s, .9 * s, '#8a5a34', x, 0, z, { seg: 6 }).ball(.95 * s, g, x, 1.65 * s, z).ball(.6 * s, g, x + .4 * s, 2.3 * s, z);
+    else if (rand() > .4) b.cyl(.16 * s, .2 * s, .5 * s, '#8a5a34', x, 0, z, { seg: 6 }).cyl(0, 1 * s, 1.5 * s, g, x, .5 * s, z, { seg: 7 }).cyl(0, .75 * s, 1.3 * s, g, x, 1.3 * s, z, { seg: 7 });
+    else b.ball(.2, ['#ffd43b', '#ff7fab', '#ffffff'][i % 3], x, .2, z, { detail: 0 });
+  }
+  // Street lamps
+  for (let i = 0; i < 14; i++) {
+    const a = ((i + .5) / 14) * TAU + .02, x = Math.sin(a) * (ROAD - 2.7), z = Math.cos(a) * (ROAD - 2.7);
+    b.cyl(.06, .08, 2.3, '#10243e', x, 0, z, { seg: 6 }).ball(.24, '#fff0b8', x, 2.45, z, { kind: 'glow' });
+  }
+  for (const p of PLACES) {
+    b.base.makeRotationY(p.angle + Math.PI).setPosition(Math.sin(p.angle) * LOTS, 0, Math.cos(p.angle) * LOTS);
+    b.box(9, .06, 7.4, '#dfe6ee', 0, 0, -.2);
+    BUILD[p.id](b);
+  }
+  b.base.identity();
+  return b;
+}
+
+const toy = () => new THREE.MeshLambertMaterial({ vertexColors: true });
+
+function makeScooter() {
+  const b = new Builder();
+  b.box(.62, .22, 1.5, '#ffd43b', 0, .42, 0).box(.62, .95, .2, '#ffd43b', 0, .45, .72, { rx: -.2 }).box(.56, .55, .7, '#ffd43b', 0, .6, -.5).box(.5, .14, .8, '#10243e', 0, 1.14, -.45);
+  b.box(.95, .1, .1, '#10243e', 0, 1.45, .55).box(.85, .8, .72, '#2f6fde', 0, 1.25, -1.05).box(.87, .12, .74, '#ffffff', 0, 1.6, -1.05);
+  for (const z of [.85, -.7]) b.add(new THREE.CylinderGeometry(.34, .34, .2, 12), '#10243e', 0, .34, z, { rz: Math.PI / 2 }).add(new THREE.CylinderGeometry(.16, .16, .22, 10), '#e9edf2', 0, .34, z, { rz: Math.PI / 2 });
+  // Rider
+  b.box(.5, .75, .36, '#ff5c39', 0, 1.25, -.25).ball(.27, '#b87748', 0, 2.24, -.2).add(new THREE.SphereGeometry(.35, 10, 6, 0, TAU, 0, Math.PI * .55), '#ffffff', 0, 2.3, -.22);
+  for (const s of [-1, 1]) b.box(.15, .15, .8, '#ff5c39', s * .33, 1.6, .15, { rx: .2 }).box(.2, .2, .75, '#17375e', s * .17, 1.12, .05).box(.18, .55, .2, '#17375e', s * .17, .62, .4);
+  b.ball(.13, '#fff6cf', 0, 1.2, .9, { kind: 'glow' });
+  return b;
+}
+
+function makeCar() {
+  const b = new Builder();
+  b.box(1.3, .5, 2.7, '#ffffff', 0, .3, 0).box(1.14, .5, 1.4, '#9ed8e6', 0, .8, -.1).box(1.16, .1, 1.3, '#ffffff', 0, 1.28, -.1).box(1.32, .14, 2.72, '#10243e', 0, .42, 0);
+  for (const s of [-1, 1]) for (const z of [.85, -.85]) b.add(new THREE.CylinderGeometry(.3, .3, .2, 10), '#10243e', s * .62, .3, z, { rz: Math.PI / 2 });
+  for (const s of [-1, 1]) b.box(.26, .16, .06, '#fff6cf', s * .4, .52, 1.36, { kind: 'glow' });
+  return b;
+}
+
+/* ---------- the running scene ---------- */
+
+export function startTown(stage, { night, onVisit, calm }) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.prepend(renderer.domElement);
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 1, 220);
+  const sky = new THREE.HemisphereLight('#ffffff', '#9fc58d', 1.9);
+  const sun = new THREE.DirectionalLight('#fff1d6', 2.5);
+  sun.position.set(-22, 34, 20);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.normalBias = .06;
+  Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, near: 5, far: 90 });
+  scene.add(sky, sun);
+
+  const glows = [];
+  const assemble = (b, shadows) => {
+    const group = new THREE.Group();
+    const solid = b.mesh('solid', toy());
+    solid.castShadow = solid.receiveShadow = shadows;
+    group.add(solid);
+    if (b.parts.glow.length) {
+      const m = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: '#ffcf6b', emissiveIntensity: 0 });
+      glows.push(m);
+      group.add(b.mesh('glow', m));
+    }
+    return group;
+  };
+  scene.add(assemble(buildStatic(), true));
+
+  const blob = (w, l) => {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshBasicMaterial({ color: '#10243e', transparent: true, opacity: .28, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.scale.set(w, l, 1); m.position.y = .08;
+    return m;
+  };
+  const scooter = assemble(makeScooter(), false);
+  scooter.add(blob(.6, 1.3)); scooter.scale.setScalar(1.25);
+  const car = assemble(makeCar(), false);
+  car.add(blob(.9, 1.6));
+  scene.add(scooter, car);
+
+  // A floating pin over the pickup point
+  const pinShape = new Builder();
+  pinShape.ball(.8, '#ff5c39', 0, 1.6, 0, { detail: 2 }).cyl(.72, 0, 1.5, '#ff5c39', 0, -.1, 0, { seg: 14 }).ball(.34, '#ffffff', 0, 1.65, .58);
+  const pin = assemble(pinShape, false);
+  const uber = PLACES.find((p) => p.id === 'uber');
+  scene.add(pin);
+
+  const cloudShape = new Builder();
+  cloudShape.ball(1.5, '#ffffff', 0, 0, 0).ball(1.1, '#ffffff', 1.5, -.2, .2).ball(1, '#ffffff', -1.5, -.25, 0).ball(.8, '#ffffff', .5, .7, .3);
+  const clouds = [0, 1, 2, 3].map((i) => { const c = assemble(cloudShape, false); c.userData = { a: Math.PI - 1.1 + i * .75, r: 27 + (i % 2) * 4, y: 8 + (i % 3) * 2 }; scene.add(c); return c; });
+
+  const marker = new THREE.Mesh(new THREE.RingGeometry(.5, .8, 28), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .9, depthWrite: false }));
+  marker.rotation.x = -Math.PI / 2; marker.position.y = .1; marker.visible = false;
+  scene.add(marker);
+
+  /* labels are real buttons, so the town also works with a keyboard */
+  const labels = PLACES.map((p) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'sign'; el.textContent = p.name;
+    el.addEventListener('click', () => travel(p));
+    stage.append(el);
+    return { el, p, top: new THREE.Vector3(Math.sin(p.angle) * LOTS, { office: 8.9, contact: 5, uber: 5.4 }[p.id] || 6.6, Math.cos(p.angle) * LOTS) };
+  });
+
+  /* driving */
+  const me = { x: 0, z: ROAD, heading: Math.PI / 2, speed: 0 };
+  let route = [], bound = null, playing = false, here = null, zoom = 0;
+  const keys = new Set();
+  const seen = new Set();
+  let azimuth = 0, wantAzimuth = 0;
+
+  const begin = () => { if (!playing) { playing = true; route = []; stage.classList.add('playing'); } };
+
+  function travel(place) {
+    begin();
+    const from = Math.atan2(me.x, me.z), r = Math.hypot(me.x, me.z);
+    const turn = Math.atan2(Math.sin(place.angle - from), Math.cos(place.angle - from));
+    const steps = Math.max(1, Math.ceil(Math.abs(turn) / .16));
+    route = []; bound = place;
+    for (let i = 1; i <= steps; i++) {
+      const a = from + (turn * i) / steps, k = Math.min(1, i / 2), rr = r + (ROAD - r) * k;
+      route.push([Math.sin(a) * rr, Math.cos(a) * rr]);
+    }
+    if (calm) { [me.x, me.z] = route.at(-1); me.heading = place.angle + Math.PI / 2; route = []; }
+  }
+
+  const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
+  // Is this point on screen on top of the building, roof included?
+  const mid = new THREE.Vector3(), rim = new THREE.Vector3();
+  const over = (q, x, y) => {
+    mid.set(Math.sin(q.angle) * LOTS, q.id === 'office' ? 4 : 1.8, Math.cos(q.angle) * LOTS);
+    rim.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(q.id === 'office' ? 4.6 : 3.8).add(mid);
+    mid.project(camera); rim.project(camera);
+    return Math.hypot((mid.x * .5 + .5) * W - x, (.5 - mid.y * .5) * H - y) < ((rim.x - mid.x) / 2) * W;
+  };
+  let press = null;
+  stage.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) press = { x: e.clientX, y: e.clientY, az: wantAzimuth, moved: false }; });
+  addEventListener('pointermove', (e) => {
+    if (!press) return;
+    const dx = e.clientX - press.x;
+    if (Math.abs(dx) > 8) press.moved = true;
+    if (press.moved) wantAzimuth = press.az - dx * .006;
+  });
+  addEventListener('pointercancel', () => { press = null; });
+  addEventListener('pointerup', (e) => {
+    const p = press; press = null;
+    if (!p || p.moved || Math.abs(e.clientY - p.y) > 8) return;
+    const box = renderer.domElement.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2), camera);
+    const building = PLACES.find((q) => over(q, e.clientX - box.left, e.clientY - box.top));
+    if (building) return travel(building);
+    if (!ray.ray.intersectPlane(ground, hit) || Math.hypot(hit.x, hit.z) > ISLAND) return;
+    begin();
+    route = [[hit.x, hit.z]]; bound = null;
+    marker.position.set(hit.x, .1, hit.z); marker.visible = true;
+  });
+
+  const KEYS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+  stage.addEventListener('keydown', (e) => {
+    const k = KEYS[e.code];
+    if (!k || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault(); begin(); route = []; keys.add(k);
+  });
+  addEventListener('keyup', (e) => keys.delete(KEYS[e.code]));
+  addEventListener('blur', () => keys.clear());
+
+  function drive(dt, t) {
+    if (!playing) {
+      if (calm) { me.x = ROAD * .6; me.z = ROAD * .8; me.heading = 2.2; return; }
+      // Tours the ring road by itself until someone takes over
+      const a = t * .16 + .5;
+      me.x = Math.sin(a) * (ROAD - .9); me.z = Math.cos(a) * (ROAD - .9); me.heading = a + Math.PI / 2;
+      return;
+    }
+    let want = 0;
+    if (keys.size) {
+      const turn = (keys.has('left') ? 1 : 0) - (keys.has('right') ? 1 : 0);
+      want = keys.has('up') ? 9 : keys.has('down') ? -4 : 0;
+      me.heading += turn * dt * 2.6 * (want < 0 ? -1 : 1);
+      if (!want && turn) want = 3;
+    } else if (route.length) {
+      const [x, z] = route[0], dx = x - me.x, dz = z - me.z, d = Math.hypot(dx, dz);
+      if (d < (route.length > 1 ? 1.2 : .5)) route.shift();
+      else {
+        const diff = Math.atan2(Math.sin(Math.atan2(dx, dz) - me.heading), Math.cos(Math.atan2(dx, dz) - me.heading));
+        me.heading += diff * Math.min(1, dt * 7);
+        want = (route.length > 1 ? 10 : Math.min(9, 2 + d * 2.5)) * Math.max(.15, Math.cos(diff));
+      }
+    } else marker.visible = false;
+    me.speed += (want - me.speed) * Math.min(1, dt * 6);
+    me.x += Math.sin(me.heading) * me.speed * dt;
+    me.z += Math.cos(me.heading) * me.speed * dt;
+    // Stay on the island and out of the buildings
+    const push = (cx, cz, r) => {
+      const dx = me.x - cx, dz = me.z - cz, d = Math.hypot(dx, dz) || 1;
+      if (d < r) { me.x = cx + (dx / d) * r; me.z = cz + (dz / d) * r; if (route.length === 1) { route = []; } }
+    };
+    push(0, 0, 4);
+    PLACES.forEach((p) => push(Math.sin(p.angle) * (LOTS + .8), Math.cos(p.angle) * (LOTS + .8), 4.4));
+    const d = Math.hypot(me.x, me.z);
+    if (d > ISLAND - 1.2) { me.x *= (ISLAND - 1.2) / d; me.z *= (ISLAND - 1.2) / d; }
+  }
+
+  function visit() {
+    if (!playing) return;
+    let best = null, bestD = 4.2;
+    for (const p of PLACES) {
+      const d = Math.hypot(me.x - Math.sin(p.angle) * ROAD, me.z - Math.cos(p.angle) * ROAD);
+      if (d < bestD) { best = p; bestD = d; }
+    }
+    // While on the way somewhere, only the destination opens
+    if (route.length && bound && best !== bound) best = null;
+    if (!route.length) bound = null;
+    if (best === here) return;
+    here = best;
+    if (best) seen.add(best.id);
+    labels.forEach((l) => { l.el.classList.toggle('here', l.p === best); l.el.classList.toggle('seen', seen.has(l.p.id)); });
+    onVisit(best, seen.size, PLACES.length);
+  }
+
+  let W = 0, H = 0;
+  const resize = () => {
+    W = stage.clientWidth; H = stage.clientHeight;
+    if (!W || !H) return;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+  };
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  const look = new THREE.Vector3(), v = new THREE.Vector3();
+  function frameCamera(dt) {
+    const goal = playing ? 1 : 0;
+    zoom += (goal - zoom) * (calm ? 1 : Math.min(1, dt * 2));
+    azimuth += (wantAzimuth - azimuth) * Math.min(1, dt * 8);
+    const narrow = Math.max(1, 1.15 / camera.aspect);
+    const far = 80 * Math.min(1.5, narrow), near = 34 * Math.min(1.35, narrow);
+    const d = far + (near - far) * zoom;
+    look.set(me.x * .8 * zoom, 1.5 + (narrow > 1 ? 1.5 : 0) * (1 - zoom), me.z * .8 * zoom);
+    camera.position.set(look.x + Math.sin(azimuth) * d * .76, d * .65, look.z + Math.cos(azimuth) * d * .76);
+    camera.lookAt(look);
+    // On wide screens the headline sits on the left, so move the town right
+    const shift = W > 900 ? W * .2 * (1 - zoom * .6) : 0;
+    camera.setViewOffset(W, H, -shift, 0, W, H);
+    camera.updateMatrixWorld();
+  }
+
+  function placeLabels() {
+    for (const { el, top } of labels) {
+      v.copy(top).project(camera);
+      const x = (v.x * .5 + .5) * W, y = (.5 - v.y * .5) * H;
+      const off = x < -60 || x > W + 60 || y < 0 || y > H + 20;
+      el.style.visibility = off ? 'hidden' : '';
+      const half = el.offsetWidth / 2 + 6;
+      el.style.transform = `translate(${Math.min(W - half, Math.max(half, x)).toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
+    }
+  }
+
+  let dark = night ? 1 : 0, wantDark = dark;
+  const mix = (m, a, b) => m.set(a).lerp(new THREE.Color(b), dark);
+  function light() {
+    mix(sky.color, '#ffffff', '#9db4f2'); mix(sky.groundColor, '#9fc58d', '#3b4f86'); sky.intensity = 1.9 - dark * .55;
+    mix(sun.color, '#fff1d6', '#9db8ff'); sun.intensity = 2.5 - dark * 1.5;
+    glows.forEach((m) => { m.emissiveIntensity = dark * .95; });
+  }
+  light();
+
+  let last = 0, clock = 0, running = false, visible = true;
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min(.05, (now - last) / 1000 || 0);
+    last = now; clock += dt;
+    step(dt);
+    requestAnimationFrame(tick);
+  }
+  function step(dt) {
+    drive(dt, clock); visit();
+    if (dark !== wantDark) { dark = calm ? wantDark : dark + Math.sign(wantDark - dark) * Math.min(Math.abs(wantDark - dark), dt * 1.6); light(); }
+    const t = calm ? 0 : clock;
+    scooter.position.set(me.x, 0, me.z); scooter.rotation.y = me.heading;
+    const ca = -t * .22 + 2;
+    car.position.set(Math.sin(ca) * (ROAD + .95), .05, Math.cos(ca) * (ROAD + .95)); car.rotation.y = ca - Math.PI / 2;
+    pin.position.set(Math.sin(uber.angle) * (LOTS - 2.8), 1.1 + Math.sin(t * 2.4) * .25, Math.cos(uber.angle) * (LOTS - 2.8));
+    pin.rotation.y = azimuth;
+    marker.scale.setScalar(1 + Math.sin(t * 6) * .15);
+    clouds.forEach((c) => { const { a, r, y } = c.userData; const s = a + Math.sin(t * .05 + a) * .25; c.position.set(Math.sin(s) * r, y, Math.cos(s) * r - 4); });
+    frameCamera(dt); placeLabels();
+    renderer.render(scene, camera);
+    renderer.shadowMap.autoUpdate = false; // buildings never move
+  }
+  const update = () => {
+    const on = visible && !document.hidden;
+    if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+    running = on;
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(stage);
+  document.addEventListener('visibilitychange', update);
+  step(0); update();
+
+  return {
+    setNight(on) { wantDark = on ? 1 : 0; },
+    reset() { playing = false; here = null; route = []; wantAzimuth = 0; stage.classList.remove('playing'); labels.forEach((l) => l.el.classList.remove('here')); onVisit(null, seen.size, PLACES.length); },
+  };
+}
