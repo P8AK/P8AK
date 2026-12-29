@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vinayak Pathak, product manager</title>
-<meta name="description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus playable cases on Zepto, Uber and Nykaa.">
+<meta name="description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus playable cases on Zepto, Uber, Zomato, Airbnb and more.">
 <meta name="theme-color" content="#8fd6ff">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vinayak Pathak, product manager">
-<meta property="og:description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus playable cases on Zepto, Uber and Nykaa.">
+<meta property="og:description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus playable cases on Zepto, Uber, Zomato, Airbnb and more.">
 <meta property="og:url" content="https://p8ak.github.io/P8AK/">
 <meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,11 +41,29 @@
   </div>
   <div class="hud">
     <div id="place" hidden aria-live="polite"><h2></h2><p></p><div class="acts"><a class="btn solid" href="#projects"></a><a class="btn" href="#projects"></a></div></div>
-    <div class="hint">Tap a place<b class="keys">, or use the arrow keys</b><span id="count">0 of 7 places visited</span><button type="button" id="overview">Back to the overview</button></div>
+    <div class="hint">Tap a place<b class="keys">, or use the arrow keys</b><span id="count">0 of 15 places visited</span><button type="button" id="overview">Back to the overview</button></div>
   </div>
 </section>
 
-<div id="projects"></div>
+<section class="band" id="projects"><div class="in">
+  <h2>Pick a project. Most of them play back.</h2>
+  <ul class="tiles">
+    <li class="tile c-evenly"><img src="assets/art/evenly.svg" width="560" height="400" alt=""><div><h3><a href="work/evenly.html">Evenly</a></h3><p>A live app that gets friends paid back without the awkward ask.</p></div></li>
+    <li class="tile c-digest"><img src="assets/art/digest.svg" width="560" height="400" alt=""><div><h3><a href="work/feedback-digest.html">Weekly feedback digest</a></h3><p>An AI workflow I built: 40 reviews in, three problems out.</p></div></li>
+    <li class="tile c-skills"><img src="assets/art/skills.svg" width="560" height="400" alt=""><div><h3><a href="work/support-skills.html">AI support assistant</a></h3><p>Three Claude skills, and why not everything needs an agent.</p></div></li>
+    <li class="tile c-zepto"><img src="assets/art/zepto.svg" width="560" height="400" alt=""><div><h3><a href="work/zepto.html">Zepto</a></h3><p>Bigger baskets, with no extra friction.</p></div></li>
+    <li class="tile c-uber"><img src="assets/art/uber.svg" width="560" height="400" alt=""><div><h3><a href="work/uber.html">Uber</a></h3><p>The ride is booked. The pickup isn’t.</p></div></li>
+    <li class="tile c-nykaa"><img src="assets/art/nykaa.svg" width="560" height="400" alt=""><div><h3><a href="work/nykaa.html">Nykaa</a></h3><p>From “I need a gift” to a confident buy.</p></div></li>
+    <li class="tile c-zomato"><img src="assets/art/zomato.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/zomato.html">Zomato</a></h3><p>Making the next order feel easier.</p></div></li>
+    <li class="tile c-mmt"><img src="assets/art/mmt.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/makemytrip.html">MakeMyTrip</a></h3><p>Three fares, one confusing choice.</p></div></li>
+    <li class="tile c-airbnb"><img src="assets/art/airbnb.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/airbnb.html">Airbnb India</a></h3><p>A 30-second quiz that plans the group trip.</p></div></li>
+    <li class="tile c-support"><img src="assets/art/support.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/ai-operations.html">AI customer operations</a></h3><p>Support that finishes the job, or hands off well.</p></div></li>
+    <li class="tile c-vitafit"><img src="assets/art/vitafit.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/vitafit.html">VitaFit Circuit</a></h3><p>A fitness app where missing a day is fine.</p></div></li>
+    <li class="tile c-learning"><img src="assets/art/learning.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/learning.html">Learning feed</a></h3><p>A feed that cares if you finish.</p></div></li>
+    <li class="tile c-blitz"><img src="assets/art/blitz.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/blitz.html">BLITZ</a></h3><p>A sports drink for every day.</p></div></li>
+  </ul>
+</div></section>
+
 <section class="band play c-evenly" id="play-evenly"><div class="in">
   <div class="copy"><h2>Evenly gets friends paid back without the awkward ask</h2>
     <p class="lede">My product capstone: a live app, taken from 26 interviews to launch in December 2026. Friends open a private link and see only what they owe.</p><p>In my survey, 10 of 16 people hadn’t fully settled their last outing together.</p>
@@ -58,7 +76,7 @@
   <div class="copy"><h2>Zepto: grow the basket without adding friction</h2>
     <p class="lede">Zepto already wins on speed, so why do baskets stay small? A survey of 67 people showed four kinds of shopper, and pointed to suggestions that arrive at the right moment.</p>
     <div class="acts"><a class="btn" href="work/zepto.html">Read the case study</a></div>
-    <p class="fine">The ₹372 average is my estimate from the case. Item prices are examples.</p></div>
+    <p class="fine">A team project with Aman Raj Singh and Pooja Paghdar. ₹372 is the baseline from our case, and item prices are examples.</p></div>
   <div data-demo="zepto"></div>
 </div></section>
 
@@ -85,10 +103,9 @@
 </div></section>
 
 <section class="band tint" id="more-work"><div class="in">
-  <h2>Research, strategy and social ventures</h2>
-  <ul class="rows">
+  <h2>Research and social ventures</h2>
+  <ul class="rows three">
     <li><h3>Health forecasting by ZIP code</h3><p>Co-authored an IEEE conference paper predicting health outcomes across 2,585 California ZIP codes from social and economic data. XGBoost reached a test R² of 0.992.</p><a class="more" href="sdoh-health-forecasting.pdf">Read the paper (PDF)</a></li>
-    <li><h3>BLITZ sports hydration</h3><p>Positioning, pricing and launch plan for a natural, sugar-free drink made for everyday active people.</p><a class="more" href="work/blitz.html">Read the BLITZ case</a></li>
     <li><h3>Sanraksha soap upcycling</h3><p>A circular model that collects part-used hotel soap and turns it into new bars, with a cost structure for the first 1,000 units.</p></li>
     <li><h3>Heritage Haven</h3><p>A marketplace concept connecting Odisha’s artisans with shoppers and corporate gifting buyers.</p></li>
   </ul>
@@ -104,7 +121,7 @@
       <button type="button" role="tab" id="tab-3" aria-controls="stop-3" aria-selected="false">Enactus KIIT<small>2023–24</small></button>
       <button type="button" role="tab" id="tab-4" aria-controls="stop-4" aria-selected="false">Growth Foundation<small>2023</small></button>
     </div>
-    <div class="stop" role="tabpanel" id="stop-0" aria-labelledby="tab-0"><div><h3>Amdocs</h3><span class="when">Software Engineering Intern<br>Jan–Jun 2026</span></div><ul><li>Validated releases across 4 telecom platform modules that serve millions of subscribers.</li><li>Found, documented and retested 50+ defects, contributing to 95%+ first-release stability.</li><li>Checked end-to-end customer workflows with Postman and PostgreSQL, contributing to about 20% fewer defects slipping past release.</li></ul></div>
+    <div class="stop" role="tabpanel" id="stop-0" aria-labelledby="tab-0"><div><h3>Amdocs</h3><span class="when">Software Engineering Intern<br>Jan–Jun 2026</span></div><ul><li>Validated releases across 4 telecom platform modules that serve millions of subscribers.</li><li>Tracked 50+ defects from discovery to closure, contributing to 95%+ first-release stability.</li><li>Checked end-to-end customer workflows with Postman and PostgreSQL, contributing to about 20% fewer defects slipping past release.</li></ul></div>
     <div class="stop" role="tabpanel" id="stop-1" aria-labelledby="tab-1"><div><h3>Insight Alpha</h3><span class="when">Market Research &amp; Strategy Intern<br>Jun–Aug 2025</span></div><ul><li>Profiled 300+ private equity firms, hedge funds and family offices for 15+ client engagements.</li><li>Automated research and lead generation with AI tools and data APIs, raising throughput by about 40%.</li></ul></div>
     <div class="stop" role="tabpanel" id="stop-2" aria-labelledby="tab-2"><div><h3>ONGC Videsh</h3><span class="when">IT Intern<br>May–Jun 2024</span></div><p>Mapped SAP workflows across 3 business units and supported requirements analysis for digital transformation.</p></div>
     <div class="stop" role="tabpanel" id="stop-3" aria-labelledby="tab-3"><div><h3>Enactus KIIT</h3><span class="when">Enactus KISS–KIIT<br>2023–2024</span></div><p>Led go-to-market strategy for 2 social projects.</p></div>
@@ -116,8 +133,8 @@
   <div id="skills"><h2>What I work with</h2><ul class="plain">
     <li><b>Product</b>Discovery, jobs to be done, PRDs, user stories, RICE, roadmaps, success metrics</li>
     <li><b>Research and design</b>Interviews, surveys, user journeys, wireframes, prototypes, Figma</li>
-    <li><b>Data</b>SQL, PostgreSQL, Python, Excel</li>
-    <li><b>AI and engineering</b>Claude Code, Supabase, Git, APIs, Postman, Cypress, Jira</li></ul></div>
+    <li><b>Data</b>SQL, PostgreSQL, Python (pandas, scikit-learn), Excel</li>
+    <li><b>AI and engineering</b>n8n workflows, Claude skills, LLM evaluation, Claude Code, Supabase, Git, APIs, Postman, Cypress, Jira</li></ul></div>
   <div id="credentials"><h2>Learning and recognition</h2><ul class="plain">
     <li><b>Enactus India, Early Stage winner</b>National Exposition 2024. <a href="Enactus%20India%20National%20Exposition%202024.pdf">Certificate</a></li>
     <li><b>E-Conjecture, national finalist</b>Economics and public policy event, IIM Indore. <a href="Vinayak%20Pathak_E%20-conjecture.pdf">Certificate</a></li>

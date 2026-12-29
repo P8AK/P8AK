@@ -3,21 +3,29 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 
 const TAU = Math.PI * 2;
-const ROAD = 11;        // ring road radius
-const LOTS = 17.3;      // distance of the buildings from the centre
-const ISLAND = 24;
+const ROAD = 18.4;       // ring road radius
+const LOTS = 24.7;      // distance of the buildings from the centre
+const ISLAND = 31.4;
 
 const PLACES = [
   { id: 'evenly', name: 'Evenly café', title: 'Evenly', text: 'My live app for splitting bills. 26 interviews, then 10 days of building.', go: '#play-evenly', cta: 'Split a bill', more: 'work/evenly.html' },
   { id: 'zepto', name: 'Zepto store', title: 'Zepto', text: 'Why do baskets stay small when delivery is this fast?', go: '#play-zepto', cta: 'Fill a basket', more: 'work/zepto.html' },
+  { id: 'zomato', name: 'Zomato kitchen', title: 'Zomato', text: 'What makes the next order feel easier than the last?', go: 'work/zomato.html#try', cta: 'Follow the orders', more: 'work/zomato.html' },
   { id: 'research', name: 'Research lab', title: 'Health forecasting', text: 'A co-authored paper predicting health outcomes across 2,585 ZIP codes.', go: '#more-work', cta: 'See the research', more: 'sdoh-health-forecasting.pdf', moreText: 'Read the paper' },
+  { id: 'learning', name: 'Learning library', title: 'Learning recommendations', text: 'A feed that cares if you finish, not just if you click.', go: 'work/learning.html#try', cta: 'Tune the feed', more: 'work/learning.html' },
+  { id: 'digest', name: 'Feedback press', title: 'Weekly feedback digest', text: 'Forty reviews go in. Three problems worth fixing come out.', go: 'work/feedback-digest.html#try', cta: 'Beat the model', more: 'work/feedback-digest.html' },
+  { id: 'mmt', name: 'MakeMyTrip airfield', title: 'MakeMyTrip', text: 'Three fares that look the same. Can you spot the right one?', go: 'work/makemytrip.html#try', cta: 'Pick a fare', more: 'work/makemytrip.html' },
   { id: 'office', name: 'Office tower', title: 'Experience', text: 'Amdocs, Insight Alpha, ONGC Videsh and more, one stop at a time.', go: '#journey', cta: 'Ride the route' },
+  { id: 'support', name: 'AI support desk', title: 'AI customer operations', text: 'Support that finishes the job, or hands it over properly.', go: 'work/ai-operations.html#try', cta: 'Send in a customer', more: 'work/ai-operations.html' },
+  { id: 'skills', name: 'Skills workshop', title: 'AI support assistant', text: 'Three Claude skills I built and tested. Try getting a reply past the checker.', go: 'work/support-skills.html#try', cta: 'Check a reply', more: 'work/support-skills.html' },
+  { id: 'airbnb', name: 'Airbnb villa', title: 'Airbnb India', text: 'A 30-second quiz that turns a group chat argument into a plan.', go: 'work/airbnb.html#try', cta: 'Blend a group', more: 'work/airbnb.html' },
   { id: 'uber', name: 'Uber pickup', title: 'Uber', text: 'The ride is booked. So why is the pickup still hard?', go: '#play-uber', cta: 'Move the pin', more: 'work/uber.html' },
+  { id: 'vitafit', name: 'VitaFit gym', title: 'VitaFit Circuit', text: 'What if missing a workout was fine?', go: 'work/vitafit.html#try', cta: 'Skip a workout', more: 'work/vitafit.html' },
   { id: 'nykaa', name: 'Nykaa gifts', title: 'Nykaa', text: 'From “I need a gift” to a confident purchase.', go: '#play-nykaa', cta: 'Find a gift', more: 'work/nykaa.html' },
   { id: 'contact', name: 'Post box', title: 'Say hello', text: 'I’m looking for associate product manager roles.', go: '#contact', cta: 'Get in touch' },
 ];
 // The tall tower sits at the far side, so it never hides the scooter.
-PLACES.forEach((p, i) => { p.angle = Math.PI + ((i - 3) * TAU) / PLACES.length; });
+PLACES.forEach((p, i) => { p.angle = Math.PI + ((i - 7) * TAU) / PLACES.length; });
 
 /* ---------- static geometry, merged into two meshes ---------- */
 
@@ -104,6 +112,65 @@ const BUILD = {
     b.box(1.3, 1.2, .12, '#fff0b8', -1.5, 1, 1.03, { kind: 'glow' }).box(1.3, 1.2, .12, '#fff0b8', 1.5, 1, 1.03, { kind: 'glow' }).box(.92, 1.9, .14, '#a92c5c', 0, 0, 1.05);
     b.cyl(.3, .36, 1, '#ff5c92', -2.6, 0, 2.2).cyl(.18, .18, .4, '#ffd43b', -2.6, 1, 2.2).cyl(.42, .42, .6, '#ffffff', -1.7, 0, 2.7).cyl(.44, .44, .16, '#ff7fab', -1.7, .6, 2.7);
   },
+  zomato(b) {
+    b.box(6, 2.9, 3.8, '#e23d3d', 0, 0, -1).box(6.4, .35, 4.2, '#a92222', 0, 2.9, -1);
+    b.box(2.6, 1.3, .1, '#ffe08a', -1.3, .8, .94, { kind: 'glow' }).box(1.2, 1.9, .12, '#7d1515', 1.7, 0, .95);
+    for (let i = 0; i < 6; i++) b.box(1.02, .16, 1.3, i % 2 ? '#ffffff' : '#ffc94d', -2.55 + i * 1.02, 2.2, 1.4, { rx: .35 });
+    b.cyl(1.9, 1, 1.2, '#ffffff', 0, 3.4, -1, { seg: 16 }).add(new THREE.SphereGeometry(1.75, 14, 6, 0, TAU, 0, Math.PI / 2), '#ffc94d', 0, 4.55, -1, { sy: .6 });
+    b.ball(.4, '#f0932b', -.6, 5.4, -.5).ball(.4, '#f0932b', .7, 5.4, -1.2).ball(.3, '#3fa34d', .2, 5.6, -.5).ball(.28, '#3fa34d', -.6, 5.4, -1.5);
+    for (const x of [-2.2, 0]) b.cyl(.5, .5, .12, '#ffffff', x, .9, 2.9).cyl(.08, .08, .9, '#7d1515', x, 0, 2.9);
+  },
+  mmt(b) {
+    b.box(8.6, .05, 2.3, '#33445e', 0, .05, 1.9);
+    for (let i = 0; i < 5; i++) b.box(.9, .02, .16, '#ffffff', -3.4 + i * 1.7, .1, 1.9);
+    b.cyl(.75, 1, 4, '#f1f5fa', -2.6, 0, -1.8, { seg: 10 }).cyl(1.5, 1.1, 1.1, '#d9f1ff', -2.6, 4, -1.8, { seg: 10, kind: 'glow' }).cyl(1.6, 1.6, .25, '#ff5c39', -2.6, 5.1, -1.8, { seg: 10 });
+    b.box(4.6, 1.9, 2.4, '#e8eef7', 1.6, 0, -2.1).box(4.9, .3, 2.7, '#2f6fde', 1.6, 1.9, -2.1).box(3.6, .8, .1, '#d9f1ff', 1.6, .6, -.88, { kind: 'glow' });
+    // Plane, nose to the right
+    b.add(new THREE.CylinderGeometry(.62, .62, 4, 12), '#ffffff', .4, 1.3, 1.9, { rz: Math.PI / 2 }).ball(.62, '#ffffff', 2.4, 1.3, 1.9, { detail: 2, sx: 1.4 }).add(new THREE.CylinderGeometry(.62, .2, 1.4, 12), '#ffffff', -2.3, 1.4, 1.9, { rz: -Math.PI / 2 });
+    b.box(1.1, .12, 5.4, '#ff5c39', .4, 1.1, 1.9).box(.8, 1.3, .14, '#ff5c39', -2.6, 1.6, 1.9).box(.6, .1, 2, '#ff5c39', -2.6, 1.5, 1.9).box(.4, .26, .8, '#10243e', 2.55, 1.45, 1.9);
+  },
+  airbnb(b) {
+    b.box(4.8, 2.6, 3.2, '#fff4df', -1.2, 0, -1.5).add(new THREE.CylinderGeometry(0, 3.7, 2, 4), '#ff5c39', -1.2, 3.6, -1.5, { ry: Math.PI / 4, sz: .8 });
+    b.box(1, 1.7, .12, '#7a3b22', -1.2, 0, .12); for (const x of [-2.7, .3]) b.box(.9, .9, .12, '#ffe08a', x, .9, .12, { kind: 'glow' });
+    b.box(3.6, .16, 2.4, '#ffffff', 1.9, .04, 2.1).box(3.1, .1, 1.9, '#48c6e0', 1.9, .13, 2.1);
+    b.cyl(.14, .22, 3.2, '#8a5a34', 3.3, 0, -.6, { rz: -.1, seg: 7 });
+    for (let i = 0; i < 6; i++) b.box(1.7, .1, .5, '#2f8f4e', 3.45 + Math.cos(i * TAU / 6) * .8, 3.15, -.6 - Math.sin(i * TAU / 6) * .8, { ry: i * TAU / 6 });
+    b.box(1.5, .16, .6, '#ffd43b', -1.9, .3, 2.4).box(.6, .16, .6, '#ffd43b', -2.8, .5, 2.4, { rz: -.7 });
+  },
+  support(b) {
+    b.box(6, 3, 3.6, '#167683', 0, 0, -1).box(6.3, .35, 3.9, '#0e5a66', 0, 3, -1).box(4.4, 1.2, .1, '#d9f1ff', -.5, 1.1, .84, { kind: 'glow' }).box(1, 1.9, .12, '#0a424b', 2.3, 0, .84);
+    b.box(3, 1.7, .5, '#ffffff', -1.1, 4, -1).box(.5, .7, .5, '#ffffff', -1.9, 3.35, -1).box(2, .2, .54, '#9fb2c6', -1.2, 5.1, -1).box(1.4, .2, .54, '#9fb2c6', -1.5, 4.6, -1);
+    b.box(2.1, 1.3, .5, '#ff7a5c', 1.7, 4.6, -.4).box(.4, 1.3, .4, '#ff7a5c', 2.2, 3.35, -.4).box(.3, .7, .56, '#ffffff', 1.4, 4.85, -.4, { rz: .75 }).box(.3, 1, .56, '#ffffff', 1.9, 4.75, -.4, { rz: -.75 });
+    b.box(3.4, .9, .7, '#ffd43b', -1, 0, 2.2);
+  },
+  vitafit(b) {
+    b.box(6, 2.9, 3.6, '#1c6b4d', 0, 0, -1).box(6.3, .35, 3.9, '#124a35', 0, 2.9, -1).box(3.4, 1.5, .1, '#d9f1ff', -1, .7, .84, { kind: 'glow' }).box(1.1, 1.9, .12, '#ffd43b', 2, 0, .84);
+    const bar = (r, l, c, x) => b.add(new THREE.CylinderGeometry(r, r, l, 14), c, x, 4.6, -1, { rz: Math.PI / 2 });
+    bar(.2, 5.4, '#e9edf2', 0); for (const s of [-1, 1]) { bar(1.3, .5, '#ff5c39', s * 1.6); bar(1, .45, '#d8431b', s * 2.15); }
+    b.box(.4, .9, .4, '#e9edf2', 0, 3.25, -1);
+    ['#ffd43b', '#ffd43b', '#9ed8ff', '#ffd43b'].forEach((c, i) => b.cyl(.42, .42, .16, c, -2.4 + i * 1.3, .05, 2.4));
+  },
+  learning(b) {
+    const book = (w, d, y, c, x, ry) => b.box(w, 1.3, d, c, x, y, -1, { ry }).box(w - .2, .9, d + .06, '#fff8ea', x + .16, y + .2, -1, { ry });
+    book(6.2, 3.8, 0, '#2f6fde', 0, 0); book(5.4, 3.5, 1.3, '#ff5c39', .1, .08); book(4.8, 3.3, 2.6, '#6b35c9', -.1, -.06);
+    b.cyl(1, 1, .7, '#17375e', -.1, 3.9, -1, { seg: 10 }).box(3, .18, 3, '#10243e', -.1, 4.6, -1, { ry: Math.PI / 4 }).box(.1, 1, .1, '#ffd43b', 1.7, 3.8, -.6);
+    b.box(1.1, 1.1, .1, '#ffe08a', 0, 0, .96, { kind: 'glow' });
+    b.box(.16, 1.2, .16, '#8a5a34', 3.2, 0, 2.2); for (const [r, c, z] of [[.95, '#ffffff', 2.2], [.65, '#ff5c39', 2.26], [.32, '#ffffff', 2.32]]) b.add(new THREE.CylinderGeometry(r, r, .12, 18), c, 3.2, 1.8, z, { rx: Math.PI / 2 });
+  },
+  digest(b) {
+    b.box(5.6, 2.8, 3.6, '#4544b8', 0, 0, -1).box(5.9, .35, 3.9, '#2f2e88', 0, 2.8, -1).box(1.4, 1.2, .1, '#ffe08a', -1.7, .9, .84, { kind: 'glow' }).box(1.4, 1.2, .1, '#ffe08a', 1.7, .9, .84, { kind: 'glow' });
+    b.cyl(.5, .5, .7, '#d8512f', 0, 3.1, -1, { seg: 10 }).cyl(1.9, .5, 1.5, '#ff7a5c', 0, 3.8, -1, { seg: 14 }).cyl(2, 2, .22, '#ffb39f', 0, 5.2, -1, { seg: 14 });
+    [['#ffffff', -.7, 5.5, .4], ['#ffd43b', .5, 5.8, -.3], ['#ffffff', .1, 6.5, .7]].forEach(([c, x, y, r]) => b.box(1, .7, .08, c, x, y, -1, { rz: r, ry: r }));
+    b.box(1.5, .7, .16, '#10243e', 0, .8, .84).box(1.2, .06, 2, '#ffffff', 0, .85, 1.7, { rx: .3 }).box(1.2, .5, 1, '#ffffff', 0, .05, 3);
+  },
+  skills(b) {
+    b.box(6, 2.8, 3.6, '#ffb07a', 0, 0, -1);
+    for (const s of [-1, 0, 1]) b.box(2.02, .3, 4, '#a9562a', s * 2, 3, -1, { rz: .25 });
+    b.box(2.6, 2.1, .1, '#ffe08a', -1.2, 0, .84, { kind: 'glow' }).box(2.8, .3, .3, '#a9562a', -1.2, 2.1, .9);
+    b.add(new THREE.TorusGeometry(1.1, .22, 8, 20), '#10243e', .3, 5.1, -1).add(new THREE.CylinderGeometry(1, 1, .1, 18), '#d9f1ff', .3, 5.1, -1, { rx: Math.PI / 2 }).box(.34, 1.4, .34, '#10243e', 1.5, 3.1, -1, { rz: .75 });
+    b.box(.24, .6, .3, '#20854a', 0, 4.75, -1, { rz: .75 }).box(.24, 1.1, .3, '#20854a', .55, 4.65, -1, { rz: -.65 });
+    [['#2f6fde', -.2], ['#ff5c39', 1.4], ['#57b947', 3]].forEach(([c, x]) => b.box(1.2, .7, .8, c, x, 0, 2.4).box(.5, .22, .2, '#10243e', x, .7, 2.4));
+  },
   contact(b) {
     b.box(1, 1.3, 1, '#7a4a2a', 0, 0, 0).box(2.4, 1.9, 3.2, '#ff5c39', 0, 1.3, 0);
     b.add(new THREE.CylinderGeometry(1.2, 1.2, 3.2, 14, 1, false, 0, Math.PI), '#ff5c39', 0, 3.2, 0, { rx: Math.PI / 2, rz: Math.PI / 2 });
@@ -119,8 +186,8 @@ function buildStatic() {
   const flat = (r1, r2, color, y) => b.add(new THREE.RingGeometry(r1, r2, 72), color, 0, y, 0, { rx: -Math.PI / 2 });
   flat(ROAD - 2.3, ROAD + 2.3, '#e9edf2', .03);
   flat(ROAD - 1.9, ROAD + 1.9, '#4b5a70', .05);
-  for (let i = 0; i < 40; i++) {
-    const a = (i / 40) * TAU;
+  for (let i = 0; i < 66; i++) {
+    const a = (i / 66) * TAU;
     b.box(.16, .02, .8, '#ffffff', Math.sin(a) * ROAD, .055, Math.cos(a) * ROAD, { ry: a + Math.PI / 2 });
   }
   // Fountain in the middle
@@ -131,9 +198,9 @@ function buildStatic() {
   let seed = 11;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const greens = ['#3fa34d', '#57b947', '#2f8f4e'];
-  for (let i = 0; i < 90; i++) {
-    const a = rand() * TAU, outer = rand() > .3, r = outer ? 14.4 + rand() * 8.6 : 4.6 + rand() * 3.2;
-    const near = PLACES.some((p) => outer && Math.abs(Math.atan2(Math.sin(a - p.angle), Math.cos(a - p.angle))) * r < 5.4 && r < 22);
+  for (let i = 0; i < 190; i++) {
+    const a = rand() * TAU, outer = rand() > .3, r = outer ? ROAD + 3.4 + rand() * (ISLAND - ROAD - 4.4) : 4.6 + rand() * (ROAD - 8);
+    const near = PLACES.some((p) => outer && Math.abs(Math.atan2(Math.sin(a - p.angle), Math.cos(a - p.angle))) * r < 5.4 && r < ISLAND - 2);
     if (near) continue;
     const x = Math.sin(a) * r, z = Math.cos(a) * r, s = .7 + rand() * .6, g = greens[Math.floor(rand() * 3)];
     if (rand() > .45) b.cyl(.16 * s, .22 * s, .9 * s, '#8a5a34', x, 0, z, { seg: 6 }).ball(.95 * s, g, x, 1.65 * s, z).ball(.6 * s, g, x + .4 * s, 2.3 * s, z);
@@ -141,8 +208,8 @@ function buildStatic() {
     else b.ball(.2, ['#ffd43b', '#ff7fab', '#ffffff'][i % 3], x, .2, z, { detail: 0 });
   }
   // Street lamps
-  for (let i = 0; i < 14; i++) {
-    const a = ((i + .5) / 14) * TAU + .02, x = Math.sin(a) * (ROAD - 2.7), z = Math.cos(a) * (ROAD - 2.7);
+  for (let i = 0; i < 22; i++) {
+    const a = ((i + .5) / 22) * TAU + .02, x = Math.sin(a) * (ROAD - 2.7), z = Math.cos(a) * (ROAD - 2.7);
     b.cyl(.06, .08, 2.3, '#10243e', x, 0, z, { seg: 6 }).ball(.24, '#fff0b8', x, 2.45, z, { kind: 'glow' });
   }
   for (const p of PLACES) {
@@ -190,11 +257,11 @@ export function startTown(stage, { night, onVisit, calm }) {
   const camera = new THREE.PerspectiveCamera(34, 1, 1, 220);
   const sky = new THREE.HemisphereLight('#ffffff', '#9fc58d', 1.9);
   const sun = new THREE.DirectionalLight('#fff1d6', 2.5);
-  sun.position.set(-22, 34, 20);
+  sun.position.set(-26, 40, 24);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.normalBias = .06;
-  Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, near: 5, far: 90 });
+  Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 110 });
   scene.add(sky, sun);
 
   const glows = [];
@@ -232,7 +299,7 @@ export function startTown(stage, { night, onVisit, calm }) {
 
   const cloudShape = new Builder();
   cloudShape.ball(1.5, '#ffffff', 0, 0, 0).ball(1.1, '#ffffff', 1.5, -.2, .2).ball(1, '#ffffff', -1.5, -.25, 0).ball(.8, '#ffffff', .5, .7, .3);
-  const clouds = [0, 1, 2, 3].map((i) => { const c = assemble(cloudShape, false); c.userData = { a: Math.PI - 1.1 + i * .75, r: 27 + (i % 2) * 4, y: 8 + (i % 3) * 2 }; scene.add(c); return c; });
+  const clouds = [0, 1, 2, 3].map((i) => { const c = assemble(cloudShape, false); c.userData = { a: Math.PI - 1.1 + i * .75, r: 36 + (i % 2) * 4, y: 8 + (i % 3) * 2 }; scene.add(c); return c; });
 
   const marker = new THREE.Mesh(new THREE.RingGeometry(.5, .8, 28), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .9, depthWrite: false }));
   marker.rotation.x = -Math.PI / 2; marker.position.y = .1; marker.visible = false;
@@ -244,7 +311,7 @@ export function startTown(stage, { night, onVisit, calm }) {
     el.type = 'button'; el.className = 'sign'; el.textContent = p.name;
     el.addEventListener('click', () => travel(p));
     stage.append(el);
-    return { el, p, top: new THREE.Vector3(Math.sin(p.angle) * LOTS, { office: 8.9, contact: 5, uber: 5.4 }[p.id] || 6.6, Math.cos(p.angle) * LOTS) };
+    return { el, p, top: new THREE.Vector3(Math.sin(p.angle) * LOTS, { office: 8.9, contact: 5, uber: 5.4, airbnb: 5.6, mmt: 6.2 }[p.id] || 6.6, Math.cos(p.angle) * LOTS) };
   });
 
   /* driving */
@@ -270,13 +337,14 @@ export function startTown(stage, { night, onVisit, calm }) {
   }
 
   const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
-  // Is this point on screen on top of the building, roof included?
+  // How far this point on screen is from a building, roof included. Infinity when it's not on it.
   const mid = new THREE.Vector3(), rim = new THREE.Vector3();
   const over = (q, x, y) => {
     mid.set(Math.sin(q.angle) * LOTS, q.id === 'office' ? 4 : 1.8, Math.cos(q.angle) * LOTS);
     rim.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(q.id === 'office' ? 4.6 : 3.8).add(mid);
     mid.project(camera); rim.project(camera);
-    return Math.hypot((mid.x * .5 + .5) * W - x, (.5 - mid.y * .5) * H - y) < ((rim.x - mid.x) / 2) * W;
+    const d = Math.hypot((mid.x * .5 + .5) * W - x, (.5 - mid.y * .5) * H - y);
+    return d < ((rim.x - mid.x) / 2) * W ? d : Infinity;
   };
   let press = null;
   stage.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) press = { x: e.clientX, y: e.clientY, az: wantAzimuth, moved: false }; });
@@ -292,8 +360,8 @@ export function startTown(stage, { night, onVisit, calm }) {
     if (!p || p.moved || Math.abs(e.clientY - p.y) > 8) return;
     const box = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2), camera);
-    const building = PLACES.find((q) => over(q, e.clientX - box.left, e.clientY - box.top));
-    if (building) return travel(building);
+    const near = PLACES.map((q) => [over(q, e.clientX - box.left, e.clientY - box.top), q]).sort((a, b) => a[0] - b[0])[0];
+    if (near[0] < Infinity) return travel(near[1]);
     if (!ray.ray.intersectPlane(ground, hit) || Math.hypot(hit.x, hit.z) > ISLAND) return;
     begin();
     route = [[hit.x, hit.z]]; bound = null;
@@ -379,7 +447,7 @@ export function startTown(stage, { night, onVisit, calm }) {
     zoom += (goal - zoom) * (calm ? 1 : Math.min(1, dt * 2));
     azimuth += (wantAzimuth - azimuth) * Math.min(1, dt * 8);
     const narrow = Math.max(1, 1.15 / camera.aspect);
-    const far = 80 * Math.min(1.5, narrow), near = 34 * Math.min(1.35, narrow);
+    const far = 105 * Math.min(1.5, narrow), near = 34 * Math.min(1.35, narrow);
     const d = far + (near - far) * zoom;
     look.set(me.x * .8 * zoom, 1.5 + (narrow > 1 ? 1.5 : 0) * (1 - zoom), me.z * .8 * zoom);
     camera.position.set(look.x + Math.sin(azimuth) * d * .76, d * .65, look.z + Math.cos(azimuth) * d * .76);
@@ -390,14 +458,21 @@ export function startTown(stage, { night, onVisit, calm }) {
     camera.updateMatrixWorld();
   }
 
+  // Signs near the camera go first. One that would cover another fades out until there's room.
   function placeLabels() {
-    for (const { el, top } of labels) {
+    const taken = [];
+    labels.forEach((l) => { v.copy(l.top).project(camera); l.depth = l.p === here ? -9 : v.z; });
+    for (const { el, top } of [...labels].sort((a, b) => a.depth - b.depth)) {
       v.copy(top).project(camera);
       const x = (v.x * .5 + .5) * W, y = (.5 - v.y * .5) * H;
       const off = x < -60 || x > W + 60 || y < 0 || y > H + 20;
       el.style.visibility = off ? 'hidden' : '';
       const half = el.offsetWidth / 2 + 6;
-      el.style.transform = `translate(${Math.min(W - half, Math.max(half, x)).toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
+      const cx = Math.min(W - half, Math.max(half, x));
+      const clash = taken.some((t) => Math.abs(t.x - cx) < t.half + half - 6 && Math.abs(t.y - y) < 38);
+      if (!off && !clash) taken.push({ x: cx, y, half });
+      el.classList.toggle('faint', clash);
+      el.style.transform = `translate(${cx.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
     }
   }
 

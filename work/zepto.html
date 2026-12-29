@@ -32,32 +32,17 @@
 </nav></div>
 
 <main id="main">
-<header class="band c-zepto head"><div class="in"><div><h1>Zepto: grow the basket without adding friction</h1><p class="lede">Zepto already wins on speed. This case asks what happens between the first item and checkout, and why baskets stay small.</p></div><div class="art"><svg viewBox="0 0 560 400" role="img" aria-label="A shopping basket holding three items, with two empty outlines beside them">
-  <rect width="560" height="400" fill="#4a1f86"/><path d="M0 312h560v88H0z" fill="#35135f"/>
-  <ellipse cx="280" cy="350" rx="190" ry="16" fill="#250b46"/>
-  <path d="M168 190C176 66 384 66 392 190" fill="none" stroke="#f4b740" stroke-width="13" stroke-linecap="round"/>
-  <g><path d="M152 118h54v100h-54z" fill="#fff"/><path d="M152 118l12-24h30l12 24z" fill="#dcd3ea"/><path d="M152 150h54v34h-54z" fill="#ff4a1c"/><path d="M190 118h16v100h-16z" fill="#1b1a18" opacity=".12"/></g>
-  <g><circle cx="248" cy="170" r="35" fill="#ff7a4f"/><path d="M262 138a35 35 0 0 1-16 67 35 35 0 0 0 16-67z" fill="#d8431b"/><path d="M247 136c2-13 10-19 20-20-1 12-8 19-20 20z" fill="#7fc46b"/></g>
-  <g fill="none" stroke="#c9b3ea" stroke-width="4" stroke-dasharray="10 9"><rect x="296" y="112" width="48" height="100" rx="8"/><circle cx="380" cy="172" r="28"/></g>
-  <path d="M112 200h336l-32 138a16 16 0 0 1-16 12H160a16 16 0 0 1-16-12z" fill="#ffcf5c"/><path d="M362 200h86l-32 138a16 16 0 0 1-16 12h-62z" fill="#e5a62c"/>
-  <path d="M102 188h356a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10H102a10 10 0 0 1-10-10v-10a10 10 0 0 1 10-10z" fill="#ffe09a"/>
-  <g stroke="#a87412" stroke-width="9" stroke-linecap="round"><path d="M176 246l12 72M228 246l5 72M280 246v72M332 246l-5 72M384 246l-12 72"/></g>
-</svg></div></div></header>
+<header class="band c-zepto head"><div class="in"><div><h1>Zepto: grow the basket without adding friction</h1><p class="lede">Zepto already wins on speed. This case asks what happens between the first item and checkout, and why baskets stay small.</p></div><div class="art"><img src="../assets/art/zepto.svg" width="560" height="400" alt="A shopping basket holding three items, with two empty outlines beside them"></div></div></header>
 <div class="band"><div class="in">
 <div class="try" data-demo="zepto"></div>
-<section class="part"><h2>What I learned</h2><div><ul class="facts"><li><span class="fig">67</span>survey respondents</li><li><span class="fig">₹372</span>estimated average order today</li><li><span class="fig">40.3%</span>open the app because something is urgent</li></ul></div></section>
-<section class="part"><h2>Four kinds of shopper</h2><div><p>The survey covered basket size, what triggers an order and when people switch apps. Behaviour split respondents into four groups.</p><ul class="pts">
-  <li>Urgent top-uppers</li>
-  <li>Comparison shoppers</li>
-  <li>Threshold shoppers</li>
-  <li>Loyal repeaters</li>
-</ul></div></section>
+<section class="part"><h2>What I learned</h2><div><ul class="facts"><li><span class="fig">67</span>survey respondents</li><li><span class="fig">40%</span>open the app because they need something urgently</li><li><span class="fig">66%</span>pad the cart just to reach free delivery</li></ul><p>I worked on this with Aman Raj Singh and Pooja Paghdar. In our survey, 67% usually spend under ₹400, and 94% were open to a suggestion if it was a good one. People will add more. They want a reason that isn’t a delivery fee.</p></div></section>
+<section class="part"><h2>Four kinds of shopper</h2><div><ul class="bars"><li><div><span>Emergency Shopper</span><span class="fig">40%</span></div><i style="--w:40%"></i></li><li><div><span>Habitual Top-Up</span><span class="fig">25%</span></div><i style="--w:25%"></i></li><li><div><span>Planned Stock-Up</span><span class="fig">24%</span></div><i style="--w:24%"></i></li><li><div><span>Impulse Snacker</span><span class="fig">10%</span></div><i style="--w:10%"></i></li></ul><p>Habitual Top-Up is where the case focuses. 59% of them order several times a week and 76% spend under ₹400, so a small change repeats often.</p></div></section>
 <section class="part"><h2>Three ways to grow the basket</h2><div><ul class="pts">
-  <li><b>Smart Complements.</b> Add-ons on product pages that fit what’s already in the basket. The shortest path to an experiment.</li>
-  <li><b>Usual Basket Reorder.</b> Predicted essentials plus relevant extras, built for people who repeat.</li>
-  <li><b>Zepto AI.</b> Describe a need and get a ready basket. A longer-term bet.</li>
-</ul><p>The three were ranked with RICE, weighing reach, impact and confidence against effort.</p></div></section>
-<section class="part"><h2>How I’d measure it</h2><div><p>The North Star is weekly average order value, split by shopper type. Supporting metrics are complement attach rate, category diversity, notification-to-basket conversion, query-to-cart conversion and repeat use.</p></div></section>
+  <li><b>Smart Complements.</b> Add-ons on product pages that fit what’s already in the basket. RICE score 9.7.</li>
+  <li><b>Usual Basket Reorder.</b> Predicted essentials plus relevant extras, built for people who repeat. RICE score 2.9.</li>
+  <li><b>Zepto AI.</b> Describe a need and get a ready basket. RICE score 0.9.</li>
+</ul><p>Our call: ship Smart Complements first and start Reorder alongside it. Zepto AI waits until it understands Hinglish reliably.</p></div></section>
+<section class="part"><h2>How I’d measure it</h2><div><p>The North Star is weekly average order value, split by shopper type, against a ₹372 baseline. Supporting metrics are complement attach rate, category diversity, notification-to-basket conversion, query-to-cart conversion and repeat use.</p><p>The guardrail is how often people dismiss a suggestion. If that climbs, the feature has become the friction.</p></div></section>
 </div></div>
 <div class="band tint"><nav class="in next" aria-label="More work"><a href="uber.html">Next: Uber, the pickup problem</a><a href="../index.html#projects">All work</a></nav></div>
 </main>

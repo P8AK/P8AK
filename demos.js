@@ -1,6 +1,8 @@
 // Small playable demos, one per case. Any element with data-demo="name" gets one.
 // All text here is written in this file, so building with innerHTML is safe.
 
+import * as cases from './cases.js';
+
 const rupees = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (root, s) => [...root.querySelectorAll(s)];
@@ -82,7 +84,7 @@ function zepto(root) {
     suggest.innerHTML = ideas.length ? `<span>Goes well with that</span>${ideas.map((id) => `<button type="button" class="chip" data-add="${id}">+ ${goods[id][0]} ${rupees(goods[id][1])}</button>`).join('')}` : `<span class="quiet">${!smart ? 'Suggestions are off, so it’s one item and straight to checkout.' : last ? 'Nothing more to suggest.' : 'Suggestions appear here as you add things.'}</span>`;
     root.querySelector('.meter i').style.width = Math.min(100, (total / TOP) * 100) + '%';
     root.querySelector('.meter').classList.toggle('over', total >= AOV);
-    root.querySelector('.demo-note').textContent = !basket.length ? 'Can you beat the average order I estimated?' : total >= AOV ? `${rupees(total)}. That’s ${total > AOV ? 'past' : 'level with'} the average, without a single search.` : `${rupees(total)} so far, ${rupees(AOV - total)} to go.`;
+    root.querySelector('.demo-note').textContent = !basket.length ? 'Can you beat the average order in our case?' : total >= AOV ? `${rupees(total)}. That’s ${total > AOV ? 'past' : 'level with'} the average, without a single search.` : `${rupees(total)} so far, ${rupees(AOV - total)} to go.`;
   }
   root.addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]'), drop = e.target.closest('[data-drop]');
@@ -212,7 +214,7 @@ function rice(root) {
   reset();
 }
 
-const DEMOS = { evenly, zepto, uber, nykaa, rice };
+const DEMOS = { evenly, zepto, uber, nykaa, rice, ...cases };
 export function startDemos() {
   $$(document, '[data-demo]').forEach((el) => { el.classList.add('demo', 'demo-' + el.dataset.demo); DEMOS[el.dataset.demo](el); });
 }
