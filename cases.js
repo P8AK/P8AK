@@ -246,3 +246,37 @@ export function skills(root) {
   area.addEventListener('input', run);
   area.value = drafts.rushed; run();
 }
+
+/* ---------- PulseReel: score a fast-rising reel, using the PRD's default weights and rule ---------- */
+export function pulse(root) {
+  const signals = [['Tells people to act', 30], ['Makes an unverified claim', 30], ['Gathers in one place', 25], ['Spreads unusually', 15]];
+  const reels = { dance: ['Dance trend', 10, 5, 10, 60], match: ['Cricket win', 55, 10, 45, 70], rally: ['Permitted rally', 80, 20, 85, 60], claim: ['Unverified incident', 80, 85, 75, 70] };
+  const tiers = [['Normal', 'Nothing changes'], ['Watch', 'An analyst sees it. Users notice nothing.'], ['Friction', 'Reach is capped for two hours, with an “unverified” label'], ['Review', 'A person decides within 30 minutes'], ['Removal', 'Never automatic. Two people, and only for a broken policy or a legal order.']];
+  let v = reels.dance.slice(1), event = false, news = false;
+  root.innerHTML = `
+    <p class="demo-title">Is this reel just viral, or is it mobilising people?</p>
+    <div class="chips" role="group" aria-label="Reel">${Object.entries(reels).map(([k, [n]]) => `<button type="button" class="chip" data-reel="${k}">${n}</button>`).join('')}</div>
+    <div class="scoring"><div>${signals.map(([n], i) => `<label class="range">${n} <output></output><input type="range" data-v="${i}" min="0" max="100" step="5"></label>`).join('')}
+      <label class="switch"><input type="checkbox" data-mod="event"><span></span>Registered event</label><label class="switch"><input type="checkbox" data-mod="news"><span></span>Verified news partner</label></div>
+      <div><p class="score"><b></b> out of 100</p><ol class="ladder">${tiers.map(([n, d]) => `<li><b>${n}</b>${d}</li>`).join('')}</ol></div></div>
+    <p class="demo-note" role="status"></p>`;
+  const draw = () => {
+    // A registered event halves the call to act and the gathering. A verified source caps the claim at 30.
+    const [act, claim, place, spread] = [event ? v[0] / 2 : v[0], news ? Math.min(30, v[1]) : v[1], event ? v[2] / 2 : v[2], v[3]];
+    const score = [act, claim, place, spread].reduce((s, x, i) => s + (x * signals[i][1]) / 100, 0);
+    const rule = claim >= 50 && (act >= 40 || place >= 50);
+    const tier = score >= 75 && rule ? 3 : score >= 60 && rule ? 2 : score >= 40 ? 1 : 0;
+    $$(root, '[data-v]').forEach((el, i) => { el.value = v[i]; el.parentElement.querySelector('output').textContent = v[i]; });
+    $$(root, '[data-mod]').forEach((el) => { el.checked = el.dataset.mod === 'event' ? event : news; });
+    press(root, 'reel', (k) => reels[k].slice(1).every((x, i) => x === v[i]));
+    root.querySelector('.score b').textContent = Math.floor(score);
+    $$(root, '.ladder li').forEach((li, i) => { li.className = i === tier ? 'on' : ''; if (i === tier) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    root.querySelector('.demo-note').textContent = tier === 3 ? 'An unverified claim is pushing people to act, fast. A person takes over from here.'
+      : tier === 2 ? 'The reel stays up and followers still see it. Only its push to strangers is slowed.'
+        : score >= 60 ? 'A high score, but no strong unverified claim, so nobody’s reach is touched.'
+          : tier === 1 ? 'Worth an analyst’s glance. Nothing changes for anyone watching.' : 'Popular, and harmless. Leave it alone.';
+  };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-reel]'); if (b) { v = reels[b.dataset.reel].slice(1); event = news = false; draw(); } });
+  root.addEventListener('input', (e) => { const { v: i, mod } = e.target.dataset; if (i) v[+i] = +e.target.value; else if (mod === 'event') event = e.target.checked; else if (mod) news = e.target.checked; draw(); });
+  draw();
+}

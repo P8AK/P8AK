@@ -3,9 +3,9 @@
 import * as THREE from './assets/vendor/three.module.min.js';
 
 const TAU = Math.PI * 2;
-const ROAD = 18.4;       // ring road radius
-const LOTS = 24.7;      // distance of the buildings from the centre
-const ISLAND = 31.4;
+const ROAD = 19.8;       // ring road radius
+const LOTS = 26.1;      // distance of the buildings from the centre
+const ISLAND = 32.8;
 
 const PLACES = [
   { id: 'evenly', name: 'Evenly café', title: 'Evenly', text: 'My live app for splitting bills. 26 interviews, then 10 days of building.', go: '#play-evenly', cta: 'Split a bill', more: 'work/evenly.html' },
@@ -14,6 +14,7 @@ const PLACES = [
   { id: 'research', name: 'Research lab', title: 'Health forecasting', text: 'A co-authored paper predicting health outcomes across 2,585 ZIP codes.', go: '#more-work', cta: 'See the research', more: 'sdoh-health-forecasting.pdf', moreText: 'Read the paper' },
   { id: 'learning', name: 'Learning library', title: 'Learning recommendations', text: 'A feed that cares if you finish, not just if you click.', go: 'work/learning.html#try', cta: 'Tune the feed', more: 'work/learning.html' },
   { id: 'digest', name: 'Feedback press', title: 'Weekly feedback digest', text: 'Forty reviews go in. Three problems worth fixing come out.', go: 'work/feedback-digest.html#try', cta: 'Beat the model', more: 'work/feedback-digest.html' },
+  { id: 'pulse', name: 'PulseReel station', title: 'PulseReel', text: 'Slowing risky reels down without silencing anyone.', go: 'work/pulsereel.html#try', cta: 'Score a reel', more: 'work/pulsereel.html' },
   { id: 'mmt', name: 'MakeMyTrip airfield', title: 'MakeMyTrip', text: 'Three fares that look the same. Can you spot the right one?', go: 'work/makemytrip.html#try', cta: 'Pick a fare', more: 'work/makemytrip.html' },
   { id: 'office', name: 'Office tower', title: 'Experience', text: 'Amdocs, Insight Alpha, ONGC Videsh and more, one stop at a time.', go: '#journey', cta: 'Ride the route' },
   { id: 'support', name: 'AI support desk', title: 'AI customer operations', text: 'Support that finishes the job, or hands it over properly.', go: 'work/ai-operations.html#try', cta: 'Send in a customer', more: 'work/ai-operations.html' },
@@ -25,7 +26,7 @@ const PLACES = [
   { id: 'contact', name: 'Post box', title: 'Say hello', text: 'I’m looking for associate product manager roles.', go: '#contact', cta: 'Get in touch' },
 ];
 // The tall tower sits at the far side, so it never hides the scooter.
-PLACES.forEach((p, i) => { p.angle = Math.PI + ((i - 7) * TAU) / PLACES.length; });
+PLACES.forEach((p, i) => { p.angle = Math.PI + ((i - 8) * TAU) / PLACES.length; });
 
 /* ---------- static geometry, merged into two meshes ---------- */
 
@@ -171,6 +172,13 @@ const BUILD = {
     b.box(.24, .6, .3, '#20854a', 0, 4.75, -1, { rz: .75 }).box(.24, 1.1, .3, '#20854a', .55, 4.65, -1, { rz: -.65 });
     [['#2f6fde', -.2], ['#ff5c39', 1.4], ['#57b947', 3]].forEach(([c, x]) => b.box(1.2, .7, .8, c, x, 0, 2.4).box(.5, .22, .2, '#10243e', x, .7, 2.4));
   },
+  pulse(b) {
+    b.box(5.4, 2.5, 3.6, '#a3195b', -.3, 0, -1).box(5.7, .35, 3.9, '#7a0f42', -.3, 2.5, -1).box(3, 1.3, .1, '#ffe08a', -1.1, .7, .84, { kind: 'glow' }).box(1, 1.8, .12, '#4d0829', 1.5, 0, .84);
+    for (const [x, z] of [[-.7, -.4], [.7, -.4], [-.7, -1.6], [.7, -1.6]]) b.box(.14, 3.2, .14, '#ffffff', x * .8 - 1, 2.85, z);
+    b.box(1.5, .14, 1.6, '#ff5c39', -1, 4.2, -1).box(1.5, .14, 1.6, '#ff5c39', -1, 5.9, -1).cyl(.06, .06, 1, '#ffffff', -1, 6, -1).ball(.24, '#ff5c39', -1, 7.1, -1, { kind: 'glow' });
+    b.cyl(1.15, .3, .6, '#ffffff', 1.4, 3.3, -.8, { rx: .9, seg: 14 }).cyl(.05, .05, .9, '#ff5c39', 1.4, 3.5, -.3, { rx: .9 }).cyl(.16, .2, .6, '#c0c7cf', 1.4, 2.8, -1);
+    [['#57b947', .5], ['#ffd43b', .95], ['#ff9f43', 1.4]].forEach(([c, h], i) => b.box(.7, h, .7, c, -2.4 + i * .85, 0, 2.4));
+  },
   contact(b) {
     b.box(1, 1.3, 1, '#7a4a2a', 0, 0, 0).box(2.4, 1.9, 3.2, '#ff5c39', 0, 1.3, 0);
     b.add(new THREE.CylinderGeometry(1.2, 1.2, 3.2, 14, 1, false, 0, Math.PI), '#ff5c39', 0, 3.2, 0, { rx: Math.PI / 2, rz: Math.PI / 2 });
@@ -186,8 +194,8 @@ function buildStatic() {
   const flat = (r1, r2, color, y) => b.add(new THREE.RingGeometry(r1, r2, 72), color, 0, y, 0, { rx: -Math.PI / 2 });
   flat(ROAD - 2.3, ROAD + 2.3, '#e9edf2', .03);
   flat(ROAD - 1.9, ROAD + 1.9, '#4b5a70', .05);
-  for (let i = 0; i < 66; i++) {
-    const a = (i / 66) * TAU;
+  for (let i = 0; i < 72; i++) {
+    const a = (i / 72) * TAU;
     b.box(.16, .02, .8, '#ffffff', Math.sin(a) * ROAD, .055, Math.cos(a) * ROAD, { ry: a + Math.PI / 2 });
   }
   // Fountain in the middle
@@ -261,7 +269,7 @@ export function startTown(stage, { night, onVisit, calm }) {
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.normalBias = .06;
-  Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 36, bottom: -36, near: 1, far: 110 });
+  Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 1, far: 110 });
   scene.add(sky, sun);
 
   const glows = [];
@@ -299,7 +307,7 @@ export function startTown(stage, { night, onVisit, calm }) {
 
   const cloudShape = new Builder();
   cloudShape.ball(1.5, '#ffffff', 0, 0, 0).ball(1.1, '#ffffff', 1.5, -.2, .2).ball(1, '#ffffff', -1.5, -.25, 0).ball(.8, '#ffffff', .5, .7, .3);
-  const clouds = [0, 1, 2, 3].map((i) => { const c = assemble(cloudShape, false); c.userData = { a: Math.PI - 1.1 + i * .75, r: 36 + (i % 2) * 4, y: 8 + (i % 3) * 2 }; scene.add(c); return c; });
+  const clouds = [0, 1, 2, 3].map((i) => { const c = assemble(cloudShape, false); c.userData = { a: Math.PI - 1.1 + i * .75, r: 37 + (i % 2) * 4, y: 8 + (i % 3) * 2 }; scene.add(c); return c; });
 
   const marker = new THREE.Mesh(new THREE.RingGeometry(.5, .8, 28), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .9, depthWrite: false }));
   marker.rotation.x = -Math.PI / 2; marker.position.y = .1; marker.visible = false;
@@ -311,7 +319,7 @@ export function startTown(stage, { night, onVisit, calm }) {
     el.type = 'button'; el.className = 'sign'; el.textContent = p.name;
     el.addEventListener('click', () => travel(p));
     stage.append(el);
-    return { el, p, top: new THREE.Vector3(Math.sin(p.angle) * LOTS, { office: 8.9, contact: 5, uber: 5.4, airbnb: 5.6, mmt: 6.2 }[p.id] || 6.6, Math.cos(p.angle) * LOTS) };
+    return { el, p, top: new THREE.Vector3(Math.sin(p.angle) * LOTS, { office: 8.9, contact: 5, uber: 5.4, airbnb: 5.6, mmt: 6.2, pulse: 7.6 }[p.id] || 6.6, Math.cos(p.angle) * LOTS) };
   });
 
   /* driving */
@@ -447,7 +455,7 @@ export function startTown(stage, { night, onVisit, calm }) {
     zoom += (goal - zoom) * (calm ? 1 : Math.min(1, dt * 2));
     azimuth += (wantAzimuth - azimuth) * Math.min(1, dt * 8);
     const narrow = Math.max(1, 1.15 / camera.aspect);
-    const far = 105 * Math.min(1.5, narrow), near = 34 * Math.min(1.35, narrow);
+    const far = 110 * Math.min(1.5, narrow), near = 34 * Math.min(1.35, narrow);
     const d = far + (near - far) * zoom;
     look.set(me.x * .8 * zoom, 1.5 + (narrow > 1 ? 1.5 : 0) * (1 - zoom), me.z * .8 * zoom);
     camera.position.set(look.x + Math.sin(azimuth) * d * .76, d * .65, look.z + Math.cos(azimuth) * d * .76);

@@ -14,6 +14,7 @@
   --c-airbnb:#cbbcff;--on-airbnb:#10243e;
   --c-support:#0e5a66;--on-support:#fff;
   --c-vitafit:#1c6b4d;--on-vitafit:#fff;
+  --c-pulse:#a3195b;--on-pulse:#fff;
   --c-digest:#4544b8;--on-digest:#fff;
   --c-skills:#ffc79c;--on-skills:#10243e;
   --c-learning:#c6e678;--on-learning:#10243e;
@@ -36,6 +37,7 @@
   --c-airbnb:#3d2f78;--on-airbnb:#eee9ff;
   --c-support:#0a424b;
   --c-vitafit:#124a35;
+  --c-pulse:#6b0f3b;
   --c-digest:#2a2970;
   --c-skills:#6b3a16;--on-skills:#ffeede;
   --c-learning:#38520f;--on-learning:#f1ffd3;
@@ -74,6 +76,7 @@ button{cursor:pointer}
 .c-airbnb{background:var(--c-airbnb);color:var(--on-airbnb)}
 .c-support{background:var(--c-support);color:var(--on-support)}
 .c-vitafit{background:var(--c-vitafit);color:var(--on-vitafit)}
+.c-pulse{background:var(--c-pulse);color:var(--on-pulse)}
 .c-digest{background:var(--c-digest);color:var(--on-digest)}
 .c-skills{background:var(--c-skills);color:var(--on-skills)}
 .c-learning{background:var(--c-learning);color:var(--on-learning)}
@@ -138,7 +141,7 @@ button{cursor:pointer}
 @keyframes pop{from{transform:translateY(24px) scale(.94);opacity:0}}
 
 /* project tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:38px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:38px}
 .tile{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 8px 0 var(--edge);transition:transform .25s cubic-bezier(.2,1.6,.5,1)}
 .tile:hover{transform:translateY(-6px)}
 .tile img{width:100%;height:220px;object-fit:cover}
@@ -147,6 +150,7 @@ button{cursor:pointer}
 .tile a{text-decoration:none}
 .tile a::after{content:"";position:absolute;inset:0}
 .tile a:focus-visible{outline:none}.tile:focus-within{outline:3px solid var(--pop);outline-offset:3px}
+.tile{grid-column:span 2}.tile:nth-child(2),.tile:nth-child(3),.tile:nth-last-child(-n+2){grid-column:span 3}
 .tile:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
 .tile:first-child img{height:280px}
 .tile:first-child div{padding:28px clamp(24px,4vw,56px)}
@@ -312,6 +316,14 @@ button{cursor:pointer}
 .stamp{font:800 20px/1 var(--title);background:#b3261e;color:#fff;border-radius:10px;padding:9px 16px;transform:rotate(-3deg)}
 .ok .stamp{background:#20854a}
 .demo .fine{font-size:15px;color:var(--soft);margin-top:16px}
+.scoring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-top:20px}
+.scoring .range{margin-bottom:8px}.scoring .switch{margin-right:22px}
+.score{font-weight:600}.score b{font:800 clamp(44px,5vw,64px)/1 var(--title);font-variant-numeric:tabular-nums}
+.ladder{display:flex;flex-direction:column-reverse;gap:7px;margin-top:12px}
+.ladder li{background:var(--panel);border-radius:13px;padding:10px 15px;font-size:15px;line-height:1.35;transition:background .3s,color .3s}
+.ladder b{display:block;font-size:17px}
+.ladder .on{background:var(--sun);color:#10243e}
+.three-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 .demo-learning{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .demo-learning .rank{height:316px}
 .demo-learning .chips{margin-top:4px}
@@ -398,9 +410,10 @@ footer{background:var(--c-grass);padding:20px max(5vw,20px) 26px;font-size:15px}
   .play .in,.play.flip .in,.demo-rice,.demo-learning,.head .in,.split,.end,.part,.stop{grid-template-columns:minmax(0,1fr)}
   .play.flip .copy{order:0}
   .rows,.rows.three{grid-template-columns:minmax(0,1fr)}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(n){grid-column:span 1}.tile:first-child,.tile:last-child{grid-column:1/-1}
+  .scoring{grid-template-columns:minmax(0,1fr)}
   .fares.today,.asks,.flow{grid-template-columns:minmax(0,1fr)}.flow li{border-top:0;border-left:6px solid #1f97a6;padding:2px 0 2px 14px}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.three-steps{grid-template-columns:minmax(0,1fr)}
   .phones{max-width:460px;margin-inline:auto}
 }
 @media(max-width:620px){
