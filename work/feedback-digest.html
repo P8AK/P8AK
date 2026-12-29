@@ -32,7 +32,7 @@
 </nav></div>
 
 <main id="main">
-<header class="band c-digest head"><div class="in"><div><h1>Forty reviews in, three problems out</h1><p class="lede">Customer feedback lands in one long sheet that nobody reads to the end. I built an AI workflow that reads it, sorts it and tells the team what to fix, with a real quote for each problem.</p></div><div class="art"><img src="../assets/art/digest.svg" width="560" height="400" alt="Review cards falling into a funnel and coming out as a short report"></div></div></header>
+<header class="band c-digest head"><div class="in"><div><h1>Forty reviews in, three problems out</h1><p class="lede">Customer feedback lands in one long sheet that nobody reads to the end. I built an AI workflow that reads it, sorts it and tells the team what to fix, with a real quote for each problem.</p><ul class="docs"><li><a class="btn" href="../case-studies/feedback-digest.pdf">Open the PDF</a><small>Project write-up, 4 pages, 0.7 MB</small></li></ul></div><div class="art"><img src="../assets/art/digest.svg" width="560" height="400" alt="Review cards falling into a funnel and coming out as a short report"></div></div></header>
 <div class="band"><div class="in">
 <div class="try" id="try" data-demo="digest"></div>
 <section class="part"><h2>From sheet to Slack</h2><div><p>The workflow has 13 steps in n8n. It can run by hand or on a schedule, every Monday at 9.</p></div></section><ol class="steps"><li><b>Clean</b>Names, emails and phone numbers come out before any AI sees the text</li><li><b>Tag</b>A model gives each review a theme, a sentiment and a severity</li><li><b>Count</b>Plain code ranks the themes, most frequent first</li><li><b>Brief</b>A second model writes one action per theme, and code checks each quote is real</li></ol>
