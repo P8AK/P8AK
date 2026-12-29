@@ -107,33 +107,41 @@ button{cursor:pointer}
 
 /* the town */
 .town-hero{position:relative;margin-top:-76px;height:max(640px,100svh);background:linear-gradient(var(--sky-1),var(--sky-2));overflow:hidden}
-.stage{position:absolute;inset:0;touch-action:pan-y;cursor:pointer;outline-offset:-6px}
+.stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab;outline-offset:-6px}
+.stage.over{cursor:pointer}.stage.dragging,.stage.dragging .sign{cursor:grabbing}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
 .stage.ready canvas{opacity:1}
 .stage::before{content:"";position:absolute;inset:0;background:url(assets/town.webp) 100% 60%/auto 84% no-repeat}
 [data-theme=dark] .stage::before{background-image:url(assets/town-night.webp)}
-.stage.ready::before{display:none}
+.stage::before{transition:opacity .7s .15s}
+.stage.ready::before{opacity:0}
 @media(hover:none){.keys{display:none}}
 .hello{position:absolute;z-index:3;left:max(5vw,20px,calc((100vw - 1200px)/2));top:50%;transform:translateY(-46%);width:min(430px,42vw);transition:opacity .4s,transform .4s;pointer-events:none}
 .hello h1{font-size:clamp(40px,4.7vw,66px)}
 .hello .lede{margin-top:20px}
-.hello a{pointer-events:auto}
+.hello a,.hello button{pointer-events:auto}
 .stage.playing~.hello{opacity:0;transform:translate(-40px,-46%);visibility:hidden;transition:opacity .4s,transform .4s,visibility 0s .4s}
 .sign{position:absolute;left:0;top:0;border:0;border-radius:11px;background:#fff;color:#10243e;font:700 15px/1 var(--body);padding:10px 13px;box-shadow:0 4px 0 rgba(16,36,62,.3);white-space:nowrap;will-change:transform;opacity:0}
 .stage.ready .sign{opacity:1}
 .stage.ready .sign.faint:not(:focus-visible){opacity:0;pointer-events:none}
-.sign{transition:opacity .25s}
+.sign{transition:opacity .3s,background-color .2s}
 .sign:focus-visible{z-index:3}
 .sign:hover,.sign.here{background:var(--sun);z-index:2}
 .sign.seen::after{content:"";display:inline-block;width:12px;height:7px;border:solid #1d8a45;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px);margin-left:7px}
 .hud{position:absolute;z-index:3;left:0;right:0;bottom:22px;padding:0 max(5vw,20px);display:flex;justify-content:space-between;align-items:flex-end;gap:14px;pointer-events:none}
-.hint{background:var(--panel);border-radius:14px;padding:11px 16px;font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 4px 0 var(--edge);margin-left:auto}
-.hint b{font-weight:inherit}
-.hint #count{display:block;color:var(--soft);font-weight:500}
-#overview{pointer-events:auto;display:none;border:0;background:none;padding:4px 0 0;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
-.stage.playing~.hud #overview{display:block}
-#place{pointer-events:auto;background:var(--panel);border-radius:20px;padding:20px 22px 24px;width:min(370px,100%);box-shadow:0 7px 0 var(--edge);animation:pop .3s cubic-bezier(.2,1.5,.5,1)}
-.stage.failed~.hud{display:none}
+.hint{pointer-events:auto;background:var(--panel);border-radius:20px;padding:13px 18px;font-size:15px;line-height:1.35;box-shadow:0 5px 0 var(--edge);margin-left:auto}
+.tip{font-weight:700;font-size:16px}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 18px;color:var(--soft);margin-top:3px}
+.hop{display:none;gap:10px;align-items:center}
+.stage.playing~.hud .hop{display:flex}.stage.playing~.hud .tip{display:none}.stage.playing~.hud .sub{margin-top:13px}
+.hop .btn{min-height:48px;font-size:16px;padding:0 18px}
+.hop .btn:not(.solid){background:var(--sunk);color:var(--ink);box-shadow:none}
+.hop .btn:not(.solid):active{transform:scale(.97)}
+.round{flex:none;width:48px;height:48px;border:0;border-radius:15px;background:var(--sunk);display:grid;place-items:center}
+.round svg{width:22px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.round:active{transform:scale(.95)}
+#place{pointer-events:auto;background:var(--panel);border-radius:20px;padding:20px 22px 24px;width:min(370px,100%);box-shadow:0 7px 0 var(--edge)}
+.stage.failed~.hud,.stage.failed~.hello #tour{display:none}
 #place h2{font-size:30px}
 #place p{margin-top:8px}
 #place .acts{margin-top:16px;gap:10px}
@@ -402,6 +410,30 @@ footer{background:var(--c-grass);padding:20px max(5vw,20px) 26px;font-size:15px}
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 .next a{font:800 clamp(23px,2.5vw,31px)/1.15 var(--title);padding:8px 0}
 
+/* moving between pages: the picture on a tile grows into the top of its case */
+@view-transition{navigation:auto}
+.top{view-transition-name:top}
+.tile.c-evenly img,.head.c-evenly .art{view-transition-name:evenly}
+.tile.c-digest img,.head.c-digest .art{view-transition-name:digest}
+.tile.c-skills img,.head.c-skills .art{view-transition-name:skills}
+.tile.c-pulse img,.head.c-pulse .art{view-transition-name:pulse}
+.tile.c-zepto img,.head.c-zepto .art{view-transition-name:zepto}
+.tile.c-uber img,.head.c-uber .art{view-transition-name:uber}
+.tile.c-nykaa img,.head.c-nykaa .art{view-transition-name:nykaa}
+.tile.c-zomato img,.head.c-zomato .art{view-transition-name:zomato}
+.tile.c-mmt img,.head.c-mmt .art{view-transition-name:mmt}
+.tile.c-airbnb img,.head.c-airbnb .art{view-transition-name:airbnb}
+.tile.c-support img,.head.c-support .art{view-transition-name:support}
+.tile.c-vitafit img,.head.c-vitafit .art{view-transition-name:vitafit}
+.tile.c-learning img,.head.c-learning .art{view-transition-name:learning}
+.tile.c-blitz img,.head.c-blitz .art{view-transition-name:blitz}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+/* tiles and demos ease in as they scroll up, where the browser can tie that to the scroll itself */
+@supports(animation-timeline:view()){
+  .tile,.play .demo,.rows>li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes rise{from{translate:0 46px;opacity:.25}}
+}
+
 @media(max-width:900px){
   .hello{position:relative;left:auto;top:auto;transform:none;width:auto;padding:104px max(5vw,20px) 0}
   .hello h1{font-size:clamp(38px,10vw,56px)}
@@ -425,7 +457,7 @@ footer{background:var(--c-grass);padding:20px max(5vw,20px) 26px;font-size:15px}
   .top{padding-inline:12px}.top .in{padding-left:15px}.top .hide{display:none}
   .sign{font-size:13px;padding:8px 9px}
   .hud{bottom:14px;flex-direction:column;align-items:stretch}
-  .hint{margin:0;order:2;font-size:14px;padding:9px 14px}
+  .hint{margin:0;order:2;font-size:14px;padding:11px 14px}.hop .btn{flex:1;padding:0 8px;white-space:nowrap}
   #place{width:100%;padding:16px 18px 20px}
   .demo{border-radius:22px;padding:18px 15px}
   .face{width:44px;height:44px}
@@ -447,4 +479,4 @@ footer{background:var(--c-grass);padding:20px max(5vw,20px) 26px;font-size:15px}
   .stops button::before{grid-row:1/3;margin:0 8px;align-self:center}
   .stops small{line-height:1.2}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

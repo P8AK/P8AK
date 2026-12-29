@@ -19,6 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="town.js">
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
+<link rel="modulepreload" href="assets/vendor/three.core.min.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,11 +40,15 @@
   <div class="hello">
     <h1>Hi, I’m Vinayak. Drive around my work.</h1>
     <p class="lede">I’m a Computer Science graduate from KIIT moving into product management. Every building here is something I researched, tested or built.</p>
-    <div class="acts"><a class="btn solid" href="#projects">Skip to the work</a><a class="btn" href="vinayak-resume.pdf">Resume (PDF)</a></div>
+    <div class="acts"><button type="button" class="btn solid" id="tour">Start the tour</button><a class="btn" href="#projects">See all projects</a></div>
   </div>
   <div class="hud">
     <div id="place" hidden aria-live="polite"><h2></h2><p></p><div class="acts"><a class="btn solid" href="#projects"></a><a class="btn" href="#projects"></a></div></div>
-    <div class="hint">Tap a place<b class="keys">, or use the arrow keys</b><span id="count">0 of 16 places visited</span><button type="button" id="overview">Back to the overview</button></div>
+    <div class="hint">
+      <p class="tip">Pick a building, or drag to look around</p>
+      <div class="hop"><button type="button" class="round" id="back" aria-label="Previous stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn solid" id="next">Next stop</button><button type="button" class="btn" id="overview">Whole town</button></div>
+      <p class="sub"><span id="count">0 of 16 places visited</span><span class="keys">Arrow keys drive the scooter</span></p>
+    </div>
   </div>
 </section>
 

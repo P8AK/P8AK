@@ -18,6 +18,14 @@ label();
 
 startDemos();
 
+/* Case pages load while the pointer is still on the link */
+if (HTMLScriptElement.supports?.('speculationrules')) {
+  const rules = document.createElement('script');
+  rules.type = 'speculationrules';
+  rules.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: 'a[href*=".html"]' }, eagerness: 'moderate' }] });
+  document.head.append(rules);
+}
+
 /* ---------- experience route ---------- */
 const stops = [...document.querySelectorAll('.route [role=tab]')];
 const openStop = (tab, focus) => {
@@ -53,22 +61,32 @@ if (copy && navigator.clipboard) {
 const stage = byId('town');
 if (stage) {
   const card = byId('place'), count = byId('count');
+  let visited = [];
+  try { visited = JSON.parse(sessionStorage.getItem('visited')) || []; } catch { /* private mode */ }
   const onVisit = (p, seen, all) => {
     card.hidden = !p;
-    count.textContent = seen === all ? 'You’ve seen the whole town' : `${seen} of ${all} places visited`;
+    count.textContent = seen.size === all ? 'You’ve seen the whole town' : `${seen.size} of ${all} places visited`;
+    try { sessionStorage.setItem('visited', JSON.stringify([...seen])); } catch { /* private mode */ }
     if (!p) return;
     card.querySelector('h2').textContent = p.title;
     card.querySelector('p').textContent = p.text;
     const [go, more] = card.querySelectorAll('a');
     go.href = p.go; go.textContent = p.cta;
     more.hidden = !p.more;
+    if (!calm) card.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
     if (p.more) { more.href = p.more; more.textContent = p.moreText || 'Read the case'; }
   };
+  let early = false; // pressed before the town had loaded
+  const startTour = () => { if (!town) { early = true; return; } town.next(); byId('next').focus({ preventScroll: true }); };
+  byId('tour').addEventListener('click', startTour);
   import('./town.js')
     .then(({ startTown }) => {
-      town = startTown(stage, { night: isNight(), onVisit, calm });
+      town = startTown(stage, { night: isNight(), onVisit, calm, visited });
       stage.classList.add('ready');
       byId('overview').addEventListener('click', () => { town.reset(); stage.focus({ preventScroll: true }); });
+      byId('next').addEventListener('click', town.next);
+      byId('back').addEventListener('click', town.back);
+      if (early) startTour();
     })
     .catch(() => stage.classList.add('failed')); // no WebGL: the still picture stays
 }

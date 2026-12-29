@@ -220,14 +220,38 @@ function buildStatic() {
     const a = ((i + .5) / 22) * TAU + .02, x = Math.sin(a) * (ROAD - 2.7), z = Math.cos(a) * (ROAD - 2.7);
     b.cyl(.06, .08, 2.3, '#10243e', x, 0, z, { seg: 6 }).ball(.24, '#fff0b8', x, 2.45, z, { kind: 'glow' });
   }
-  for (const p of PLACES) {
-    b.base.makeRotationY(p.angle + Math.PI).setPosition(Math.sin(p.angle) * LOTS, 0, Math.cos(p.angle) * LOTS);
-    b.box(9, .06, 7.4, '#dfe6ee', 0, 0, -.2);
-    BUILD[p.id](b);
-  }
-  b.base.identity();
   return b;
 }
+
+function buildPlace(p) {
+  const b = new Builder();
+  b.box(9, .06, 7.4, '#dfe6ee', 0, 0, -.2);
+  BUILD[p.id](b);
+  return b;
+}
+
+function makeBalloon() {
+  const b = new Builder();
+  const stripes = ['#ff5c39', '#ffffff', '#ffd43b', '#ffffff'];
+  for (let i = 0; i < 12; i++) b.add(new THREE.SphereGeometry(2.4, 2, 10, (i * TAU) / 12, TAU / 12, 0, Math.PI * .82), stripes[i % 4], 0, 0, 0, { sy: 1.12 });
+  b.cyl(1.25, .55, 1, '#ff5c39', 0, -3.1, 0, { seg: 12 }).box(1.1, .8, 1.1, '#a9683a', 0, -4.9, 0);
+  for (const x of [-.45, .45]) for (const z of [-.45, .45]) b.box(.06, 1.2, .06, '#5c3a22', x, -4.2, z);
+  return b;
+}
+
+// Critically damped spring: starts and stops gently, at any frame rate
+const spring = (value) => ({
+  value, speed: 0,
+  to(goal, time, dt) {
+    if (dt <= 0) return this.value;
+    const w = 2 / time, x = w * dt, k = 1 / (1 + x + .48 * x * x + .235 * x * x * x), d = this.value - goal, t = (this.speed + w * d) * dt;
+    this.speed = (this.speed - w * t) * k;
+    return (this.value = goal + (d + t) * k);
+  },
+  set(v) { this.value = v; this.speed = 0; },
+});
+const ease = (k, dt) => 1 - Math.exp(-k * dt);
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 const toy = () => new THREE.MeshLambertMaterial({ vertexColors: true });
 
@@ -253,9 +277,10 @@ function makeCar() {
 
 /* ---------- the running scene ---------- */
 
-export function startTown(stage, { night, onVisit, calm }) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+export function startTown(stage, { night, onVisit, calm, visited = [] }) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  let ratio = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(ratio);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   stage.prepend(renderer.domElement);
@@ -272,20 +297,23 @@ export function startTown(stage, { night, onVisit, calm }) {
   Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 1, far: 110 });
   scene.add(sky, sun);
 
-  const glows = [];
+  const solidMat = toy();
+  const glowMat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: '#ffcf6b', emissiveIntensity: 0 });
   const assemble = (b, shadows) => {
     const group = new THREE.Group();
-    const solid = b.mesh('solid', toy());
+    const solid = b.mesh('solid', solidMat);
     solid.castShadow = solid.receiveShadow = shadows;
     group.add(solid);
-    if (b.parts.glow.length) {
-      const m = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: '#ffcf6b', emissiveIntensity: 0 });
-      glows.push(m);
-      group.add(b.mesh('glow', m));
-    }
+    if (b.parts.glow.length) group.add(b.mesh('glow', glowMat));
     return group;
   };
   scene.add(assemble(buildStatic(), true));
+  const lots = new Map(PLACES.map((p) => {
+    const g = assemble(buildPlace(p), true);
+    g.position.set(Math.sin(p.angle) * LOTS, 0, Math.cos(p.angle) * LOTS); g.rotation.y = p.angle + Math.PI;
+    scene.add(g);
+    return [p, { g, size: 1, push: 0 }];
+  }));
 
   const blob = (w, l) => {
     const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshBasicMaterial({ color: '#10243e', transparent: true, opacity: .28, depthWrite: false }));
@@ -307,42 +335,58 @@ export function startTown(stage, { night, onVisit, calm }) {
 
   const cloudShape = new Builder();
   cloudShape.ball(1.5, '#ffffff', 0, 0, 0).ball(1.1, '#ffffff', 1.5, -.2, .2).ball(1, '#ffffff', -1.5, -.25, 0).ball(.8, '#ffffff', .5, .7, .3);
-  const clouds = [0, 1, 2, 3].map((i) => { const c = assemble(cloudShape, false); c.userData = { a: Math.PI - 1.1 + i * .75, r: 37 + (i % 2) * 4, y: 8 + (i % 3) * 2 }; scene.add(c); return c; });
+  const clouds = Array.from({ length: 11 }, (_, i) => { const c = assemble(cloudShape, false); c.userData = { a: Math.PI - 1.1 + i * .75 * (i < 4 ? 1 : .86), r: 38 + (i % 2) * 5, y: 8 + (i % 3) * 2 }; c.userData.size = i % 2 ? 1.3 : 1; scene.add(c); return c; });
+
+  const balloon = assemble(makeBalloon(), false);
+  scene.add(balloon);
 
   const marker = new THREE.Mesh(new THREE.RingGeometry(.5, .8, 28), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .9, depthWrite: false }));
   marker.rotation.x = -Math.PI / 2; marker.position.y = .1; marker.visible = false;
   scene.add(marker);
 
+  let hot = null;
   /* labels are real buttons, so the town also works with a keyboard */
   const labels = PLACES.map((p) => {
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'sign'; el.textContent = p.name;
     el.addEventListener('click', () => travel(p));
+    el.addEventListener('pointerenter', () => { hot = p; });
+    el.addEventListener('pointerleave', () => { hot = null; });
     stage.append(el);
-    return { el, p, top: new THREE.Vector3(Math.sin(p.angle) * LOTS, { office: 8.9, contact: 5, uber: 5.4, airbnb: 5.6, mmt: 6.2, pulse: 7.6 }[p.id] || 6.6, Math.cos(p.angle) * LOTS) };
+    return { el, p, w: 0, state: '', top: new THREE.Vector3(Math.sin(p.angle) * LOTS, { office: 8.9, contact: 5, uber: 5.4, airbnb: 5.6, mmt: 6.2, pulse: 7.6 }[p.id] || 6.6, Math.cos(p.angle) * LOTS) };
   });
 
   /* driving */
   const me = { x: 0, z: ROAD, heading: Math.PI / 2, speed: 0 };
-  let route = [], bound = null, playing = false, here = null, zoom = 0;
+  let route = [], trip = null, playing = false, here = null, steering = false;
   const keys = new Set();
-  const seen = new Set();
-  let azimuth = 0, wantAzimuth = 0;
+  const seen = new Set(visited.filter((id) => PLACES.some((p) => p.id === id)));
+  let orbit = 0, facing = 0; // what a drag adds to the camera angle, and where the camera wants to be
 
-  const begin = () => { if (!playing) { playing = true; route = []; stage.classList.add('playing'); } };
+  const begin = () => { if (!playing) { playing = true; orbit = 0; stage.classList.add('playing'); } };
 
+  function show(place) {
+    here = place;
+    if (place) { seen.add(place.id); lots.get(place).push += 1.6; }
+    labels.forEach((l) => { l.el.classList.toggle('here', l.p === place); l.el.classList.toggle('seen', seen.has(l.p.id)); l.w = 0; });
+    onVisit(place, seen, PLACES.length);
+  }
+
+  // Follows the ring road the short way round. Long trips go faster, so none drags on.
   function travel(place) {
     begin();
-    const from = Math.atan2(me.x, me.z), r = Math.hypot(me.x, me.z);
-    const turn = Math.atan2(Math.sin(place.angle - from), Math.cos(place.angle - from));
-    const steps = Math.max(1, Math.ceil(Math.abs(turn) / .16));
-    route = []; bound = place;
-    for (let i = 1; i <= steps; i++) {
-      const a = from + (turn * i) / steps, k = Math.min(1, i / 2), rr = r + (ROAD - r) * k;
-      route.push([Math.sin(a) * rr, Math.cos(a) * rr]);
-    }
-    if (calm) { [me.x, me.z] = route.at(-1); me.heading = place.angle + Math.PI / 2; route = []; }
+    const turn = wrap(place.angle - Math.atan2(me.x, me.z)), dir = Math.sign(turn) || 1, left = Math.abs(turn);
+    const along = Math.sin(me.heading) * Math.cos(place.angle - turn) - Math.cos(me.heading) * Math.sin(place.angle - turn);
+    if (along * dir < 0) me.speed = 0;
+    route = []; steering = false; orbit = 0; marker.visible = false;
+    trip = { place, dir, left, top: Math.min(27, Math.max(9, left * ROAD / 1.9)) };
+    if (calm) { me.x = Math.sin(place.angle) * ROAD; me.z = Math.cos(place.angle) * ROAD; me.heading = place.angle + Math.PI / 2; me.speed = 0; trip = null; }
+    if (here !== place) show(place);
   }
+  const hop = (by) => {
+    const i = here ? PLACES.indexOf(here) + by : by > 0 ? 0 : -1;
+    travel(PLACES[(i + PLACES.length) % PLACES.length]);
+  };
 
   const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
   // How far this point on screen is from a building, roof included. Infinity when it's not on it.
@@ -354,25 +398,37 @@ export function startTown(stage, { night, onVisit, calm }) {
     const d = Math.hypot((mid.x * .5 + .5) * W - x, (.5 - mid.y * .5) * H - y);
     return d < ((rim.x - mid.x) / 2) * W ? d : Infinity;
   };
+  const pick = (x, y) => {
+    let best = null, bestD = Infinity;
+    for (const q of PLACES) { const d = over(q, x, y); if (d < bestD) { best = q; bestD = d; } }
+    return best;
+  };
+  // Buildings lift a little under the mouse, so it's clear they can be pressed
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || press) return;
+    hot = pick(e.offsetX, e.offsetY);
+    stage.classList.toggle('over', !!hot);
+  });
+  renderer.domElement.addEventListener('pointerleave', () => { hot = null; });
   let press = null;
-  stage.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) press = { x: e.clientX, y: e.clientY, az: wantAzimuth, moved: false }; });
+  stage.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) press = { x: e.clientX, y: e.clientY, orbit, moved: false }; });
   addEventListener('pointermove', (e) => {
     if (!press) return;
     const dx = e.clientX - press.x;
     if (Math.abs(dx) > 8) press.moved = true;
-    if (press.moved) wantAzimuth = press.az - dx * .006;
+    if (press.moved) { orbit = press.orbit - dx * .006; stage.classList.add('dragging'); }
   });
-  addEventListener('pointercancel', () => { press = null; });
+  addEventListener('pointercancel', () => { press = null; stage.classList.remove('dragging'); });
   addEventListener('pointerup', (e) => {
-    const p = press; press = null;
+    const p = press; press = null; stage.classList.remove('dragging');
     if (!p || p.moved || Math.abs(e.clientY - p.y) > 8) return;
     const box = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2), camera);
-    const near = PLACES.map((q) => [over(q, e.clientX - box.left, e.clientY - box.top), q]).sort((a, b) => a[0] - b[0])[0];
-    if (near[0] < Infinity) return travel(near[1]);
+    const near = pick(e.clientX - box.left, e.clientY - box.top);
+    if (near) return travel(near);
     if (!ray.ray.intersectPlane(ground, hit) || Math.hypot(hit.x, hit.z) > ISLAND) return;
     begin();
-    route = [[hit.x, hit.z]]; bound = null;
+    route = [[hit.x, hit.z]]; trip = null; steering = false;
     marker.position.set(hit.x, .1, hit.z); marker.visible = true;
   });
 
@@ -380,7 +436,7 @@ export function startTown(stage, { night, onVisit, calm }) {
   stage.addEventListener('keydown', (e) => {
     const k = KEYS[e.code];
     if (!k || e.metaKey || e.ctrlKey || e.altKey) return;
-    e.preventDefault(); begin(); route = []; keys.add(k);
+    e.preventDefault(); begin(); route = []; trip = null; steering = true; orbit = 0; keys.add(k);
   });
   addEventListener('keyup', (e) => keys.delete(KEYS[e.code]));
   addEventListener('blur', () => keys.clear());
@@ -396,19 +452,30 @@ export function startTown(stage, { night, onVisit, calm }) {
     let want = 0;
     if (keys.size) {
       const turn = (keys.has('left') ? 1 : 0) - (keys.has('right') ? 1 : 0);
-      want = keys.has('up') ? 9 : keys.has('down') ? -4 : 0;
+      want = keys.has('up') ? 11 : keys.has('down') ? -4 : 0;
       me.heading += turn * dt * 2.6 * (want < 0 ? -1 : 1);
       if (!want && turn) want = 3;
+    } else if (trip) {
+      const r = Math.hypot(me.x, me.z), a = Math.atan2(me.x, me.z);
+      const goal = Math.min(trip.top, Math.sqrt(2 * 16 * trip.left * ROAD));
+      me.speed += (goal - me.speed) * ease(goal < me.speed ? 14 : 3.2, dt);
+      const by = Math.min(trip.left, (me.speed * dt) / ROAD);
+      trip.left -= by;
+      const na = a + by * trip.dir, nr = r + (ROAD - r) * ease(2.6, dt);
+      me.x = Math.sin(na) * nr; me.z = Math.cos(na) * nr;
+      me.heading += wrap(na + (trip.dir * Math.PI) / 2 - me.heading) * ease(8, dt);
+      if (trip.left < .002) { trip = null; me.speed = 0; }
+      return;
     } else if (route.length) {
       const [x, z] = route[0], dx = x - me.x, dz = z - me.z, d = Math.hypot(dx, dz);
       if (d < (route.length > 1 ? 1.2 : .5)) route.shift();
       else {
         const diff = Math.atan2(Math.sin(Math.atan2(dx, dz) - me.heading), Math.cos(Math.atan2(dx, dz) - me.heading));
-        me.heading += diff * Math.min(1, dt * 7);
+        me.heading += diff * ease(7, dt);
         want = (route.length > 1 ? 10 : Math.min(9, 2 + d * 2.5)) * Math.max(.15, Math.cos(diff));
       }
     } else marker.visible = false;
-    me.speed += (want - me.speed) * Math.min(1, dt * 6);
+    me.speed += (want - me.speed) * ease(keys.size ? 4 : 5, dt);
     me.x += Math.sin(me.heading) * me.speed * dt;
     me.z += Math.cos(me.heading) * me.speed * dt;
     // Stay on the island and out of the buildings
@@ -423,20 +490,13 @@ export function startTown(stage, { night, onVisit, calm }) {
   }
 
   function visit() {
-    if (!playing) return;
-    let best = null, bestD = 4.2;
+    if (!playing || trip) return;
+    let best = null, bestD = here ? 5 : 4.2;
     for (const p of PLACES) {
       const d = Math.hypot(me.x - Math.sin(p.angle) * ROAD, me.z - Math.cos(p.angle) * ROAD);
       if (d < bestD) { best = p; bestD = d; }
     }
-    // While on the way somewhere, only the destination opens
-    if (route.length && bound && best !== bound) best = null;
-    if (!route.length) bound = null;
-    if (best === here) return;
-    here = best;
-    if (best) seen.add(best.id);
-    labels.forEach((l) => { l.el.classList.toggle('here', l.p === best); l.el.classList.toggle('seen', seen.has(l.p.id)); });
-    onVisit(best, seen.size, PLACES.length);
+    if (best !== here) show(best);
   }
 
   let W = 0, H = 0;
@@ -445,42 +505,51 @@ export function startTown(stage, { night, onVisit, calm }) {
     if (!W || !H) return;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
+    labels.forEach((l) => { l.w = 0; });
   };
   new ResizeObserver(resize).observe(stage);
   resize();
 
   const look = new THREE.Vector3(), v = new THREE.Vector3();
+  const cam = { zoom: spring(0), turn: spring(0), x: spring(0), z: spring(0) };
   function frameCamera(dt) {
-    const goal = playing ? 1 : 0;
-    zoom += (goal - zoom) * (calm ? 1 : Math.min(1, dt * 2));
-    azimuth += (wantAzimuth - azimuth) * Math.min(1, dt * 8);
-    const narrow = Math.max(1, 1.15 / camera.aspect);
-    const far = 110 * Math.min(1.5, narrow), near = 34 * Math.min(1.35, narrow);
-    const d = far + (near - far) * zoom;
-    look.set(me.x * .8 * zoom, 1.5 + (narrow > 1 ? 1.5 : 0) * (1 - zoom), me.z * .8 * zoom);
-    camera.position.set(look.x + Math.sin(azimuth) * d * .76, d * .65, look.z + Math.cos(azimuth) * d * .76);
+    const far = Math.max(1, 1.15 / camera.aspect), r = Math.hypot(me.x, me.z);
+    // On a trip the camera stands in the park and looks out at the shopfronts. With the keys it rides behind.
+    let base = facing;
+    if (!playing) base = 0;
+    else if (steering) base = me.heading + Math.PI;
+    else if (r > 7) base = Math.atan2(me.x, me.z) + Math.PI;
+    facing += wrap(base - facing);
+    const out = steering ? 0 : .1, gx = playing ? me.x * (1 + out) + (steering ? Math.sin(me.heading) * 4 : 0) : 0, gz = playing ? me.z * (1 + out) + (steering ? Math.cos(me.heading) * 4 : 0) : 0;
+    if (calm) { cam.zoom.set(playing ? 1 : 0); cam.turn.set(facing + orbit); cam.x.set(gx); cam.z.set(gz); }
+    const k = cam.zoom.to(playing ? 1 : 0, .75, dt), az = cam.turn.to(facing + orbit, press?.moved ? .12 : steering ? .5 : .62, dt);
+    const d = 110 * Math.min(1.5, far) * (1 - k) + 31 * Math.min(1.3, far) * k;
+    const flat = .76 + .12 * k, up = .65 - .2 * k;
+    look.set(cam.x.to(gx, .38, dt), (1.5 + (far > 1 ? 1.5 : 0)) * (1 - k) + 2.4 * k, cam.z.to(gz, .38, dt));
+    camera.position.set(look.x + Math.sin(az) * d * flat, look.y + d * up, look.z + Math.cos(az) * d * flat);
     camera.lookAt(look);
-    // On wide screens the headline sits on the left, so move the town right
-    const shift = W > 900 ? W * .2 * (1 - zoom * .6) : 0;
-    camera.setViewOffset(W, H, -shift, 0, W, H);
+    // Keeps the town clear of the headline, and the place clear of its card
+    const wide = W > 900;
+    camera.setViewOffset(W, H, wide ? -W * (.2 - .11 * k) : 0, wide ? 0 : H * .13 * k, W, H);
     camera.updateMatrixWorld();
+    return az;
   }
 
   // Signs near the camera go first. One that would cover another fades out until there's room.
   function placeLabels() {
     const taken = [];
-    labels.forEach((l) => { v.copy(l.top).project(camera); l.depth = l.p === here ? -9 : v.z; });
-    for (const { el, top } of [...labels].sort((a, b) => a.depth - b.depth)) {
-      v.copy(top).project(camera);
-      const x = (v.x * .5 + .5) * W, y = (.5 - v.y * .5) * H;
-      const off = x < -60 || x > W + 60 || y < 0 || y > H + 20;
-      el.style.visibility = off ? 'hidden' : '';
-      const half = el.offsetWidth / 2 + 6;
-      const cx = Math.min(W - half, Math.max(half, x));
-      const clash = taken.some((t) => Math.abs(t.x - cx) < t.half + half - 6 && Math.abs(t.y - y) < 38);
-      if (!off && !clash) taken.push({ x: cx, y, half });
-      el.classList.toggle('faint', clash);
-      el.style.transform = `translate(${cx.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
+    // Sizes are read once and kept, so the browser never has to redo its layout mid-frame
+    const roof = W > 900 ? 116 : playing ? 46 : 0; // signs stay clear of the page header
+    labels.forEach((l) => { if (!l.w) l.w = l.el.offsetWidth; });
+    labels.forEach((l) => { v.copy(l.top).project(camera); l.x = (v.x * .5 + .5) * W; l.y = (.5 - v.y * .5) * H; l.behind = v.z > 1; if (l.p === here) l.y = Math.max(l.y, roof); l.depth = l.p === here || l.p === hot ? -9 : v.z; });
+    for (const l of [...labels].sort((a, b) => a.depth - b.depth)) {
+      const off = l.behind || l.x < -60 || l.x > W + 60 || l.y < roof - 24 || l.y > H + 20;
+      const half = l.w / 2 + 6, cx = Math.min(W - half, Math.max(half, l.x));
+      const clash = !off && taken.some((t) => Math.abs(t.x - cx) < t.half + half - 6 && Math.abs(t.y - l.y) < 38);
+      if (!off && !clash) taken.push({ x: cx, y: l.y, half });
+      const state = off ? 'off' : clash ? 'faint' : 'on';
+      if (state !== l.state) { l.el.style.visibility = off ? 'hidden' : ''; l.el.classList.toggle('faint', clash); l.state = state; }
+      if (!off) l.el.style.transform = `translate3d(${cx.toFixed(1)}px,${l.y.toFixed(1)}px,0) translate(-50%,-100%)`;
     }
   }
 
@@ -489,15 +558,27 @@ export function startTown(stage, { night, onVisit, calm }) {
   function light() {
     mix(sky.color, '#ffffff', '#9db4f2'); mix(sky.groundColor, '#9fc58d', '#3b4f86'); sky.intensity = 1.9 - dark * .55;
     mix(sun.color, '#fff1d6', '#9db8ff'); sun.intensity = 2.5 - dark * 1.5;
-    glows.forEach((m) => { m.emissiveIntensity = dark * .95; });
+    glowMat.emissiveIntensity = dark * .95;
   }
   light();
 
   let last = 0, clock = 0, running = false, visible = true;
+  // If a device can't keep up, draw fewer pixels instead of fewer frames
+  let slow = 0, frames = 0;
+  function pace(ms) {
+    if (ms > 250) return;
+    slow += ms;
+    if (++frames < 45) return;
+    if (slow / frames > 21 && ratio > 1) { ratio = Math.max(1, ratio - .35); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); }
+    slow = frames = 0;
+  }
+  // From above, anything floating on the near side would cover the town, so it shrinks away
+  const airy = (a) => Math.max(.001, Math.min(1, Math.max(cam.zoom.value * 1.6 - .4, -Math.cos(a - cam.turn.value) * 4 + .6)));
+  let lean = 0, lastHeading = 0;
   function tick(now) {
     if (!running) return;
     const dt = Math.min(.05, (now - last) / 1000 || 0);
-    last = now; clock += dt;
+    pace((now - last)); last = now; clock += dt;
     step(dt);
     requestAnimationFrame(tick);
   }
@@ -506,13 +587,26 @@ export function startTown(stage, { night, onVisit, calm }) {
     if (dark !== wantDark) { dark = calm ? wantDark : dark + Math.sign(wantDark - dark) * Math.min(Math.abs(wantDark - dark), dt * 1.6); light(); }
     const t = calm ? 0 : clock;
     scooter.position.set(me.x, 0, me.z); scooter.rotation.y = me.heading;
+    if (dt > 0 && !calm) {
+      lean += (Math.max(-.3, Math.min(.3, (-wrap(me.heading - lastHeading) / dt) * me.speed * .016)) - lean) * ease(7, dt);
+      scooter.rotation.z = lean;
+    }
+    lastHeading = me.heading;
+    for (const [p, l] of lots) {
+      l.push += ((p === hot ? 1.07 : 1) - l.size) * 190 * dt - l.push * (1 - Math.exp(-11 * dt));
+      l.size += l.push * dt;
+      if (calm) l.size = 1;
+      if (l.g.scale.y !== l.size) l.g.scale.set(1 + (l.size - 1) * .35, l.size, 1 + (l.size - 1) * .35);
+    }
     const ca = -t * .22 + 2;
     car.position.set(Math.sin(ca) * (ROAD + .95), .05, Math.cos(ca) * (ROAD + .95)); car.rotation.y = ca - Math.PI / 2;
     pin.position.set(Math.sin(uber.angle) * (LOTS - 2.8), 1.1 + Math.sin(t * 2.4) * .25, Math.cos(uber.angle) * (LOTS - 2.8));
-    pin.rotation.y = azimuth;
-    marker.scale.setScalar(1 + Math.sin(t * 6) * .15);
-    clouds.forEach((c) => { const { a, r, y } = c.userData; const s = a + Math.sin(t * .05 + a) * .25; c.position.set(Math.sin(s) * r, y, Math.cos(s) * r - 4); });
-    frameCamera(dt); placeLabels();
+    marker.scale.setScalar(1 + Math.sin(t * 5) * .12);
+    clouds.forEach((c) => { const { a, r, y } = c.userData; const s = a + Math.sin(t * .05 + a) * .25; c.position.set(Math.sin(s) * r, y, Math.cos(s) * r - 4 * (1 - cam.zoom.value)); c.scale.setScalar(airy(s) * c.userData.size); });
+    const b = t * .035 + 2.5;
+    balloon.scale.setScalar(airy(b));
+    balloon.position.set(Math.sin(b) * 39, 13 + Math.sin(t * .5) * .8, Math.cos(b) * 39);
+    pin.rotation.y = frameCamera(dt); placeLabels();
     renderer.render(scene, camera);
     renderer.shadowMap.autoUpdate = false; // buildings never move
   }
@@ -523,10 +617,12 @@ export function startTown(stage, { night, onVisit, calm }) {
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(stage);
   document.addEventListener('visibilitychange', update);
-  step(0); update();
+  show(null); step(0); update();
 
   return {
     setNight(on) { wantDark = on ? 1 : 0; },
-    reset() { playing = false; here = null; route = []; wantAzimuth = 0; stage.classList.remove('playing'); labels.forEach((l) => l.el.classList.remove('here')); onVisit(null, seen.size, PLACES.length); },
+    next: () => hop(1),
+    back: () => hop(-1),
+    reset() { playing = steering = false; trip = null; route = []; orbit = 0; marker.visible = false; stage.classList.remove('playing'); show(null); },
   };
 }
