@@ -216,7 +216,7 @@ export function skills(root) {
     skill: 'Hi Priya,\n\nI’ve refunded the duplicate ₹15,992 charge from November 3 to the card it came from. Refunds take 5–10 business days to show up on your statement.\n\nSorry you were charged twice. That one’s on us.\n\nOn switching to annual: our current annual pricing is a 20% discount on the monthly list price. I can’t confirm the offer your sales contact mentioned in October. I’ve asked our Billing team to look into it and reply to you on this thread.\n\nJust reply here if anything else comes up.\n\nCheers,\nMaya\nRelay Support',
   };
   const allowed = ['20%', '18%', '10%', '50%', '₹999', '₹1,999', '₹3,299', '5-10 business days', '30 day', '30 days', '₹15,992'];
-  const banned = ['we apologize for any inconvenience', 'please be advised', 'as per our policy', 'do not hesitate to contact', 'dear sir'];
+  const banned = ['we apologize for any inconvenience', 'apologies for any inconvenience', 'please be advised', 'as per our policy', 'kindly', 'nothing we can do', 'rest assured', 'do not hesitate to contact', 'don’t hesitate to contact', 'valued customer', 'dear sir', 'dear madam'];
   const FIGURE = /(?:₹|\brs\.?|\binr)\s?\d+(?:,\d+)*|\d+(?:\.\d+)?\s?%|\d+(?:\s?[–-]\s?\d+)?[\s-]?(?:business\s)?(?:days?|hours?|weeks?|months?)\b/gi;
   const tidy = (f) => f.toLowerCase().replace(/–/g, '-').replace(/\s?-\s?/g, '-').replace(/^(\d+)-(day|hour|week|month)/, '$1 $2').replace(/^(rs\.?|inr)\s?/, '₹').replace(/₹\s/, '₹').replace(/\s%/, '%').replace(/\s+/g, ' ');
   root.innerHTML = `
@@ -226,15 +226,16 @@ export function skills(root) {
     <p class="fine">Edit the reply and watch it re-check. The policy allows a 20% annual discount and refunds in 5–10 business days. Billing confirms one duplicate charge of ₹15,992.</p>`;
   const area = root.querySelector('textarea'), list = root.querySelector('.problems');
   const run = () => {
-    const text = area.value, low = text.toLowerCase().replace(/\s+/g, ' '), lines = text.trim().split('\n').map((l) => l.trim()).filter(Boolean), bad = [];
+    const text = area.value, low = text.toLowerCase().replace(/'/g, '’').replace(/\s+/g, ' '), words = text.split(/\s+/).filter(Boolean).length, lines = text.trim().split('\n').map((l) => l.trim()).filter(Boolean), bad = [];
     const figures = [...new Set((text.match(FIGURE) || []).map(tidy))];
     figures.filter((f) => !allowed.includes(f)).forEach((f) => bad.push(`${f} isn’t in the policy`));
     banned.filter((b) => low.includes(b)).forEach((b) => bad.push(`Off-voice: “${b}”`));
-    if (!/^Hi \p{Lu}[\p{L}’'-]*,/u.test(lines[0] || '')) bad.push('Greeting should be “Hi” and a first name');
-    if (!/Cheers,\s*\n\s*\p{Lu}\p{L}+\s*\n\s*Relay Support\s*$/u.test(text)) bad.push('Sign-off should be “Cheers”, a name and “Relay Support”');
+    if (!/^(Hi|Hello|Hey) \p{Lu}[\p{L}’'-]*,?$/u.test(lines[0] || '')) bad.push('Greeting should be “Hi” and a first name');
+    if (!/(^|\n)(cheers|thanks|best),?\s*\n\s*\p{Lu}\p{L}+\s*\n\s*Relay Support\s*$/iu.test(text)) bad.push('Sign-off should be “Cheers”, a name and “Relay Support”');
     if ((text.match(/!/g) || []).length > 1) bad.push('Too many exclamation marks');
-    const caps = (text.match(/\b[A-Z]{3,}\b/g) || []).filter((w) => !['INR', 'UPI', 'GST', 'CSV', 'SSO', 'API', 'PDF'].includes(w));
+    const caps = (text.match(/\b[A-Z]{3,}\b/g) || []).filter((w) => !['INR', 'UPI', 'GST', 'CSV', 'SSO', 'API', 'PDF', 'SLA', 'URL', 'GDPR', 'SAML', 'FAQ'].includes(w));
     if (caps.length) bad.push(`Shouting: ${caps[0]}`);
+    if (words < 25 || words > 220) bad.push(`${words} words. Aim for 25 to 220`);
     const ok = !bad.length;
     root.querySelector('.stamp').textContent = ok ? 'Pass' : 'Fail';
     root.classList.toggle('ok', ok);

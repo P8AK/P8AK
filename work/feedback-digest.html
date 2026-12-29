@@ -36,6 +36,7 @@
 <div class="band"><div class="in">
 <div class="try" id="try" data-demo="digest"></div>
 <section class="part"><h2>From sheet to Slack</h2><div><p>The workflow has 13 steps in n8n. It can run by hand or on a schedule, every Monday at 9.</p></div></section><ol class="steps"><li><b>Clean</b>Names, emails and phone numbers come out before any AI sees the text</li><li><b>Tag</b>A model gives each review a theme, a sentiment and a severity</li><li><b>Count</b>Plain code ranks the themes, most frequent first</li><li><b>Brief</b>A second model writes one action per theme, and code checks each quote is real</li></ol>
+<figure class="wide"><img src="../assets/digest-canvas.webp" width="1130" height="198" loading="lazy" alt="The n8n workflow, with a green tick on every step from reading the sheet to posting in Slack"><figcaption>The real workflow after a successful run. All 40 reviews took about 50 seconds.</figcaption></figure>
 <section class="part"><h2>How good is it?</h2><div><p>I labelled 15 reviews by hand before looking at the model’s answers, and picked hard ones on purpose: sarcasm, Hinglish and several complaints in one.</p><ul class="bars"><li><div><span>Severity</span><span class="fig">15 of 15</span></div><i style="--w:100%"></i></li><li><div><span>Sentiment</span><span class="fig">14 of 15</span></div><i style="--w:93.3%"></i></li><li><div><span>Theme</span><span class="fig">10 of 15</span></div><i style="--w:66.7%"></i></li></ul><p>That’s 86.7% of all labels. Fifteen reviews is a small sample, so I treat it as a first reading.</p></div></section>
 <section class="part"><h2>Where it went wrong</h2><div><ul class="pts">
   <li><b>It tagged the symptom.</b> With several complaints in one review, it often picked the wrong one.</li>
@@ -43,6 +44,7 @@
   <li><b>I confused it.</b> One miss came from my own instructions, which disagreed with my labels.</li>
   <li><b>It made things up.</b> The summary invented a deadline, a Mumbai pilot and a 20% target.</li>
 </ul></div></section>
+<figure class="wide"><img src="../assets/digest-slack.webp" width="1304" height="426" loading="lazy" alt="The Slack brief: 40 responses analysed, then Payments and Refunds, Delivery Delays, and Food Quality and Packaging, each with a customer quote and an action"><figcaption>The brief it posted to Slack. The quotes match the test reviews word for word. “By 15 Nov”, “in Mumbai” and “20%” are the model’s own inventions.</figcaption></figure>
 <section class="part"><h2>Choices I’d defend</h2><div><ul class="pts">
   <li><b>Twelve fixed themes.</b> With free text, “late delivery” and “delivery delay” would be counted apart.</li>
   <li><b>Most common first, not loudest.</b> Severity only breaks ties.</li>
