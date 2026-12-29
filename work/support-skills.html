@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI support assistant case study, Vinayak Pathak</title>
+<meta name="description" content="Deciding what should be a skill, an agent or neither, then building and testing three Claude skills.">
+<meta name="theme-color" content="#8fd6ff">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI support assistant case study, Vinayak Pathak">
+<meta property="og:description" content="Deciding what should be a skill, an agent or neither, then building and testing three Claude skills.">
+<meta property="og:url" content="https://p8ak.github.io/P8AK/work/support-skills.html">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://p8ak.github.io/P8AK/work/support-skills.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><nav class="in" aria-label="Main">
+  <a class="name" href="../index.html">Vinayak Pathak</a>
+  <a href="../index.html#projects">Work</a>
+  <a class="hide" href="../index.html#journey">Experience</a>
+  <a class="hide" href="../vinayak-resume.pdf">Resume</a>
+  <a class="hide" href="../index.html#contact">Contact</a>
+  <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
+</nav></div>
+
+<main id="main">
+<header class="band c-skills head"><div class="in"><div><h1>Not everything needs an AI agent</h1><p class="lede">A support team wanted AI in six places. I worked out which ones needed an agent, which needed a skill and which needed no AI at all. Then I built three of them.</p></div><div class="art"><img src="../assets/art/skills.svg" width="560" height="400" alt="A document under a magnifying glass with a green tick, beside two toolboxes"></div></div></header>
+<div class="band"><div class="in">
+<div class="try" id="try" data-demo="skills"></div>
+<section class="part"><h2>Skill, agent or neither?</h2><div><p>Something is a <b>skill</b> if it’s mostly know-how. It’s an <b>agent</b> only if it has to run by itself or needs its own access to other systems. It’s <b>neither</b> if a plain rule already does the job better.</p><ul class="pts">
+  <li><b>Sorting new tickets:</b> agent. It runs alone and changes the ticket.</li>
+  <li><b>Escalating outages and security issues:</b> neither. A keyword rule is faster and has less to go wrong.</li>
+  <li><b>Replies that match voice and policy:</b> skill.</li>
+  <li><b>Briefings on at-risk customers:</b> agent, with read-only access.</li>
+  <li><b>Weekly ticket grading:</b> skill.</li>
+  <li><b>Checking bugs against the changelog:</b> skill.</li>
+</ul></div></section>
+<section class="part"><h2>Three skills I built</h2><div><p>They share one idea. Claude handles the judgement, and a small Python script handles whatever has to be exact.</p><ul class="pts">
+  <li><b>Reply checker.</b> Fails any reply with a price, discount or timeframe that isn’t in the current policy. A customer’s own claim doesn’t count as proof.</li>
+  <li><b>Ticket grader.</b> Samples the week’s closed tickets, grades each on six criteria, and needs a quote for every problem it flags.</li>
+  <li><b>Bug matcher.</b> Sorts a report into known, fixed, back again or new, and writes up what engineering needs.</li>
+</ul></div></section>
+<section class="part"><h2>What testing showed</h2><div><ul class="facts"><li><span class="fig">2</span>missed escalations found in 8 graded tickets</li><li><span class="fig">63%</span>of those tickets passed the quality rubric</li><li><span class="fig">3 of 3</span>bug reports sorted correctly</li></ul><p>One of the two was an outage that locked out 200 people. The customer was told to clear their cache. That’s why escalation shouldn’t wait for an AI.</p><p>One bug report was a trap. The closest changelog entry shared its keywords but described the opposite problem: emails sent twice, not never sent. The skill called it new, which was right.</p></div></section>
+<section class="part"><h2>What I left out</h2><div><p>I scoped the two agents but didn’t build them, along with the smallest access each should have. The triage agent, for example, can tag a ticket but can’t send a reply.</p><p class="soft">Built for Airtribe’s AI-First Product Management course in November 2026, with Claude helping to draft the skills and write-up. Relay, its customers and its tickets are invented. The checker above is a simplified copy for this page.</p></div></section>
+</div></div>
+<div class="band tint"><nav class="in next" aria-label="More work"><a href="pulsereel.html">Next: PulseReel, slowing risky reels</a><a href="../index.html#projects">All work</a></nav></div>
+</main>
+
+<footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning recommendations case study, Vinayak Pathak</title>
+<meta name="description" content="Requirements and system design for a learning feed that ranks lessons by what a student will finish.">
+<meta name="theme-color" content="#8fd6ff">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learning recommendations case study, Vinayak Pathak">
+<meta property="og:description" content="Requirements and system design for a learning feed that ranks lessons by what a student will finish.">
+<meta property="og:url" content="https://p8ak.github.io/P8AK/work/learning.html">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://p8ak.github.io/P8AK/work/learning.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><nav class="in" aria-label="Main">
+  <a class="name" href="../index.html">Vinayak Pathak</a>
+  <a href="../index.html#projects">Work</a>
+  <a class="hide" href="../index.html#journey">Experience</a>
+  <a class="hide" href="../vinayak-resume.pdf">Resume</a>
+  <a class="hide" href="../index.html#contact">Contact</a>
+  <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
+</nav></div>
+
+<main id="main">
+<header class="band c-learning head"><div class="in"><div><h1>A learning feed that cares if you finish</h1><p class="lede">Course platforms are good at getting the click. I designed a recommendation system that ranks lessons by whether a student will finish them, and whether they help with the goal.</p></div><div class="art"><img src="../assets/art/learning.svg" width="560" height="400" alt="A stack of books with a graduation cap on top, beside a target"></div></div></header>
+<div class="band"><div class="in">
+<div class="try" id="try" data-demo="learning"></div>
+<section class="part"><h2>How the score works</h2><div><p>Every lesson gets three predictions: will this student click, will they finish, and does it fit their goal? Finishing counts most at 50%, then clicking at 30% and the goal at 20%.</p><p class="soft">The six lessons and their numbers above are examples.</p></div></section>
+<section class="part"><h2>Built for three people</h2><div><ul class="pts">
+  <li><b>Learners</b> tell it their goal in under 90 seconds and get a week-by-week path that re-plans when they fall behind.</li>
+  <li><b>Creators</b> see where people drop off, and what students need taught next.</li>
+  <li><b>Admins</b> can look up any feed and see why each item was there.</li>
+</ul></div></section>
+<section class="part"><h2>You can argue with it</h2><div><p>Every card says why it’s there: “You scored 40% on Thermodynamics”, or “Next in your path”. One tap corrects it.</p><ul class="pts">
+  <li><b>Not interested</b> hides the topic for 30 days.</li>
+  <li><b>Already know this</b> marks it as mastered.</li>
+  <li><b>Too hard</b> drops a level and suggests what to learn first.</li>
+  <li><b>Too easy</b> moves up a level.</li>
+</ul></div></section>
+<section class="part"><h2>Under the hood</h2><div><ul class="facts"><li><span class="fig">~500</span>candidate lessons, drawn from six sources</li><li><span class="fig">≤ 300 ms</span>for the feed to load, 95% of the time</li><li><span class="fig">5 s</span>for a tap of feedback to take effect</li></ul><p>If ranking takes too long, a simpler feed steps in at 250 ms. Old interests fade with a 14-day half-life, so one binge can’t rewrite the feed. Under-18s need a guardian’s consent before anything is personalised, in line with India’s DPDP Act.</p></div></section>
+<section class="part"><h2>How I’d ship it</h2><div><p>In stages: 5% of learners, then half, then everyone. If course completion drops more than 3%, it rolls back by itself.</p><p>The targets are 25% more active learning time, 30% more completed courses and 20% higher satisfaction than a control group. They’re goals for the design, not results.</p></div></section>
+</div></div>
+<div class="band tint"><nav class="in next" aria-label="More work"><a href="blitz.html">Next: BLITZ, a drink for every day</a><a href="../index.html#projects">All work</a></nav></div>
+</main>
+
+<footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>

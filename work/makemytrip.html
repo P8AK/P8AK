@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MakeMyTrip case study, Vinayak Pathak</title>
+<meta name="description" content="A heuristic review of MakeMyTrip flight booking, with a redesigned fare sheet and trip review.">
+<meta name="theme-color" content="#8fd6ff">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="MakeMyTrip case study, Vinayak Pathak">
+<meta property="og:description" content="A heuristic review of MakeMyTrip flight booking, with a redesigned fare sheet and trip review.">
+<meta property="og:url" content="https://p8ak.github.io/P8AK/work/makemytrip.html">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://p8ak.github.io/P8AK/work/makemytrip.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><nav class="in" aria-label="Main">
+  <a class="name" href="../index.html">Vinayak Pathak</a>
+  <a href="../index.html#projects">Work</a>
+  <a class="hide" href="../index.html#journey">Experience</a>
+  <a class="hide" href="../vinayak-resume.pdf">Resume</a>
+  <a class="hide" href="../index.html#contact">Contact</a>
+  <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
+</nav></div>
+
+<main id="main">
+<header class="band c-mmt head"><div class="in"><div><h1>MakeMyTrip: three fares, one confusing choice</h1><p class="lede">I went through the flight flow from search to payment, and marked every place where a decision became harder than it needed to be.</p></div><div class="art"><img src="../assets/art/mmt.svg" width="560" height="400" alt="An aeroplane taking off over a runway"></div></div></header>
+<div class="band"><div class="in">
+<div class="try" id="try" data-demo="mmt"></div>
+<section class="part"><h2>Where it gets hard</h2><div><ul class="pts">
+  <li><b>Fares that look the same.</b> Paying ₹575 or ₹1,467 more buys something, but the reason sits behind a link.</li>
+  <li><b>Six promo codes in four places.</b> None is marked as the best one for you.</li>
+  <li><b>Two prices for one change.</b> Moving the date costs ₹2,999 on the fare card and ₹3,349 on Trip Details.</li>
+  <li><b>Upgrades priced differently.</b> The regular fare in the upgrade tiles is ₹6,218, below the ₹6,292 already chosen.</li>
+  <li><b>Things on top of things.</b> Overlays cover content and tap targets.</li>
+  <li><b>The required step comes last.</b> Traveller details is the sixth of six tabs, and the warning about names sits far from the name fields.</li>
+</ul><p class="soft">Prices are from one Delhi to Mumbai search.</p></div></section>
+<section class="part"><h2>What I’d change</h2><div><ul class="pts">
+  <li><b>Say shared terms once.</b> Then put only the differences side by side.</li>
+  <li><b>Show one best offer.</b> Keep the rest behind “See all offers”.</li>
+  <li><b>Use one fare summary.</b> Same numbers on every screen.</li>
+  <li><b>Put the required task first.</b> Add a progress bar, and let the disabled button say why it’s disabled.</li>
+</ul></div></section><div class="shots"><figure><img src="../assets/mmt-fare.webp" width="480" height="960" loading="lazy" alt="Redesigned fare sheet comparing three fares in one table"><figcaption>The fare sheet. Differences in one table, one best offer.</figcaption></figure><figure><img src="../assets/mmt-review.webp" width="480" height="960" loading="lazy" alt="Redesigned trip review with a progress bar and a required traveller details card"><figcaption>Trip review. The required step stands out, extras wait.</figcaption></figure></div><p class="soft" style="margin-top:14px">My mockups. What each fare includes beyond baggage and fees is an example.</p>
+<section class="part"><h2>What should win the screen</h2><div><p>In order: price, then time and duration, stops, baggage and flexibility, and only then offers and extras.</p><p>Nothing has to be removed. It has to be prioritised.</p></div></section>
+<section class="part"><h2>The thinking behind it</h2><div><p>I reviewed each step against usability principles: Hick’s and Miller’s laws for the fare choice, Jakob’s law and mental models for prices, Fitts’s law for the overlays, and proximity and goal-gradient for the traveller step.</p><p>This was my own expert review. The next step would be watching people book.</p></div></section>
+</div></div>
+<div class="band tint"><nav class="in next" aria-label="More work"><a href="airbnb.html">Next: Airbnb India, planning as a group</a><a href="../index.html#projects">All work</a></nav></div>
+</main>
+
+<footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>
