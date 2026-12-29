@@ -410,7 +410,7 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     stage.classList.toggle('over', !!hot);
   });
   renderer.domElement.addEventListener('pointerleave', () => { hot = null; });
-  let press = null;
+  let press = null, tapped = false;
   stage.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) press = { x: e.clientX, y: e.clientY, orbit, moved: false }; });
   addEventListener('pointermove', (e) => {
     if (!press) return;
@@ -421,7 +421,12 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   addEventListener('pointercancel', () => { press = null; stage.classList.remove('dragging'); });
   addEventListener('pointerup', (e) => {
     const p = press; press = null; stage.classList.remove('dragging');
-    if (!p || p.moved || Math.abs(e.clientY - p.y) > 8) return;
+    tapped = !!p && !p.moved && Math.abs(e.clientY - p.y) <= 8;
+  });
+  // Acts on the click, not the release: on a phone the card would otherwise open under the finger and take the tap
+  renderer.domElement.addEventListener('click', (e) => {
+    if (!tapped) return;
+    tapped = false;
     const box = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2), camera);
     const near = pick(e.clientX - box.left, e.clientY - box.top);
@@ -522,8 +527,8 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     facing += wrap(base - facing);
     const out = steering ? 0 : .1, gx = playing ? me.x * (1 + out) + (steering ? Math.sin(me.heading) * 4 : 0) : 0, gz = playing ? me.z * (1 + out) + (steering ? Math.cos(me.heading) * 4 : 0) : 0;
     if (calm) { cam.zoom.set(playing ? 1 : 0); cam.turn.set(facing + orbit); cam.x.set(gx); cam.z.set(gz); }
-    const k = cam.zoom.to(playing ? 1 : 0, .75, dt), az = cam.turn.to(facing + orbit, press?.moved ? .12 : steering ? .5 : .62, dt);
-    const d = 110 * Math.min(1.5, far) * (1 - k) + 31 * Math.min(1.3, far) * k;
+    const k = cam.zoom.to(playing ? 1 : 0, 1.05, dt), az = cam.turn.to(facing + orbit, press?.moved ? .12 : steering ? .55 : .8, dt);
+    const d = (far > 1 ? 110 * Math.min(1.5, far) : 116) * (1 - k) + 46 * Math.min(1.15, far) * k;
     const flat = .76 + .12 * k, up = .65 - .2 * k;
     look.set(cam.x.to(gx, .38, dt), (1.5 + (far > 1 ? 1.5 : 0)) * (1 - k) + 2.4 * k, cam.z.to(gz, .38, dt));
     camera.position.set(look.x + Math.sin(az) * d * flat, look.y + d * up, look.z + Math.cos(az) * d * flat);
@@ -539,13 +544,13 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   function placeLabels() {
     const taken = [];
     // Sizes are read once and kept, so the browser never has to redo its layout mid-frame
-    const roof = W > 900 ? 116 : playing ? 46 : 0; // signs stay clear of the page header
+    const roof = W > 900 ? 100 : playing ? 40 : 0; // signs stay clear of the page header
     labels.forEach((l) => { if (!l.w) l.w = l.el.offsetWidth; });
     labels.forEach((l) => { v.copy(l.top).project(camera); l.x = (v.x * .5 + .5) * W; l.y = (.5 - v.y * .5) * H; l.behind = v.z > 1; if (l.p === here) l.y = Math.max(l.y, roof); l.depth = l.p === here || l.p === hot ? -9 : v.z; });
     for (const l of [...labels].sort((a, b) => a.depth - b.depth)) {
       const off = l.behind || l.x < -60 || l.x > W + 60 || l.y < roof - 24 || l.y > H + 20;
       const half = l.w / 2 + 6, cx = Math.min(W - half, Math.max(half, l.x));
-      const clash = !off && taken.some((t) => Math.abs(t.x - cx) < t.half + half - 6 && Math.abs(t.y - l.y) < 38);
+      const clash = !off && taken.some((t) => Math.abs(t.x - cx) < t.half + half - 6 && Math.abs(t.y - l.y) < 30);
       if (!off && !clash) taken.push({ x: cx, y: l.y, half });
       const state = off ? 'off' : clash ? 'faint' : 'on';
       if (state !== l.state) { l.el.style.visibility = off ? 'hidden' : ''; l.el.classList.toggle('faint', clash); l.state = state; }
