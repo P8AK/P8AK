@@ -78,7 +78,7 @@ if (stage) {
     if (!calm) card.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
     if (p.more) { more.href = p.more; more.textContent = p.moreText || 'Read the case'; }
   };
-  /* On a phone the town waits as a picture, and the tour opens over the whole screen */
+  /* On a phone the town is a live picture, and the tour opens over the whole screen */
   const phone = matchMedia('(max-width:620px)'), hero = stage.parentElement, shut = byId('close'), tip = document.querySelector('.tip');
   const behind = [...document.querySelectorAll('.top, main > :not(.town-hero), footer')];
   const hint = tip.textContent;
@@ -91,6 +91,7 @@ if (stage) {
       byId('overview').addEventListener('click', () => { town.reset(); stage.focus({ preventScroll: true }); });
       byId('next').addEventListener('click', town.next);
       byId('back').addEventListener('click', town.back);
+      town.home(phone.matches);
       if (early) startTour();
     })
     .catch(() => { // no WebGL: the still picture stays, and the note says so
@@ -99,7 +100,7 @@ if (stage) {
     });
   const close = (to = null) => { // to: a part of this page to land on, or nothing for the top
     if (!hero.classList.contains('touring')) return;
-    early = false; town?.reset(); town?.rest(true);
+    early = false; town?.reset(); town?.home(true);
     hero.classList.remove('touring'); root.style.overflow = ''; shut.hidden = true;
     behind.forEach((el) => { el.inert = false; });
     byId('tour').focus({ preventScroll: true });
@@ -122,7 +123,7 @@ if (stage) {
     if (phone.matches) open();
     load();
     if (!town) { early = true; return; }
-    early = false; town.rest(false); town.next(); byId('next').focus({ preventScroll: true });
+    early = false; town.home(false); town.next(); byId('next').focus({ preventScroll: true });
   };
   byId('tour').addEventListener('click', startTour);
   stage.addEventListener('click', () => { if (phone.matches && !hero.classList.contains('touring') && !stage.classList.contains('failed')) startTour(); });
@@ -135,7 +136,13 @@ if (stage) {
     if (!a || !hero.classList.contains('touring') || !a.getAttribute('href').startsWith('#')) return;
     e.preventDefault(); history.replaceState(null, ''); close(document.querySelector(a.getAttribute('href')));
   });
-  const fit = () => { if (!phone.matches) { close(); load(); } town?.rest(phone.matches); }; // also when a phone is turned sideways
+  // The words and buttons come first on a phone. The still picture stays for reduced motion and data saving.
+  const later = () => { if (phone.matches && !calm && !navigator.connection?.saveData) setTimeout(load, 300); };
+  const fit = () => {
+    if (!phone.matches) { close(); load(); }
+    else if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+    town?.home(phone.matches && !hero.classList.contains('touring'));
+  }; // also when a phone is turned sideways
   phone.addEventListener('change', fit); fit();
 
   // The menu marks the part of the page you’re in
