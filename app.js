@@ -97,13 +97,15 @@ if (stage) {
       stage.classList.add('failed'); stage.removeAttribute('tabindex');
       tip.textContent = 'The 3D town couldn’t load here, so this is a picture of it. Every project is listed below.';
     });
-  const close = () => {
+  const close = (to = null) => { // to: a part of this page to land on, or nothing for the top
     if (!hero.classList.contains('touring')) return;
     early = false; town?.reset(); town?.rest(true);
     hero.classList.remove('touring'); root.style.overflow = ''; shut.hidden = true;
     behind.forEach((el) => { el.inert = false; });
     byId('tour').focus({ preventScroll: true });
-    scrollTo({ top: 0, behavior: 'instant' });
+    // Some phones put the old scroll position back a moment after going back, so set it again
+    const top = () => { if (hero.classList.contains('touring')) return; if (to) to.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); mark(); };
+    top(); requestAnimationFrame(top); setTimeout(top, 80);
     setTimeout(() => { history.scrollRestoration = 'auto'; }, 400); // once the browser has finished going back
   };
   const open = () => {
@@ -125,14 +127,13 @@ if (stage) {
   byId('tour').addEventListener('click', startTour);
   stage.addEventListener('click', () => { if (phone.matches && !hero.classList.contains('touring') && !stage.classList.contains('failed')) startTour(); });
   shut.addEventListener('click', () => { if (history.state?.tour) history.back(); else close(); });
-  addEventListener('popstate', close);
+  addEventListener('popstate', () => close());
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !shut.hidden) shut.click(); });
   // A link to somewhere on this page closes the tour first, then goes there
   card.addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (!a || !hero.classList.contains('touring') || !a.getAttribute('href').startsWith('#')) return;
-    e.preventDefault(); history.replaceState(null, ''); close();
-    document.querySelector(a.getAttribute('href')).scrollIntoView();
+    e.preventDefault(); history.replaceState(null, ''); close(document.querySelector(a.getAttribute('href')));
   });
   const fit = () => { if (!phone.matches) { close(); load(); } town?.rest(phone.matches); }; // also when a phone is turned sideways
   phone.addEventListener('change', fit); fit();

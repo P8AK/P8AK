@@ -489,7 +489,7 @@ footer{background:var(--c-grass);padding:20px max(5vw,20px) 26px;font-size:15px}
   .hello #tour{order:2;background:#fff;box-shadow:0 3px 0 var(--deep)}
   .hello a.btn{background:var(--pop);box-shadow:0 3px 0 #b8350f}
   .stage{position:relative;inset:auto;top:auto;height:min(84vw,350px);margin-top:6px;cursor:pointer;touch-action:auto}
-  .town-hero:not(.touring) .hud,.town-hero:not(.touring) .stage>*{display:none}
+  .town-hero:not(.touring) .hud,.town-hero:not(.touring) .stage>*{display:none!important}
   .town-hero:not(.touring) .stage::before{opacity:1!important}
   .touring{position:fixed;inset:0;z-index:30;margin:0;height:auto}
   .touring .hello{display:none}
