@@ -11,13 +11,16 @@
 <meta property="og:title" content="Learning recommendations case study, Vinayak Pathak">
 <meta property="og:description" content="Requirements and system design for a learning feed that ranks lessons by what a student will finish.">
 <meta property="og:url" content="https://p8ak.github.io/P8AK/work/learning.html">
-<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share/learning.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A learning feed that cares if you finish">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://p8ak.github.io/P8AK/assets/share/learning.png">
 <link rel="canonical" href="https://p8ak.github.io/P8AK/work/learning.html">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -47,7 +50,7 @@
   <li><b>Too hard</b> drops a level and suggests what to learn first.</li>
   <li><b>Too easy</b> moves up a level.</li>
 </ul></div></section>
-<section class="part"><h2>Under the hood</h2><div><ul class="facts"><li><span class="fig">~500</span>candidate lessons, drawn from six sources</li><li><span class="fig">≤ 300 ms</span>for the feed to load, 95% of the time</li><li><span class="fig">5 s</span>for a tap of feedback to take effect</li></ul><p>If ranking takes too long, a simpler feed steps in at 250 ms. Old interests fade with a 14-day half-life, so one binge can’t rewrite the feed. Under-18s need a guardian’s consent before anything is personalised, in line with India’s DPDP Act.</p></div></section>
+<section class="part"><h2>Under the hood</h2><div><ul class="facts"><li><span class="fig">~500</span><span>candidate lessons, drawn from six sources</span></li><li><span class="fig">≤ 300 ms</span><span>for the feed to load, 95% of the time</span></li><li><span class="fig">5 s</span><span>for a tap of feedback to take effect</span></li></ul><p>If ranking takes too long, a simpler feed steps in at 250 ms. Old interests fade with a 14-day half-life, so one binge can’t rewrite the feed. Under-18s need a guardian’s consent before anything is personalised, in line with India’s DPDP Act.</p></div></section>
 <section class="part"><h2>How I’d ship it</h2><div><p>In stages: 5% of learners, then half, then everyone. If course completion drops more than 3%, it rolls back by itself.</p><p>The targets are 25% more active learning time, 30% more completed courses and 20% higher satisfaction than a control group. They’re goals for the design, not results.</p></div></section>
 </div></div>
 <div class="band tint"><nav class="in next" aria-label="More work"><a href="blitz.html">Next: BLITZ, a drink for every day</a><a href="../index.html#projects">All work</a></nav></div>

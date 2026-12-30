@@ -11,13 +11,16 @@
 <meta property="og:title" content="Feedback digest case study, Vinayak Pathak">
 <meta property="og:description" content="An n8n workflow that reads customer reviews and posts the three biggest problems to Slack.">
 <meta property="og:url" content="https://p8ak.github.io/P8AK/work/feedback-digest.html">
-<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share/feedback-digest.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Forty reviews in, three problems out">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://p8ak.github.io/P8AK/assets/share/feedback-digest.png">
 <link rel="canonical" href="https://p8ak.github.io/P8AK/work/feedback-digest.html">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -35,18 +38,21 @@
 <header class="band c-digest head"><div class="in"><div><h1>Forty reviews in, three problems out</h1><p class="lede">Customer feedback lands in one long sheet that nobody reads to the end. I built an AI workflow that reads it, sorts it and tells the team what to fix, with a real quote for each problem.</p><ul class="docs"><li><a class="btn" href="../case-studies/feedback-digest.pdf">Open the PDF</a><small>Project write-up, 4 pages, 0.7 MB</small></li></ul></div><div class="art"><img src="../assets/art/digest.svg" width="560" height="400" alt="Review cards falling into a funnel and coming out as a short report"></div></div></header>
 <div class="band"><div class="in">
 <div class="try" id="try" data-demo="digest"></div>
-<section class="part"><h2>From sheet to Slack</h2><div><p>The workflow has 13 steps in n8n. It can run by hand or on a schedule, every Monday at 9.</p></div></section><ol class="steps"><li><b>Clean</b>Names, emails and phone numbers come out before any AI sees the text</li><li><b>Tag</b>A model gives each review a theme, a sentiment and a severity</li><li><b>Count</b>Plain code ranks the themes, most frequent first</li><li><b>Brief</b>A second model writes one action per theme, and code checks each quote is real</li></ol>
-<figure class="wide"><img src="../assets/digest-canvas.webp" width="1130" height="198" loading="lazy" alt="The n8n workflow, with a green tick on every step from reading the sheet to posting in Slack"><figcaption>The real workflow after a successful run. All 40 reviews took about 50 seconds.</figcaption></figure>
+<section class="part"><h2>From sheet to Slack</h2><div><p>The workflow has 13 steps in n8n. It can run by hand or on a schedule, every Monday at 9.</p><ol class="steps"><li><b>Clean</b><span>Names, emails and phone numbers come out before any AI sees the text</span></li><li><b>Tag</b><span>A model gives each review a theme, a sentiment and a severity</span></li><li><b>Count</b><span>Plain code ranks the themes, most frequent first</span></li><li><b>Brief</b><span>A second model writes one action per theme, and code checks each quote is real</span></li></ol></div></section>
+<figure class="wide"><ol class="as-text"><li>Read the feedback sheet</li><li>Select 30 to 50 rows</li><li>Strip personal data</li><li>First model classifies the feedback</li><li>Parse and validate the answer, and save it to a second sheet</li><li>Aggregate by theme</li><li>Second model writes the brief</li><li>Format the Slack message</li><li>Post to Slack</li></ol><img src="../assets/digest-canvas.webp" width="1130" height="198" loading="lazy" alt="The n8n workflow, with a green tick on every step from reading the sheet to posting in Slack"><figcaption>The real workflow after a successful run. All 40 reviews took about 50 seconds.</figcaption></figure>
 <section class="part"><h2>How good is it?</h2><div><p>I labelled 15 reviews by hand before looking at the model’s answers, and picked hard ones on purpose: sarcasm, Hinglish and several complaints in one.</p><ul class="bars"><li><div><span>Severity</span><span class="fig">15 of 15</span></div><i style="--w:100%"></i></li><li><div><span>Sentiment</span><span class="fig">14 of 15</span></div><i style="--w:93.3%"></i></li><li><div><span>Theme</span><span class="fig">10 of 15</span></div><i style="--w:66.7%"></i></li></ul><p>That’s 86.7% of all labels. Fifteen reviews is a small sample, so I treat it as a first reading.</p></div></section>
 <section class="part"><h2>Where it went wrong</h2><div><ul class="pts">
   <li><b>It tagged the symptom.</b> With several complaints in one review, it often picked the wrong one.</li>
-  <li><b>It followed keywords.</b> A broken promo code went to Promotions, though the app was at fault.</li>
-  <li><b>I confused it.</b> One miss came from my own instructions, which disagreed with my labels.</li>
+  <li><b>It followed keywords, not meaning.</b> A broken promo code went to Promotions, though the app was at fault.</li>
+  <li><b>My instructions confused it.</b> One miss came from guidance that disagreed with my own labels.</li>
   <li><b>It made things up.</b> The summary invented a deadline, a Mumbai pilot and a 20% target.</li>
 </ul></div></section>
-<figure class="wide"><img src="../assets/digest-slack.webp" width="1304" height="426" loading="lazy" alt="The Slack brief: 40 responses analysed, then Payments and Refunds, Delivery Delays, and Food Quality and Packaging, each with a customer quote and an action"><figcaption>The brief it posted to Slack. The quotes match the test reviews word for word. “By 15 Nov”, “in Mumbai” and “20%” are the model’s own inventions.</figcaption></figure>
+<figure class="wide"><div class="as-text"><p><b>Weekly Customer Feedback Brief</b>, week ending 2026-11-28</p><p>40 responses analysed: 27 negative, 7 neutral, 6 positive, 15 high-severity</p>
+<p><b>1. Payments &amp; Refunds</b>, 5 mentions (13%), 5 high severity</p><p class="hang">“I was charged twice for order #48213 and it’s been 9 days with no refund. Contact me at [PHONE]. Very disappointed.”</p><p><b>Action:</b> Product Ops to launch automated duplicate-charge detection and refund within 48 h; rollout by 15 Nov, monitor refund completion rate.</p>
+<p><b>2. Delivery Delays</b>, 5 mentions (13%), 3 high severity</p><p class="hang">“Ordered at 8pm, food arrived at 9:40. Completely cold. This is the third time this month the delivery is over an hour late.”</p><p><b>Action:</b> Logistics lead to pilot real-time rider ETA alerts and cold-chain bags in Mumbai; implement by 30 Nov, target 20% reduction in &gt;60 min deliveries.</p>
+<p><b>3. Food Quality &amp; Packaging</b>, 5 mentions (13%), 2 high severity</p><p class="hang">“The dosa was soggy and the sambar had spilled all over the bag. Packaging needs to be better for liquids.”</p><p><b>Action:</b> Quality team to mandate spill-proof containers for liquid-rich items; audit 100% of partner menus by 5 Dec, track packaging defect tickets.</p></div><img src="../assets/digest-slack.webp" width="1304" height="426" loading="lazy" alt="The Slack brief: 40 responses analysed, then Payments and Refunds, Delivery Delays, and Food Quality and Packaging, each with a customer quote and an action"><figcaption>The brief it posted to Slack. The quotes match the test reviews word for word. “By 15 Nov”, “in Mumbai” and “20%” are the model’s own inventions.</figcaption></figure>
 <section class="part"><h2>Choices I’d defend</h2><div><ul class="pts">
-  <li><b>Twelve fixed themes.</b> With free text, “late delivery” and “delivery delay” would be counted apart.</li>
+  <li><b>Twelve fixed themes:</b> With free text, “late delivery” and “delivery delay” would be counted apart.</li>
   <li><b>Most common first, not loudest.</b> Severity only breaks ties.</li>
   <li><b>Personal data goes first.</b> The filter even caught a support agent named in someone else’s review.</li>
 </ul></div></section>
