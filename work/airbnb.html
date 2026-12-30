@@ -11,13 +11,16 @@
 <meta property="og:title" content="Airbnb India case study, Vinayak Pathak">
 <meta property="og:description" content="Trip DNA, a concept for Airbnb India that helps groups of friends decide a trip together.">
 <meta property="og:url" content="https://p8ak.github.io/P8AK/work/airbnb.html">
-<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share.png">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share/airbnb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Airbnb India: own the group trip, not just the stay">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://p8ak.github.io/P8AK/assets/share/airbnb.png">
 <link rel="canonical" href="https://p8ak.github.io/P8AK/work/airbnb.html">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Gabarito:wght@800&amp;display=swap">
+<link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -35,18 +38,18 @@
 <header class="band c-airbnb head"><div class="in"><div><h1>Airbnb India: own the group trip, not just the stay</h1><p class="lede">One person books the home. Then five friends argue about the weekend in a chat. Trip DNA is a 30-second quiz that turns that argument into a plan.</p></div><div class="art"><img src="../assets/art/airbnb.svg" width="560" height="400" alt="Three friends in front of a villa with a pool and a palm tree"></div></div></header>
 <div class="band"><div class="in">
 <div class="try" id="try" data-demo="airbnb"></div>
-<section class="part"><h2>Why India, why groups</h2><div><ul class="facts"><li><span class="fig">80%+</span>of Airbnb trips involve more than one person</li><li><span class="fig">60%</span>growth in nights booked by Indian guests</li><li><span class="fig">2x+</span>growth in first-time bookers</li></ul><p class="soft">From Airbnb’s Q2 2026 results and earnings call.</p><p>MakeMyTrip has breadth, and planner apps have itineraries. Nobody ties a group’s decisions to the home they booked.</p></div></section>
+<section class="part"><h2>Why India, why groups</h2><div><ul class="facts"><li><span class="fig">80%+</span><span>of Airbnb trips involve more than one person</span></li><li><span class="fig">60%</span><span>growth in nights booked by Indian guests</span></li><li><span class="fig">2x+</span><span>growth in first-time bookers</span></li></ul><p class="soft">From Airbnb’s Q2 2026 results and earnings call.</p><p>MakeMyTrip has breadth, and planner apps have itineraries. Nobody ties a group’s decisions to the home they booked.</p></div></section>
 <section class="part"><h2>How it works</h2><div><p>Each friend answers from a WhatsApp link. The app blends their tastes, shows where they disagree, and lets everyone swipe the same local picks. Matches become a day plan, and the stay is split over UPI.</p></div></section><div class="shots"><figure><img src="../assets/airbnb-quiz.webp" width="472" height="948" loading="lazy" alt="Quiz screen asking for your ideal day on this trip"><figcaption>Five quick questions</figcaption></figure><figure><img src="../assets/airbnb-blend.webp" width="472" height="948" loading="lazy" alt="Group blend screen showing party, chill and explore shares"><figcaption>The group’s blend</figcaption></figure><figure><img src="../assets/airbnb-swipe.webp" width="472" height="948" loading="lazy" alt="Swipe card for a sunrise trek"><figcaption>Everyone swipes one deck</figcaption></figure><figure><img src="../assets/airbnb-plan.webp" width="472" height="948" loading="lazy" alt="Shared day plan with times and match counts"><figcaption>Matches become a plan</figcaption></figure><figure><img src="../assets/airbnb-split.webp" width="472" height="948" loading="lazy" alt="Split and pay screen listing who has paid"><figcaption>The stay, split by UPI</figcaption></figure></div><p class="soft" style="margin-top:14px">My wireframes, with sample names and amounts.</p>
 <section class="part"><h2>Four loops that feed each other</h2><div><ul class="pts">
-  <li><b>Invite.</b> One quiz brings every friend in.</li>
-  <li><b>Content.</b> Hosts seed local guides, and guests add a tip after checkout.</li>
-  <li><b>Next trip.</b> A shared trip memory suggests the next long weekend.</li>
-  <li><b>Group ready.</b> Hosts earn a badge, rank higher and add more space for groups.</li>
+  <li><b>Invite:</b> One quiz brings every friend in.</li>
+  <li><b>Content:</b> Hosts seed local guides, and guests add a tip after checkout.</li>
+  <li><b>Next trip:</b> A shared trip memory suggests the next long weekend.</li>
+  <li><b>Group ready:</b> Hosts earn a badge, rank higher and add more space for groups.</li>
 </ul></div></section>
 <section class="part"><h2>Three cheap tests, each with a way out</h2><div><ul class="pts">
-  <li><b>The quiz.</b> A no-code version with plans built by hand. If most groups get fewer than two friends to answer, rework the sharing first.</li>
-  <li><b>The swipe deck.</b> A clickable prototype with 20 friend groups. If it’s slower than a wishlist, simplify the cards.</li>
-  <li><b>Host guides.</b> A form for 50 hosts. If they skip it, offer visibility before cash.</li>
+  <li><b>The quiz:</b> A no-code version with plans built by hand. If most groups get fewer than two friends to answer, rework the sharing first.</li>
+  <li><b>The swipe deck:</b> A clickable prototype with 20 friend groups. If it’s slower than a wishlist, simplify the cards.</li>
+  <li><b>Host guides:</b> A form for 50 hosts. If they skip it, offer visibility before cash.</li>
 </ul><p>I’d start with the quiz. It’s the cheapest way to learn what groups want, and the only part that brings in new people by itself.</p></div></section>
 <section class="part"><h2>Earning, and measuring</h2><div><p>Revenue comes from optional extras: a small fee on split payments, commission on chefs, cabs and guides, and clearly labelled sponsored picks. Hosts keep what they earn today.</p><p>The North Star is group trips planned each month with three or more friends taking part. The first tests set the targets, so I haven’t assumed any.</p><p class="soft">I used AI tools to help with research. Group types come from my own notes and still need data.</p></div></section>
 </div></div>

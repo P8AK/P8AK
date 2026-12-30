@@ -90,7 +90,7 @@ export function airbnb(root) {
     root.querySelector('.group').textContent = top.length > 1 ? 'A split group' : names[top[0]];
     const best = places.map(([p, ...w]) => [p, w.reduce((s, x, i) => s + x * n[keys[i]], 0)]).sort((a, b) => b[1] - a[1]).slice(0, 3);
     root.querySelector('.picks').innerHTML = best.map(([p]) => `<li>${p}</li>`).join('');
-    root.querySelector('.demo-note').textContent = top.length > 1 ? `Evenly split between ${top.join(' and ').toLowerCase()}. The app would ask everyone to swipe to settle it.` : most === 4 ? 'Everyone agrees. Book it before someone changes their mind.' : 'Nobody had to scroll up through 200 messages to find out.';
+    root.querySelector('.demo-note').textContent = top.length > 1 ? `Evenly split between ${top.join(' and ').toLowerCase()}. The app would ask everyone to swipe to settle it.` : most === 4 ? 'Everyone agrees, so book it before someone changes their mind.' : 'Nobody had to scroll up through 200 messages to find out.';
   };
   root.addEventListener('change', (e) => { if (e.target.dataset.f) { pick[+e.target.dataset.f] = +e.target.value; draw(); } });
   draw();
@@ -106,15 +106,15 @@ export function support(root) {
   let at = 0, context = true;
   root.innerHTML = `
     <p class="demo-title">Pick a customer</p>
-    <div class="asks">${tickets.map((t, i) => `<button type="button" data-ask="${i}">“${t.q}”</button>`).join('')}</div>
+    <div class="asks">${tickets.map((t, i) => `<button type="button" class="hang" data-ask="${i}">“${t.q}”</button>`).join('')}</div>
     <ol class="flow"></ol><div class="handoff" hidden><label class="switch"><input type="checkbox" checked><span></span>Pass on the context</label><div class="seen"></div></div>
     <p class="demo-note" role="status"></p>`;
   const draw = (fresh) => {
     const t = tickets[at];
     press(root, 'ask', (i) => +i === at);
-    if (fresh) root.querySelector('.flow').innerHTML = t.steps.map(([k, v], i) => `<li style="--i:${i}"><b>${k}</b>${v}</li>`).join('');
+    if (fresh) root.querySelector('.flow').innerHTML = t.steps.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join('');
     root.querySelector('.handoff').hidden = !t.human;
-    if (t.human) root.querySelector('.seen').innerHTML = `<b>What the human agent sees</b>${context ? '<ul><li>Summary: locked out after a failed payment, lost a client</li><li>Evidence: payment log and lock time</li><li>Done so far: access restored</li><li>Why it’s here: compensation needs a decision</li></ul>' : '<ul><li>“You locked us out and we lost a client.”</li></ul>'}`;
+    if (t.human) root.querySelector('.seen').innerHTML = `<b>What the human agent sees</b>${context ? '<ul><li>Summary: locked out after a failed payment, lost a client</li><li>Evidence: payment log and lock time</li><li>Done so far: access restored</li><li>Why it’s here: compensation needs a decision</li></ul>' : '<ul><li class="hang">“You locked us out and we lost a client.”</li></ul>'}`;
     root.querySelector('.demo-note').textContent = !t.human ? t.end : context ? 'The agent starts at the decision, not at the beginning.' : '“Sorry about that. Could you explain what happened?” The customer starts again.';
   };
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (b) { at = +b.dataset.ask; draw(true); } });
@@ -142,7 +142,7 @@ export function vitafit(root) {
     root.querySelector('[data-a]').textContent = missed ? 'Streak back to 0' : 'Streak intact';
     root.querySelector('[data-b]').textContent = missed < 2 ? 'Weekly streak safe' : 'Restart with one workout';
     root.querySelector('output').textContent = `${total} of ${GOAL} workouts`;
-    root.querySelector('.meter i').style.width = (total / GOAL) * 100 + '%';
+    root.querySelector('.meter i').style.setProperty('--w', (total / GOAL) * 100 + '%');
     root.querySelector('.meter').classList.toggle('over', total >= GOAL);
     root.querySelector('.demo-note').textContent = [`${n * XP} XP and the Crew’s goal is met. The Crew sees one shared total, never a ranking.`, 'One miss a week is free. Missing a day is a normal part of building a habit.', 'Past the free miss, so the app offers one small way back in. You keep all your XP.', 'Past the free miss, so the app offers one small way back in. You keep all your XP.', 'A quiet week. Your history is still here, and so is your Crew.'][missed];
   };
@@ -166,7 +166,7 @@ export function learning(root) {
     const sum = w[0] + w[1] + w[2], share = w.map((x) => (sum ? x / sum : 0));
     const score = lessons.map(([, ...v]) => v.reduce((s, x, i) => s + x * share[i], 0));
     const order = score.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map((x) => x[1]);
-    $$(root, '[data-l]').forEach((el, i) => { el.style.setProperty('--at', order.indexOf(i)); el.classList.toggle('first', order[0] === i); el.querySelector('i b').style.width = score[i] * 100 + '%'; el.querySelector('output').textContent = score[i].toFixed(2); });
+    $$(root, '[data-l]').forEach((el, i) => { el.style.setProperty('--at', order.indexOf(i)); el.classList.toggle('first', order[0] === i); el.querySelector('i b').style.setProperty('--w', score[i] * 100 + '%'); el.querySelector('output').textContent = score[i].toFixed(2); });
     $$(root, '[data-w]').forEach((el, i) => { el.value = w[i]; el.parentElement.querySelector('output').textContent = Math.round(share[i] * 100) + '%'; });
     press(root, 'p', (k) => presets[k].every((x, i) => x === w[i]));
     const [, , finish, fit] = lessons[order[0]];

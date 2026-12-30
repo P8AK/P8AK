@@ -1,4 +1,4 @@
-import { startDemos } from './demos.js';
+import { squash, startDemos } from './demos.js';
 
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +12,7 @@ const label = () => { toggle.setAttribute('aria-pressed', isNight()); };
 toggle.addEventListener('click', () => {
   root.dataset.theme = isNight() ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch { /* private mode */ }
-  label(); town?.setNight(isNight());
+  label(); squash(toggle.firstElementChild, 32, 34, isNight()); town?.setNight(isNight());
 });
 label();
 
@@ -49,10 +49,11 @@ if (stops.length) openStop(stops[0]);
 /* ---------- copy email ---------- */
 const copy = byId('copy-email');
 if (copy && navigator.clipboard) {
-  const text = copy.textContent;
+  const text = copy.textContent, said = byId('copied');
   copy.hidden = false;
+  copy.style.minWidth = `${copy.offsetWidth}px`; // the label changes, the button doesn’t
   copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(copy.dataset.email); copy.textContent = 'Copied'; } catch { copy.textContent = copy.dataset.email; }
+    try { await navigator.clipboard.writeText(copy.dataset.email); copy.textContent = 'Copied'; said.textContent = ''; } catch { said.textContent = `Your browser blocked the copy. The address is ${copy.dataset.email}`; }
     setTimeout(() => { copy.textContent = text; }, 2500);
   });
 }
@@ -82,11 +83,14 @@ if (stage) {
   import('./town.js')
     .then(({ startTown }) => {
       town = startTown(stage, { night: isNight(), onVisit, calm, visited });
-      stage.classList.add('ready');
+      stage.classList.add('ready'); setTimeout(() => stage.classList.add('shown'), 800);
       byId('overview').addEventListener('click', () => { town.reset(); stage.focus({ preventScroll: true }); });
       byId('next').addEventListener('click', town.next);
       byId('back').addEventListener('click', town.back);
       if (early) startTour();
     })
-    .catch(() => stage.classList.add('failed')); // no WebGL: the still picture stays
+    .catch(() => { // no WebGL: the still picture stays, and the note says so
+      stage.classList.add('failed'); stage.removeAttribute('tabindex');
+      document.querySelector('.tip').textContent = 'The 3D town couldn’t load here, so this is a picture of it. Every project is listed below.';
+    });
 }

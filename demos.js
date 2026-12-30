@@ -29,14 +29,14 @@ function evenly(root) {
     const total = items.reduce((s, x) => s + x[1], 0);
     $$(root, '.face').forEach((b) => b.setAttribute('aria-pressed', had[b.dataset.i].has(+b.dataset.k)));
     $$(root, '.shares li').forEach((li, k) => {
-      li.querySelector('i b').style.width = (share[k] / total) * 100 + '%';
+      li.querySelector('i b').style.setProperty('--w', (share[k] / total) * 100 + '%');
       li.querySelector('output').textContent = rupees(share[k]);
       const pay = li.querySelector('[data-pay]');
       if (pay) { const done = paid.has(k) || !share[k]; pay.textContent = done ? 'Square' : 'Pay'; pay.disabled = done; li.classList.toggle('square', done); }
     });
     const left = [1, 2].filter((k) => !paid.has(k) && share[k]);
     root.classList.toggle('all-square', !left.length);
-    note.textContent = left.length ? left.map((k) => `${people[k][0]} sees only “You owe Aarav ${rupees(share[k])}”.`).join(' ') : 'All square. Nobody had to ask.';
+    note.textContent = left.length ? left.map((k) => `${people[k][0]} sees only “You owe Aarav ${rupees(share[k])}”.`).join(' ') : 'Everyone is square, and nobody had to ask.';
   }
   const reset = () => { had = items.map((x) => new Set(x[2])); paid = new Set(); draw(); };
   root.addEventListener('click', (e) => {
@@ -74,7 +74,7 @@ function zepto(root) {
     <div class="shelf">${shelf.map((id) => `<button type="button" class="good" data-add="${id}">${pic(id)}<b>${goods[id][0]}</b><small>${rupees(goods[id][1])}</small></button>`).join('')}</div>
     <div class="suggest" aria-live="polite"></div>
     <div class="basket"><ul></ul></div>
-    <div class="meter"><i></i><u style="left:${(AOV / TOP) * 100}%"><span>₹372 today</span></u></div>
+    <div class="meter"><span class="fill"><i></i></span><u style="left:${(AOV / TOP) * 100}%"><span>₹372 today</span></u></div>
     <p class="demo-note" role="status"></p><button type="button" class="link" data-reset>Empty the basket</button>`;
   const suggest = root.querySelector('.suggest');
   function draw() {
@@ -82,7 +82,7 @@ function zepto(root) {
     root.querySelector('.basket ul').innerHTML = basket.length ? basket.map((id, i) => `<li><button type="button" data-drop="${i}" aria-label="Remove ${goods[id][0]}">${pic(id)}</button></li>`).join('') : '<li class="empty">Nothing here yet</li>';
     const ideas = smart ? [...new Set(basket.slice().reverse().flatMap((id) => goesWith[id] || []))].filter((id) => !basket.includes(id)).slice(0, 2) : [];
     suggest.innerHTML = ideas.length ? `<span>Goes well with that</span>${ideas.map((id) => `<button type="button" class="chip" data-add="${id}">+ ${goods[id][0]} ${rupees(goods[id][1])}</button>`).join('')}` : `<span class="quiet">${!smart ? 'Suggestions are off, so it’s one item and straight to checkout.' : last ? 'Nothing more to suggest.' : 'Suggestions appear here as you add things.'}</span>`;
-    root.querySelector('.meter i').style.width = Math.min(100, (total / TOP) * 100) + '%';
+    root.querySelector('.meter i').style.setProperty('--w', Math.min(100, (total / TOP) * 100) + '%');
     root.querySelector('.meter').classList.toggle('over', total >= AOV);
     root.querySelector('.demo-note').textContent = !basket.length ? 'Can you beat the average order in our case?' : total >= AOV ? `${rupees(total)}. That’s ${total > AOV ? 'past' : 'level with'} the average, without a single search.` : `${rupees(total)} so far, ${rupees(AOV - total)} to go.`;
   }
@@ -108,14 +108,14 @@ function uber(root) {
     <svg class="street" viewBox="0 0 640 330" role="group" aria-label="A street with a metro gate, a tea stall and a bank">
       <rect width="640" height="330" fill="#bfe8ff"/><circle cx="560" cy="52" r="26" fill="#fff3b8"/>
       <path d="M0 96h60V58h70v38h50V74h70v22h130V48h60v48h70V70h60v26h70v124H0z" fill="#93cdee"/>
-      <path d="M0 210h640v120H0z" fill="#4b5a70"/><path d="M0 204h640v18H0z" fill="#e9edf2"/>
+      <path d="M0 210h640v120H0z" fill="#4e5d70"/><path d="M0 204h640v18H0z" fill="#eef0f1"/>
       <path d="M10 290h60M110 290h60M210 290h60M310 290h60M410 290h60M510 290h60M610 290h30" stroke="#fff" stroke-width="5" opacity=".7"/>
       <g><path d="M40 112h104v92H40z" fill="#2f6fde"/><path d="M58 142h68v62H58z" fill="#17375e"/><path d="M40 112h104v20H40z" fill="#1c4aa3"/><circle cx="92" cy="122" r="7" fill="#fff"/></g>
-      <g><path d="M262 132h112v72H262z" fill="#fff4df"/><path d="M252 112h132l10 32H242z" fill="#ff5c39"/><path d="M280 112h26l-3 32h-31zM332 112h26l9 32h-31z" fill="#fff"/><path d="M254 172h128v12H254z" fill="#a9683a"/><path d="M292 156h18l-3 16h-12zM322 156h18l-3 16h-12z" fill="#c0c7cf"/></g>
-      <g><path d="M486 104h108v100H486z" fill="#e8eef7"/><path d="M476 104l64-34 64 34z" fill="#b9c6d9"/><path d="M500 116h12v76h-12zM534 116h12v76h-12zM568 116h12v76h-12z" fill="#fff"/><path d="M480 192h120v12H480z" fill="#b9c6d9"/></g>
+      <g><path d="M262 132h112v72H262z" fill="#fff4df"/><path d="M252 112h132l10 32H242z" fill="#ff5c39"/><path d="M280 112h26l-3 32h-31zM332 112h26l9 32h-31z" fill="#fff"/><path d="M254 172h128v12H254z" fill="#a9683a"/><path d="M292 156h18l-3 16h-12zM322 156h18l-3 16h-12z" fill="#d9dce0"/></g>
+      <g><path d="M486 104h108v100H486z" fill="#eef0f1"/><path d="M476 104l64-34 64 34z" fill="#bcc4cf"/><path d="M500 116h12v76h-12zM534 116h12v76h-12zM568 116h12v76h-12z" fill="#fff"/><path d="M480 192h120v12H480z" fill="#bcc4cf"/></g>
       ${spots.map((s, i) => `<g class="halo" data-h="${i}"><ellipse cx="${s.x}" cy="214" rx="38" ry="8" fill="#ffd43b"/></g>`).join('')}
       <g class="car"><ellipse cx="0" cy="34" rx="54" ry="6" fill="#10243e" opacity=".4"/><path d="M-50 12c2-8 8-10 16-11l14-18h34l17 18c12 1 19 4 19 14v14h-100z" fill="#fff"/><path d="M-26 0l9-12h14v12zM2-12h11l11 12H2z" fill="#17375e"/><circle cx="-28" cy="29" r="9" fill="#10243e"/><circle cx="28" cy="29" r="9" fill="#10243e"/></g>
-      <g class="pin" tabindex="0" role="slider" aria-label="Pickup point" aria-valuemin="20" aria-valuemax="620"><path d="M0 0c-24-32-34-48-34-66a34 34 0 0 1 68 0c0 18-10 34-34 66z" fill="#ff5c39" stroke="#fff" stroke-width="4"/><circle cy="-66" r="12" fill="#fff"/></g>
+      <g class="pin" tabindex="0" role="slider" aria-label="Pickup point" aria-valuemin="20" aria-valuemax="620"><g class="tilt"><path d="M0 0c-24-32-34-48-34-66a34 34 0 0 1 68 0c0 18-10 34-34 66z" fill="#ff5c39" stroke="#fff" stroke-width="4"/><circle cy="-66" r="12" fill="#fff"/></g></g>
     </svg>
     <div class="spots">${spots.map((s, i) => `<button type="button" class="chip" data-s="${i}">${s.name}</button>`).join('')}</div>
     <p class="demo-note" role="status"></p>`;
@@ -142,8 +142,18 @@ function uber(root) {
     raf = requestAnimationFrame(run);
   }
   const at = (e) => { const b = svg.getBoundingClientRect(); return Math.max(20, Math.min(620, ((e.clientX - b.left) / b.width) * 640)); };
-  let drag = false;
-  pin.addEventListener('pointerdown', (e) => { drag = true; pin.setPointerCapture(e.pointerId); });
+  // The faster the pin is pulled, the further its head swings behind the tip
+  const tilt = pin.querySelector('.tilt');
+  let drag = false, lean = 0, speed = 0, last = 0, swing = 0, px = x;
+  const sway = (now) => {
+    const dt = Math.max(.004, Math.min(.032, (now - last) / 1000)); last = now;
+    const pull = drag ? Math.max(-28, Math.min(28, -(x - px) / dt * .03)) : 0; px = x;
+    speed = (speed + (pull - lean) * 160 * dt) * Math.exp(-13 * dt); lean += speed * dt;
+    tilt.setAttribute('transform', `rotate(${lean.toFixed(2)})`);
+    if (drag || Math.abs(lean) > .1 || Math.abs(speed) > 1) swing = requestAnimationFrame(sway);
+    else { swing = 0; tilt.setAttribute('transform', 'rotate(0)'); }
+  };
+  pin.addEventListener('pointerdown', (e) => { drag = true; px = x; pin.setPointerCapture(e.pointerId); if (!calm && !swing) { last = performance.now(); swing = requestAnimationFrame(sway); } });
   pin.addEventListener('pointermove', (e) => { if (drag) { x = at(e); place(); } });
   const drop = () => { if (drag) { drag = false; settle(); } };
   pin.addEventListener('pointerup', drop); pin.addEventListener('pointercancel', drop);
@@ -163,7 +173,7 @@ function nykaa(root) {
   // [name, price, category, gift-ready, shape, colours]
   const goods = [['Rose mist', 450, 'Skincare', 0, 'bottle', '#ff7fab', '#a92c5c'], ['Lip duo', 899, 'Makeup', 1, 'stick', '#c2255c', '#10243e'], ['Night cream', 1250, 'Skincare', 0, 'jar', '#7aa7ff', '#1c4aa3'], ['Festive set', 1499, 'Makeup', 1, 'set', '#ff5c39', '#c8452d'],
     ['Oud perfume', 2400, 'Fragrance', 1, 'bottle', '#c98f52', '#6f3f22'], ['Glow set', 1399, 'Skincare', 1, 'set', '#57b947', '#2f8f4e'], ['Body mist', 699, 'Fragrance', 0, 'bottle', '#48b6c4', '#17636d'], ['Matte lipstick', 550, 'Makeup', 0, 'stick', '#e8590c', '#7a3b22'],
-    ['Perfume minis', 1450, 'Fragrance', 1, 'set', '#6b35c9', '#4a1f96'], ['Clay mask', 780, 'Skincare', 0, 'jar', '#b9824f', '#7a4a2a'], ['Eye palette', 1850, 'Makeup', 1, 'jar', '#d6336c', '#10243e'], ['Face serum', 1990, 'Skincare', 0, 'bottle', '#ffd43b', '#b88a00']];
+    ['Scent minis', 1450, 'Fragrance', 1, 'set', '#6b35c9', '#4a1f96'], ['Clay mask', 780, 'Skincare', 0, 'jar', '#b9824f', '#7a4a2a'], ['Eye palette', 1850, 'Makeup', 1, 'jar', '#d6336c', '#10243e'], ['Face serum', 1990, 'Skincare', 0, 'bottle', '#ffd43b', '#b88a00']];
   let budget = 3000, cat = 'All', gift = false;
   root.innerHTML = `
     <p class="demo-title">Find a Rakshabandhan gift</p>
@@ -178,7 +188,7 @@ function nykaa(root) {
     $$(root, '.prod').forEach((el, i) => { const [, p, c, g] = goods[i], ok = p <= budget && (cat === 'All' || c === cat) && (!gift || g); n += ok; el.classList.toggle('out', !ok); });
     $$(root, '[data-c]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === cat));
     root.querySelector('output').textContent = rupees(budget);
-    root.querySelector('.demo-note').textContent = n > 6 ? `${n} things to weigh up. Where would you even start?` : n > 3 ? `${n} left. Getting easier.` : n ? `${n === 1 ? 'Just one' : n} left. Now you can choose with confidence.` : 'Nothing fits. A good guide would loosen one filter for you.';
+    root.querySelector('.demo-note').textContent = n > 6 ? `${n} things to weigh up. Where would you even start?` : n > 3 ? `${n} left, so it’s getting easier.` : n ? `${n === 1 ? 'Just one' : n} left. Now you can choose with confidence.` : 'Nothing fits this budget and these filters. A good guide would loosen one filter for you.';
   };
   root.querySelector('[type=range]').addEventListener('input', (e) => { budget = +e.target.value; draw(); });
   root.querySelector('[type=checkbox]').addEventListener('change', (e) => { gift = e.target.checked; draw(); });
@@ -201,7 +211,7 @@ function rice(root) {
     const max = Math.max(27, ...rows.map(score));
     $$(root, '[data-r]').forEach((el, i) => {
       el.style.setProperty('--at', order.indexOf(i)); el.setAttribute('aria-pressed', i === pick);
-      el.querySelector('i b').style.width = (score(rows[i]) / max) * 100 + '%'; el.querySelector('output').textContent = score(rows[i]).toFixed(1);
+      el.querySelector('i b').style.setProperty('--w', (score(rows[i]) / max) * 100 + '%'); el.querySelector('output').textContent = score(rows[i]).toFixed(1);
     });
     root.querySelector('.dials .demo-title').textContent = rows[pick][0];
     $$(root, '[data-d]').forEach((el, i) => { el.value = rows[pick][i + 1]; el.parentElement.querySelector('output').textContent = dials[i][4](rows[pick][i + 1]); });
@@ -215,6 +225,49 @@ function rice(root) {
 }
 
 const DEMOS = { evenly, zepto, uber, nykaa, rice, ...cases };
+/* ---------- small touches shared by every demo ---------- */
+const ease = (p) => 1 - (1 - Math.max(0, Math.min(1, p))) ** 3;
+// Two edges on different clocks: the front leaves first, the back catches up
+const edges = (from, to, k = 12) => Array.from({ length: k + 1 }, (_, i) => {
+  const front = ease(i / k / .8), back = ease((i / k - .18) / .82), right = to.r >= from.r;
+  return { l: from.l + (to.l - from.l) * (right ? back : front), r: from.r + (to.r - from.r) * (right ? front : back) };
+});
+
+function glide(group) {
+  const mark = document.createElement('i');
+  group.classList.add('glide'); group.prepend(mark);
+  let was = null;
+  const move = (slide) => {
+    const chip = group.querySelector('[aria-pressed=true]');
+    mark.style.opacity = chip ? 1 : 0;
+    if (!chip) { was = null; return; }
+    const w = group.offsetWidth, h = group.offsetHeight;
+    const at = { l: chip.offsetLeft, r: chip.offsetLeft + chip.offsetWidth, t: chip.offsetTop, b: chip.offsetTop + chip.offsetHeight };
+    const clip = ({ l, r }) => `inset(${at.t}px ${w - r}px ${h - at.b}px ${l}px round 12px)`;
+    mark.style.clipPath = clip(at);
+    if (slide && !calm && was && was.t === at.t && was.l !== at.l) mark.animate(edges(was, at).map((e) => ({ clipPath: clip(e) })), { duration: 340 });
+    was = at;
+  };
+  new MutationObserver(() => move(true)).observe(group, { attributes: true, attributeFilter: ['aria-pressed'], subtree: true });
+  new ResizeObserver(() => move(false)).observe(group);
+}
+
+// The knob of a switch stretches while it slides and lands round
+export function squash(el, size, travel, on, pseudo) {
+  if (calm) return;
+  const a = { l: 0, r: size }, b = { l: travel, r: travel + size };
+  const frames = (on ? edges(a, b) : edges(b, a)).map(({ l, r }) => {
+    const s = (r - l) / size;
+    return { transform: `translateX(${(l + r - size) / 2}px) scale(${s}, ${1 - (s - 1) * .3})` };
+  });
+  el.animate(frames, pseudo ? { duration: 340, pseudoElement: pseudo } : { duration: 340 });
+}
+
 export function startDemos() {
   $$(document, '[data-demo]').forEach((el) => { el.classList.add('demo', 'demo-' + el.dataset.demo); DEMOS[el.dataset.demo](el); });
+  $$(document, '.demo .chips:not(.themes), .demo .spots').forEach(glide);
+  document.addEventListener('change', (e) => { if (e.target.matches('.switch input')) squash(e.target.nextElementSibling, 22, 20, e.target.checked, '::after'); });
+  // Notes that open with a quote mark hang it outside the text
+  const hang = (el) => el.classList.toggle('hang', el.textContent.trim().startsWith('“'));
+  $$(document, '.demo-note, .demo blockquote').forEach((el) => { hang(el); new MutationObserver(() => hang(el)).observe(el, { childList: true }); });
 }
