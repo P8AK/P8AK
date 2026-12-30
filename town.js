@@ -615,8 +615,9 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     renderer.render(scene, camera);
     renderer.shadowMap.autoUpdate = false; // buildings never move
   }
+  let resting = false; // closed on a phone, so nothing needs drawing
   const update = () => {
-    const on = visible && !document.hidden;
+    const on = visible && !resting && !document.hidden;
     if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
     running = on;
   };
@@ -626,6 +627,7 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
 
   return {
     setNight(on) { wantDark = on ? 1 : 0; },
+    rest(on) { resting = on; update(); },
     next: () => hop(1),
     back: () => hop(-1),
     reset() { playing = steering = false; trip = null; route = []; orbit = 0; marker.visible = false; stage.classList.remove('playing'); show(null); },
