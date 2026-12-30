@@ -30,16 +30,17 @@ PLACES.forEach((p, i) => { p.angle = Math.PI + ((i - 8) * TAU) / PLACES.length; 
 
 /* ---------- static geometry, merged into two meshes ---------- */
 
+let lights = 0;
 class Builder {
   constructor() { this.parts = { solid: [], glow: [] }; this.base = new THREE.Matrix4(); }
-  add(geometry, color, x, y, z, { ry = 0, rx = 0, rz = 0, sx = 1, sy = 1, sz = 1, kind = 'solid' } = {}) {
+  add(geometry, color, x, y, z, { ry = 0, rx = 0, rz = 0, sx = 1, sy = 1, sz = 1, kind = 'solid', steady = false } = {}) {
     const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
     const local = new THREE.Matrix4().compose(
       new THREE.Vector3(x, y, z),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)),
       new THREE.Vector3(sx, sy, sz));
     g.applyMatrix4(local.premultiply(this.base));
-    this.parts[kind].push({ g, c: new THREE.Color(color) });
+    this.parts[kind].push({ g, c: new THREE.Color(color), s: steady ? -1 : (lights = (lights + .618034) % 1) });
     return this;
   }
   box(w, h, d, color, x, y, z, o) { return this.add(new THREE.BoxGeometry(w, h, d), color, x, y + h / 2, z, o); }
@@ -49,16 +50,19 @@ class Builder {
     const list = this.parts[kind];
     const count = list.reduce((n, p) => n + p.g.attributes.position.count, 0);
     const position = new Float32Array(count * 3), color = new Float32Array(count * 3);
+    const seed = new Float32Array(count); // when each light blinks
     let at = 0;
-    for (const { g, c } of list) {
+    for (const { g, c, s } of list) {
       const src = g.attributes.position;
       position.set(src.array, at * 3);
       for (let i = 0; i < src.count; i++) c.toArray(color, (at + i) * 3);
+      seed.fill(s, at, at + src.count);
       at += src.count;
     }
     const out = new THREE.BufferGeometry();
     out.setAttribute('position', new THREE.BufferAttribute(position, 3));
     out.setAttribute('color', new THREE.BufferAttribute(color, 3));
+    if (kind === 'glow') out.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
     out.computeVertexNormals();
     return new THREE.Mesh(out, material);
   }
@@ -263,7 +267,7 @@ function makeScooter() {
   // Rider
   b.box(.5, .75, .36, '#ff5c39', 0, 1.25, -.25).ball(.27, '#b87748', 0, 2.24, -.2).add(new THREE.SphereGeometry(.35, 10, 6, 0, TAU, 0, Math.PI * .55), '#ffffff', 0, 2.3, -.22);
   for (const s of [-1, 1]) b.box(.15, .15, .8, '#ff5c39', s * .33, 1.6, .15, { rx: .2 }).box(.2, .2, .75, '#17375e', s * .17, 1.12, .05).box(.18, .55, .2, '#17375e', s * .17, .62, .4);
-  b.ball(.13, '#fff6cf', 0, 1.2, .9, { kind: 'glow' });
+  b.ball(.13, '#fff6cf', 0, 1.2, .9, { kind: 'glow', steady: true });
   return b;
 }
 
@@ -271,7 +275,7 @@ function makeCar() {
   const b = new Builder();
   b.box(1.3, .5, 2.7, '#ffffff', 0, .3, 0).box(1.14, .5, 1.4, '#9ed8e6', 0, .8, -.1).box(1.16, .1, 1.3, '#ffffff', 0, 1.28, -.1).box(1.32, .14, 2.72, '#10243e', 0, .42, 0);
   for (const s of [-1, 1]) for (const z of [.85, -.85]) b.add(new THREE.CylinderGeometry(.3, .3, .2, 10), '#10243e', s * .62, .3, z, { rz: Math.PI / 2 });
-  for (const s of [-1, 1]) b.box(.26, .16, .06, '#fff6cf', s * .4, .52, 1.36, { kind: 'glow' });
+  for (const s of [-1, 1]) b.box(.26, .16, .06, '#fff6cf', s * .4, .52, 1.36, { kind: 'glow', steady: true });
   return b;
 }
 
@@ -284,6 +288,9 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   stage.prepend(renderer.domElement);
+  // A phone can take the graphics away while the page is in the background: show the picture until they're back
+  renderer.domElement.addEventListener('webglcontextlost', () => stage.classList.remove('ready'));
+  renderer.domElement.addEventListener('webglcontextrestored', () => { renderer.shadowMap.needsUpdate = true; stage.classList.add('ready'); });
   renderer.domElement.setAttribute('aria-hidden', 'true');
 
   const scene = new THREE.Scene();
@@ -299,6 +306,16 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
 
   const solidMat = toy();
   const glowMat = new THREE.MeshLambertMaterial({ vertexColors: true, emissive: '#ffcf6b', emissiveIntensity: 0 });
+  // Each light goes off for a second or two, then back on, at its own pace
+  const blink = { time: { value: 0 }, night: { value: 0 } };
+  if (!calm) glowMat.onBeforeCompile = (s) => {
+    s.uniforms.uTime = blink.time; s.uniforms.uNight = blink.night;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float seed; uniform float uTime; varying float vLit;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLit = seed < 0. ? 1. : smoothstep(-.4, -.15, sin(uTime * (1. + fract(seed * 7.3) * 1.1) + seed * 40.));');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNight; varying float vLit;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(mix(.74, .4, uNight), 1., vLit);')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= vLit;');
+  };
   const assemble = (b, shadows) => {
     const group = new THREE.Group();
     const solid = b.mesh('solid', solidMat);
@@ -325,6 +342,31 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   const car = assemble(makeCar(), false);
   car.add(blob(.9, 1.6));
   scene.add(scooter, car);
+
+  // Smoke: a few puffs, used again and again, that grow, rise and shrink away behind the scooter
+  const PUFFS = 16, puffs = Array.from({ length: PUFFS }, () => ({ age: 9, x: 0, z: 0, dx: 0, dz: 0, size: 1 }));
+  const smoke = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: '#dfe6ee', transparent: true, opacity: .8 }), PUFFS);
+  smoke.frustumCulled = false; smoke.visible = !calm;
+  scene.add(smoke);
+  const puffAt = new THREE.Matrix4(), LIFE = 1.7;
+  let nextPuff = 0, sinceLast = 0, wasX = 0, wasZ = 0;
+  function puff(dt) {
+    const moved = Math.hypot(me.x - wasX, me.z - wasZ), size = scooter.scale.x;
+    wasX = me.x; wasZ = me.z; sinceLast += dt;
+    if (moved > dt * .8 && moved < 3 && sinceLast > .11) {
+      sinceLast = 0;
+      const bx = -Math.sin(me.heading), bz = -Math.cos(me.heading), side = (nextPuff % 3 - 1) * .12;
+      Object.assign(puffs[nextPuff], { age: 0, x: me.x + bx * 1.15 * size + bz * side, z: me.z + bz * 1.15 * size - bx * side, dx: bx * .5, dz: bz * .5, size: size * (.38 + (nextPuff % 4) * .035) });
+      nextPuff = (nextPuff + 1) % PUFFS;
+    }
+    puffs.forEach((p, i) => {
+      p.age += dt;
+      const k = Math.min(1, p.age / LIFE), s = p.size * (k < .45 ? .35 + .65 * Math.sin((k / .45) * Math.PI / 2) : Math.cos(((k - .45) / .55) * Math.PI / 2)) + .0001;
+      puffAt.makeScale(s, s, s).setPosition(p.x + p.dx * p.age, .5 * size + 1.5 * k * size, p.z + p.dz * p.age);
+      smoke.setMatrixAt(i, puffAt);
+    });
+    smoke.instanceMatrix.needsUpdate = true;
+  }
 
   // A floating pin over the pickup point
   const pinShape = new Builder();
@@ -357,7 +399,7 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   });
 
   /* driving */
-  const me = { x: 0, z: ROAD, heading: Math.PI / 2, speed: 0 };
+  const me = { x: Math.sin(.5) * (ROAD - .9), z: Math.cos(.5) * (ROAD - .9), heading: .5 + Math.PI / 2, speed: 0 };
   let route = [], trip = null, playing = false, here = null, steering = false;
   const keys = new Set();
   const seen = new Set(visited.filter((id) => PLACES.some((p) => p.id === id)));
@@ -410,8 +452,8 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     stage.classList.toggle('over', !!hot);
   });
   renderer.domElement.addEventListener('pointerleave', () => { hot = null; });
-  let press = null, tapped = false;
-  stage.addEventListener('pointerdown', (e) => { if (e.target === renderer.domElement) press = { x: e.clientX, y: e.clientY, orbit, moved: false }; });
+  let press = null, tapped = false, home = false; // home: a live picture on a phone’s first screen, which only the page responds to
+  stage.addEventListener('pointerdown', (e) => { if (!home && e.target === renderer.domElement) press = { x: e.clientX, y: e.clientY, orbit, moved: false }; });
   addEventListener('pointermove', (e) => {
     if (!press) return;
     const dx = e.clientX - press.x;
@@ -425,7 +467,7 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   });
   // Acts on the click, not the release: on a phone the card would otherwise open under the finger and take the tap
   renderer.domElement.addEventListener('click', (e) => {
-    if (!tapped) return;
+    if (!tapped || home) return;
     tapped = false;
     const box = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2), camera);
@@ -446,12 +488,12 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   addEventListener('keyup', (e) => keys.delete(KEYS[e.code]));
   addEventListener('blur', () => keys.clear());
 
-  function drive(dt, t) {
+  function drive(dt) {
     if (!playing) {
       if (calm) { me.x = ROAD * .6; me.z = ROAD * .8; me.heading = 2.2; return; }
       // Tours the ring road by itself until someone takes over
-      const a = t * .16 + .5;
-      me.x = Math.sin(a) * (ROAD - .9); me.z = Math.cos(a) * (ROAD - .9); me.heading = a + Math.PI / 2;
+      const r = Math.hypot(me.x, me.z), a = Math.atan2(me.x, me.z) + dt * .19, nr = r + (ROAD - .9 - r) * ease(2, dt);
+      me.x = Math.sin(a) * nr; me.z = Math.cos(a) * nr; me.heading += wrap(a + Math.PI / 2 - me.heading) * ease(6, dt); me.speed = 0;
       return;
     }
     let want = 0;
@@ -504,13 +546,14 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     if (best !== here) show(best);
   }
 
-  let W = 0, H = 0;
+  let W = 0, H = 0, drawn = false;
   const resize = () => {
     W = stage.clientWidth; H = stage.clientHeight;
     if (!W || !H) return;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     labels.forEach((l) => { l.w = 0; });
+    if (drawn) step(0); // resizing clears the canvas, so draw again at once
   };
   new ResizeObserver(resize).observe(stage);
   resize();
@@ -528,9 +571,9 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     const out = steering ? 0 : .1, gx = playing ? me.x * (1 + out) + (steering ? Math.sin(me.heading) * 4 : 0) : 0, gz = playing ? me.z * (1 + out) + (steering ? Math.cos(me.heading) * 4 : 0) : 0;
     if (calm) { cam.zoom.set(playing ? 1 : 0); cam.turn.set(facing + orbit); cam.x.set(gx); cam.z.set(gz); }
     const k = cam.zoom.to(playing ? 1 : 0, 1.05, dt), az = cam.turn.to(facing + orbit, press?.moved ? .12 : steering ? .55 : .8, dt);
-    const d = (far > 1 ? 110 * Math.min(1.5, far) : 116) * (1 - k) + 46 * Math.min(1.15, far) * k;
+    const d = (far > 1 || home ? 110 * Math.min(1.5, far) : 116) * (1 - k) + 46 * Math.min(1.15, far) * k;
     const flat = .76 + .12 * k, up = .65 - .2 * k;
-    look.set(cam.x.to(gx, .38, dt), (1.5 + (far > 1 ? 1.5 : 0)) * (1 - k) + 2.4 * k, cam.z.to(gz, .38, dt));
+    look.set(cam.x.to(gx, .38, dt), (1.5 + (far > 1 ? 1.5 : home ? .7 : 0)) * (1 - k) + 2.4 * k, cam.z.to(gz, .38, dt));
     camera.position.set(look.x + Math.sin(az) * d * flat, look.y + d * up, look.z + Math.cos(az) * d * flat);
     camera.lookAt(look);
     // Keeps the town clear of the headline, and the place clear of its card
@@ -563,19 +606,23 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
   function light() {
     mix(sky.color, '#ffffff', '#9db4f2'); mix(sky.groundColor, '#9fc58d', '#3b4f86'); sky.intensity = 1.9 - dark * .55;
     mix(sun.color, '#fff1d6', '#9db8ff'); sun.intensity = 2.5 - dark * 1.5;
-    glowMat.emissiveIntensity = dark * .95;
+    glowMat.emissiveIntensity = (calm ? 0 : .22) + dark * (calm ? .95 : .73); blink.night.value = dark;
   }
   light();
 
   let last = 0, clock = 0, running = false, visible = true;
   // If a device can't keep up, draw fewer pixels instead of fewer frames
-  let slow = 0, frames = 0;
+  let slow = 0, frames = 0, before = null, settled = false;
   function pace(ms) {
     if (ms > 250) return;
     slow += ms;
     if (++frames < 45) return;
-    if (slow / frames > 21 && ratio > 1) { ratio = Math.max(1, ratio - .35); renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); }
+    const now = slow / frames, use = (r) => { ratio = r; renderer.setPixelRatio(r); renderer.setSize(W, H, false); };
     slow = frames = 0;
+    if (settled) return;
+    if (before && now > before.ms * .93) { settled = true; use(before.ratio); } // it didn't help, for example in low power mode
+    else if (now > 21 && ratio > 1) { before = { ms: now, ratio }; use(Math.max(1, ratio - .35)); }
+    else before = null;
   }
   // From above, anything floating on the near side would cover the town, so it shrinks away
   const airy = (a) => Math.max(.001, Math.min(1, Math.max(cam.zoom.value * 1.6 - .4, -Math.cos(a - cam.turn.value) * 4 + .6)));
@@ -588,15 +635,19 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     requestAnimationFrame(tick);
   }
   function step(dt) {
-    drive(dt, clock); visit();
+    drive(dt); visit();
     if (dark !== wantDark) { dark = calm ? wantDark : dark + Math.sign(wantDark - dark) * Math.min(Math.abs(wantDark - dark), dt * 1.6); light(); }
     const t = calm ? 0 : clock;
+    blink.time.value = t;
     scooter.position.set(me.x, 0, me.z); scooter.rotation.y = me.heading;
     if (dt > 0 && !calm) {
       lean += (Math.max(-.3, Math.min(.3, (-wrap(me.heading - lastHeading) / dt) * me.speed * .016)) - lean) * ease(7, dt);
       scooter.rotation.z = lean;
     }
     lastHeading = me.heading;
+    // From far away on a phone the scooter would be a speck, so it's drawn larger there
+    scooter.scale.setScalar(1.25 + (home || camera.aspect < 1.15 ? .85 * (1 - Math.min(1, cam.zoom.value)) : 0));
+    if (!calm) puff(dt);
     for (const [p, l] of lots) {
       l.push += ((p === hot ? 1.07 : 1) - l.size) * 190 * dt - l.push * (1 - Math.exp(-11 * dt));
       l.size += l.push * dt;
@@ -611,12 +662,13 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
     const b = t * .035 + 2.5;
     balloon.scale.setScalar(airy(b));
     balloon.position.set(Math.sin(b) * 39, 13 + Math.sin(t * .5) * .8, Math.cos(b) * 39);
-    pin.rotation.y = frameCamera(dt); placeLabels();
-    renderer.render(scene, camera);
+    pin.rotation.y = frameCamera(dt); if (!home) placeLabels();
+    renderer.render(scene, camera); drawn = true;
     renderer.shadowMap.autoUpdate = false; // buildings never move
   }
+  let resting = false; // closed on a phone, so nothing needs drawing
   const update = () => {
-    const on = visible && !document.hidden;
+    const on = visible && !resting && !document.hidden;
     if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
     running = on;
   };
@@ -626,6 +678,8 @@ export function startTown(stage, { night, onVisit, calm, visited = [] }) {
 
   return {
     setNight(on) { wantDark = on ? 1 : 0; },
+    rest(on) { resting = on; update(); },
+    home(on) { home = on; labels.forEach((l) => { l.w = 0; }); },
     next: () => hop(1),
     back: () => hop(-1),
     reset() { playing = steering = false; trip = null; route = []; orbit = 0; marker.visible = false; stage.classList.remove('playing'); show(null); },

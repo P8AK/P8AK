@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vinayak Pathak, product manager</title>
 <meta name="description" content="Product work by Vinayak Pathak: Evenly, a live bill-splitting app, plus playable cases on Zepto, Uber, Zomato, Airbnb and more.">
 <meta name="theme-color" content="#8fd6ff">
@@ -22,23 +22,24 @@
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="modulepreload" href="town.js">
-<link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="modulepreload" href="assets/vendor/three.core.min.js">
+<link rel="modulepreload" media="(min-width:621px)" href="town.js">
+<link rel="modulepreload" media="(min-width:621px)" href="assets/vendor/three.module.min.js">
+<link rel="modulepreload" media="(min-width:621px)" href="assets/vendor/three.core.min.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="top"><nav class="in" aria-label="Main">
   <a class="name" href="#main">Vinayak Pathak</a>
-  <a href="#projects">Work</a>
-  <a class="hide" href="#journey">Experience</a>
-  <a class="hide" href="vinayak-resume.pdf">Resume</a>
-  <a class="hide" href="#contact">Contact</a>
+  <div class="links"><a href="#projects">Work</a>
+  <a href="#journey">Experience</a>
+  <a href="vinayak-resume.pdf">Resume</a>
+  <a href="#contact">Contact</a></div>
   <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
 </nav></div>
 
 <main id="main">
 <section class="town-hero" aria-label="Interactive town">
+  <button type="button" class="close" id="close" hidden>Close the tour</button>
   <div class="stage" id="town" tabindex="0" role="group" aria-label="A small 3D town. Use the arrow keys to drive, or choose a place."></div>
   <div class="hello">
     <h1>Hi, I’m Vinayak. Drive around my work.</h1>
@@ -58,20 +59,20 @@
 <section class="band" id="projects"><div class="in">
   <h2>Pick a project to read or play</h2>
   <ul class="tiles">
-    <li class="tile c-evenly"><img src="assets/art/evenly.svg" width="560" height="400" alt=""><div><h3><a href="work/evenly.html">Evenly</a></h3><p>A live app that gets friends paid back without the awkward ask.</p><p class="pdf"><a href="case-studies/evenly.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Capstone presentation (PDF)<span class="vh"> for Evenly</span></a></p></div></li>
-    <li class="tile c-digest"><img src="assets/art/digest.svg" width="560" height="400" alt=""><div><h3><a href="work/feedback-digest.html">Weekly feedback digest</a></h3><p>An AI workflow I built: 40 reviews in, three problems out.</p><p class="pdf"><a href="case-studies/feedback-digest.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Write-up (PDF)<span class="vh"> for Weekly feedback digest</span></a></p></div></li>
-    <li class="tile c-skills"><img src="assets/art/skills.svg" width="560" height="400" alt=""><div><h3><a href="work/support-skills.html">AI support assistant</a></h3><p>Three Claude skills, and why not everything needs an agent.</p><p class="pdf"><a href="case-studies/support-skills.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Write-up (PDF)<span class="vh"> for AI support assistant</span></a></p></div></li>
-    <li class="tile c-pulse"><img src="assets/art/pulse.svg" width="560" height="400" alt=""><div><h3><a href="work/pulsereel.html">PulseReel</a></h3><p>Slowing risky reels without silencing anyone.</p><p class="pdf"><a href="case-studies/pulsereel.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>PRD (PDF)<span class="vh"> for PulseReel</span></a></p></div></li>
-    <li class="tile c-zepto"><img src="assets/art/zepto.svg" width="560" height="400" alt=""><div><h3><a href="work/zepto.html">Zepto</a></h3><p>Bigger baskets, with no extra friction.</p></div></li>
-    <li class="tile c-uber"><img src="assets/art/uber.svg" width="560" height="400" alt=""><div><h3><a href="work/uber.html">Uber</a></h3><p>The ride is booked, but the pickup isn’t.</p><p class="pdf"><a href="case-studies/uber.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Case study (PDF)<span class="vh"> for Uber</span></a></p></div></li>
-    <li class="tile c-nykaa"><img src="assets/art/nykaa.svg" width="560" height="400" alt=""><div><h3><a href="work/nykaa.html">Nykaa</a></h3><p>From “I need a gift” to a confident buy.</p><p class="pdf"><a href="case-studies/nykaa.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>UX case study (PDF)<span class="vh"> for Nykaa</span></a></p></div></li>
-    <li class="tile c-zomato"><img src="assets/art/zomato.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/zomato.html">Zomato</a></h3><p>Making the next order feel easier.</p><p class="pdf"><a href="case-studies/zomato.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Case study (PDF)<span class="vh"> for Zomato</span></a></p></div></li>
-    <li class="tile c-mmt"><img src="assets/art/mmt.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/makemytrip.html">MakeMyTrip</a></h3><p>Three fares, one confusing choice.</p><p class="pdf"><a href="case-studies/makemytrip.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>UX review (PDF)<span class="vh"> for MakeMyTrip</span></a></p></div></li>
-    <li class="tile c-airbnb"><img src="assets/art/airbnb.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/airbnb.html">Airbnb India</a></h3><p>A 30-second quiz that plans the group trip.</p></div></li>
-    <li class="tile c-support"><img src="assets/art/support.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/ai-operations.html">AI customer operations</a></h3><p>Support that finishes the job, or hands off well.</p><p class="pdf"><a href="case-studies/ai-operations.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Strategy (PDF)<span class="vh"> for AI customer operations</span></a></p></div></li>
-    <li class="tile c-vitafit"><img src="assets/art/vitafit.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/vitafit.html">VitaFit Circuit</a></h3><p>A fitness app where missing a day is fine.</p><p class="pdf"><a href="case-studies/vitafit-prd.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>PRD (PDF)<span class="vh"> for VitaFit Circuit</span></a><a href="case-studies/vitafit-wireframes.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>wireframes (PDF)<span class="vh"> for VitaFit Circuit</span></a></p></div></li>
-    <li class="tile c-learning"><img src="assets/art/learning.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/learning.html">Learning feed</a></h3><p>A feed that cares if you finish.</p><p class="pdf"><a href="case-studies/learning.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>PRD (PDF)<span class="vh"> for Learning feed</span></a></p></div></li>
-    <li class="tile c-blitz"><img src="assets/art/blitz.svg" width="560" height="400" alt="" loading="lazy"><div><h3><a href="work/blitz.html">BLITZ</a></h3><p>A sports drink for every day.</p></div></li>
+    <li class="tile c-evenly"><picture><source media="(max-width:620px)" srcset="assets/art/small/evenly.svg" width="400" height="400"><img src="assets/art/evenly.svg" width="560" height="400" alt=""></picture><div><h3><a href="work/evenly.html">Evenly</a></h3><p>A live app that gets friends paid back without the awkward ask.</p><p class="pdf"><a href="case-studies/evenly.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Capstone presentation (PDF)<span class="vh"> for Evenly</span></a></p></div></li>
+    <li class="tile c-digest"><picture><source media="(max-width:620px)" srcset="assets/art/small/digest.svg" width="400" height="400"><img src="assets/art/digest.svg" width="560" height="400" alt=""></picture><div><h3><a href="work/feedback-digest.html">Weekly feedback digest</a></h3><p>An AI workflow I built: 40 reviews in, three problems out.</p><p class="pdf"><a href="case-studies/feedback-digest.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Write-up (PDF)<span class="vh"> for Weekly feedback digest</span></a></p></div></li>
+    <li class="tile c-skills"><picture><source media="(max-width:620px)" srcset="assets/art/small/skills.svg" width="400" height="400"><img src="assets/art/skills.svg" width="560" height="400" alt=""></picture><div><h3><a href="work/support-skills.html">AI support assistant</a></h3><p>Three Claude skills, and why not everything needs an agent.</p><p class="pdf"><a href="case-studies/support-skills.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Write-up (PDF)<span class="vh"> for AI support assistant</span></a></p></div></li>
+    <li class="tile c-pulse"><picture><source media="(max-width:620px)" srcset="assets/art/small/pulse.svg" width="400" height="400"><img src="assets/art/pulse.svg" width="560" height="400" alt=""></picture><div><h3><a href="work/pulsereel.html">PulseReel</a></h3><p>Slowing risky reels without silencing anyone.</p><p class="pdf"><a href="case-studies/pulsereel.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>PRD (PDF)<span class="vh"> for PulseReel</span></a></p></div></li>
+    <li class="tile c-zepto"><picture><source media="(max-width:620px)" srcset="assets/art/small/zepto.svg" width="400" height="400"><img src="assets/art/zepto.svg" width="560" height="400" alt=""></picture><div><h3><a href="work/zepto.html">Zepto</a></h3><p>Bigger baskets, with no extra friction.</p></div></li>
+    <li class="tile c-uber"><picture><source media="(max-width:620px)" srcset="assets/art/small/uber.svg" width="400" height="400"><img src="assets/art/uber.svg" width="560" height="400" alt=""></picture><div><h3><a href="work/uber.html">Uber</a></h3><p>The ride is booked, but the pickup isn’t.</p><p class="pdf"><a href="case-studies/uber.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Case study (PDF)<span class="vh"> for Uber</span></a></p></div></li>
+    <li class="tile c-nykaa"><picture><source media="(max-width:620px)" srcset="assets/art/small/nykaa.svg" width="400" height="400"><img src="assets/art/nykaa.svg" width="560" height="400" alt=""></picture><div><h3><a href="work/nykaa.html">Nykaa</a></h3><p>From “I need a gift” to a confident buy.</p><p class="pdf"><a href="case-studies/nykaa.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>UX case study (PDF)<span class="vh"> for Nykaa</span></a></p></div></li>
+    <li class="tile c-zomato"><picture><source media="(max-width:620px)" srcset="assets/art/small/zomato.svg" width="400" height="400"><img src="assets/art/zomato.svg" width="560" height="400" alt="" loading="lazy"></picture><div><h3><a href="work/zomato.html">Zomato</a></h3><p>Making the next order feel easier.</p><p class="pdf"><a href="case-studies/zomato.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Case study (PDF)<span class="vh"> for Zomato</span></a></p></div></li>
+    <li class="tile c-mmt"><picture><source media="(max-width:620px)" srcset="assets/art/small/mmt.svg" width="400" height="400"><img src="assets/art/mmt.svg" width="560" height="400" alt="" loading="lazy"></picture><div><h3><a href="work/makemytrip.html">MakeMyTrip</a></h3><p>Three fares, one confusing choice.</p><p class="pdf"><a href="case-studies/makemytrip.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>UX review (PDF)<span class="vh"> for MakeMyTrip</span></a></p></div></li>
+    <li class="tile c-airbnb"><picture><source media="(max-width:620px)" srcset="assets/art/small/airbnb.svg" width="400" height="400"><img src="assets/art/airbnb.svg" width="560" height="400" alt="" loading="lazy"></picture><div><h3><a href="work/airbnb.html">Airbnb India</a></h3><p>A 30-second quiz that plans the group trip.</p></div></li>
+    <li class="tile c-support"><picture><source media="(max-width:620px)" srcset="assets/art/small/support.svg" width="400" height="400"><img src="assets/art/support.svg" width="560" height="400" alt="" loading="lazy"></picture><div><h3><a href="work/ai-operations.html">AI customer operations</a></h3><p>Support that finishes the job, or hands off well.</p><p class="pdf"><a href="case-studies/ai-operations.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>Strategy (PDF)<span class="vh"> for AI customer operations</span></a></p></div></li>
+    <li class="tile c-vitafit"><picture><source media="(max-width:620px)" srcset="assets/art/small/vitafit.svg" width="400" height="400"><img src="assets/art/vitafit.svg" width="560" height="400" alt="" loading="lazy"></picture><div><h3><a href="work/vitafit.html">VitaFit Circuit</a></h3><p>A fitness app where missing a day is fine.</p><p class="pdf"><a href="case-studies/vitafit-prd.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>PRD (PDF)<span class="vh"> for VitaFit Circuit</span></a><a href="case-studies/vitafit-wireframes.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>wireframes (PDF)<span class="vh"> for VitaFit Circuit</span></a></p></div></li>
+    <li class="tile c-learning"><picture><source media="(max-width:620px)" srcset="assets/art/small/learning.svg" width="400" height="400"><img src="assets/art/learning.svg" width="560" height="400" alt="" loading="lazy"></picture><div><h3><a href="work/learning.html">Learning feed</a></h3><p>A feed that cares if you finish.</p><p class="pdf"><a href="case-studies/learning.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg>PRD (PDF)<span class="vh"> for Learning feed</span></a></p></div></li>
+    <li class="tile c-blitz"><picture><source media="(max-width:620px)" srcset="assets/art/small/blitz.svg" width="400" height="400"><img src="assets/art/blitz.svg" width="560" height="400" alt="" loading="lazy"></picture><div><h3><a href="work/blitz.html">BLITZ</a></h3><p>A sports drink for every day.</p></div></li>
   </ul>
 </div></section>
 
@@ -83,7 +84,7 @@
   <div data-demo="evenly"></div>
 </div></section>
 
-<section class="play c-zepto" id="play-zepto"><div class="in">
+<section class="play c-zepto roomy" id="play-zepto"><div class="in">
   <div class="copy"><h2>Zepto: grow the basket without adding friction</h2>
     <p class="lede">Zepto already wins on speed, so why do baskets stay small? A survey of 67 people showed four kinds of shopper, and pointed to suggestions that arrive at the right moment.</p>
     <div class="acts"><a class="btn" href="work/zepto.html">Read the case study</a></div>
@@ -91,7 +92,7 @@
   <div data-demo="zepto"></div>
 </div></section>
 
-<section class="play c-uber" id="play-uber"><div class="in">
+<section class="play c-uber roomy" id="play-uber"><div class="in">
   <div class="copy"><h2>Uber: the ride is booked, the pickup isn’t</h2>
     <p class="lede">A precise pin can still be a bad place to meet. In my interviews, 9 of 12 people had considered or been through a cancellation at pickup, and people were already using landmarks to find each other.</p>
     <div class="acts"><a class="btn" href="work/uber.html">Read the case study</a></div>
@@ -99,7 +100,7 @@
   <div data-demo="uber"></div>
 </div></section>
 
-<section class="play c-nykaa" id="play-nykaa"><div class="in">
+<section class="play c-nykaa roomy" id="play-nykaa"><div class="in">
   <div class="copy"><h2>Nykaa: from “I need a gift” to a confident purchase</h2>
     <p class="lede">I took a real gifting brief, Rakshabandhan on a ₹1,500 budget, and mapped every step from login to payment to see where choice turned into effort.</p>
     <div class="acts"><a class="btn" href="work/nykaa.html">Read the case study</a></div>
@@ -107,7 +108,7 @@
   <div data-demo="nykaa"></div>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band roomy"><div class="in">
   <h2>How I decide what to build first</h2>
   <p class="lede soft" id="rice-intro">These are eight ideas from Evenly’s backlog with my real RICE scores. Pick one, change the numbers and watch the plan reorder itself.</p>
   <div data-demo="rice"></div>
