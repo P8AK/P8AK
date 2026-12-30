@@ -401,6 +401,7 @@ footer{background:var(--c-grass);padding:20px max(5vw,20px) 26px;font-size:15px}
 .head .art,.head .phones{order:-1}
 .head h1{font-size:clamp(32px,3vw,42px)}
 .head .lede{margin-top:14px}
+.art picture{display:contents}
 .art{border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--deep)}
 .art img{width:100%;height:auto}
 .phones{display:flex;justify-content:center;align-items:flex-start}
