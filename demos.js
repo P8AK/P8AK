@@ -233,7 +233,7 @@ const edges = (from, to, k = 12) => Array.from({ length: k + 1 }, (_, i) => {
   return { l: from.l + (to.l - from.l) * (right ? back : front), r: from.r + (to.r - from.r) * (right ? front : back) };
 });
 
-function glide(group) {
+export function glide(group) {
   const mark = document.createElement('i');
   group.classList.add('glide'); group.prepend(mark);
   let was = null;
