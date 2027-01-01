@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI support assistant case study, Vinayak Pathak</title>
 <meta name="description" content="Deciding what should be a skill, an agent or neither, then building and testing three Claude skills.">
-<meta name="theme-color" content="#8fd6ff">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<meta name="theme-color" content="#73c4f6">
+<script>document.documentElement.classList.add("js")</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI support assistant case study, Vinayak Pathak">
 <meta property="og:description" content="Deciding what should be a skill, an agent or neither, then building and testing three Claude skills.">
 <meta property="og:url" content="https://p8ak.github.io/P8AK/work/support-skills.html">
-<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share/support-skills.png">
+<meta property="og:image" content="https://p8ak.github.io/P8AK/assets/share/support-skills.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Not everything needs an AI agent">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://p8ak.github.io/P8AK/assets/share/support-skills.png">
+<meta name="twitter:image" content="https://p8ak.github.io/P8AK/assets/share/support-skills.jpg">
 <link rel="canonical" href="https://p8ak.github.io/P8AK/work/support-skills.html">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -31,12 +31,12 @@
   <a href="../index.html#journey">Experience</a>
   <a href="../vinayak-resume.pdf">Resume</a>
   <a href="../index.html#contact">Contact</a></div>
-  <button type="button" id="theme" aria-label="Night mode" aria-pressed="false"><i></i></button>
 </nav></div>
 
 <main id="main">
-<header class="band c-skills head"><div class="in"><div><h1>Not everything needs an AI agent</h1><p class="lede">A support team wanted AI in six places. I worked out which ones needed an agent, which needed a skill and which needed no AI at all. Then I built three of them.</p><ul class="docs"><li><a class="btn" href="../case-studies/support-skills.pdf">Open the PDF</a><small>Project write-up, 19 pages, 0.1 MB</small></li></ul></div><div class="art"><picture><source media="(max-width:620px)" srcset="../assets/art/wide/skills.svg"><img src="../assets/art/skills.svg" width="560" height="400" alt="A document under a magnifying glass with a green tick, beside two toolboxes"></picture></div></div></header>
+<header class="head" style="--sky:#73c4f6"><picture><source media="(max-width:620px)" srcset="../assets/scenes/skills-tall.webp"><img src="../assets/scenes/skills-wide.webp" width="2400" height="1350" alt="" fetchpriority="high"></picture><div class="in"><div><h1>Not everything needs an AI agent</h1><p class="lede">A support team wanted AI in six places. I worked out which ones needed an agent, which needed a skill and which needed no AI at all. Then I built three of them.</p><div class="row"><ul class="docs"><li><a class="btn" href="../case-studies/support-skills.pdf">Open the PDF</a><small>Project write-up, 19 pages, 0.1 MB</small></li></ul></div></div></div></header>
 <div class="band"><div class="in">
+<dl class="brief"><div><dt>Problem</dt><dd>A support team wanted AI in six places.</dd></div><div><dt>My call</dt><dd>Work out which jobs need an agent, which need a skill and which need no AI at all.</dd></div><div><dt>Outcome</dt><dd>Three tested Claude skills, which caught two missed escalations in the test tickets.</dd></div></dl>
 <div class="try" id="try" data-demo="skills"></div>
 <section class="part"><h2>Skill, agent or neither?</h2><div><p>Something is a <b>skill</b> if it’s mostly know-how. It’s an <b>agent</b> only if it has to run by itself or needs its own access to other systems. It’s <b>neither</b> if a plain rule already does the job better.</p><ul class="pts">
   <li><b>Sorting new tickets:</b> an agent, because it runs alone and changes the ticket.</li>
@@ -54,10 +54,10 @@
 <section class="part"><h2>What testing showed</h2><div><ul class="facts"><li><span class="fig">2</span><span>missed escalations found in 8 graded tickets</span></li><li><span class="fig">63%</span><span>of those tickets passed the quality rubric</span></li><li><span class="fig">3 of 3</span><span>bug reports sorted correctly</span></li></ul><p>One of the two was an outage that locked out 200 people. The customer was told to clear their cache. That’s why escalation shouldn’t wait for an AI.</p><p>One bug report was a trap. The closest changelog entry shared its keywords but described the opposite problem: emails sent twice, not never sent. The skill called it new, which was right.</p></div></section>
 <section class="part"><h2>What I left out</h2><div><p>I scoped the two agents but didn’t build them, along with the smallest access each should have. The triage agent, for example, can tag a ticket but can’t send a reply.</p><p class="soft">Built for Airtribe’s AI-First Product Management course in November 2026, with Claude helping to draft the skills and write-up. Relay, its customers and its tickets are invented. The checker above is a simplified copy for this page.</p></div></section>
 </div></div>
-<div class="band tint"><nav class="in next" aria-label="More work"><a href="pulsereel.html">Next: PulseReel, slowing risky reels</a><a href="../index.html#projects">All work</a></nav></div>
+<div class="band tint"><nav class="in next" aria-label="More work"><a href="pulsereel.html"><img src="../assets/scenes/pulse.webp" width="960" height="600" loading="lazy" alt=""><span>Next: PulseReel, slowing risky reels</span></a><div><a href="../index.html#at-skills">Back to 11:40 am on the street</a><a href="../index.html#projects">All 14 projects</a></div></nav></div>
 </main>
 
-<footer><div class="in">© 2026 Vinayak Pathak, New Delhi</div></footer>
+<footer><div class="in">© 2027 Vinayak Pathak, New Delhi</div></footer>
 <script type="module" src="../app.js"></script>
 </body>
 </html>
