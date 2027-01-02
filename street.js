@@ -146,6 +146,9 @@ export function startStreet(stage, { stops, calm = false, onPick = () => {}, onF
   /* ---------- where things are right now ---------- */
   let W = 0, H = 0, goal = 0, clock = 0, shot = null, mouse = 0, shadowAt = '';
   const pos = spring(0), px = spring(0), me = spring(-5), M = new THREE.Matrix4(), v = new THREE.Vector3();
+  // The scooter pulls up beside whoever has the problem. Scenes can set a distance for wide and narrow screens, so it doesn't hide the fix
+  const park = acts.map((a, i) => i && i < N - 1 ? (SCENES[a.id]?.park ?? [-2.9, -2.9]).map((d) => a.head.x + d) : null);
+  const parked = (p) => { const i = clamp(Math.floor(p), 0, N - 2), wide = W > 900, narrow = clamp((1.15 - W / H) / .7), home = -(wide ? 6.6 : mix(6.4, 2.6, narrow)); return p * GAP + mix(park[i]?.[wide ? 0 : 1] ?? home, park[i + 1]?.[wide ? 0 : 1] ?? home, smooth(clamp(p - i))); };
   const minutes = (p) => { const i = clamp(Math.floor(p), 0, N - 2); return mix(stops[i].min, stops[i + 1].min, clamp(p - i)); };
 
   function frame(dt) {
@@ -186,7 +189,7 @@ export function startStreet(stage, { stops, calm = false, onPick = () => {}, onF
     skyline.position.x = x * .45 - 4;
 
     /* scooter */
-    const was = me.value, target = shot ? x + (shot.me ?? -99) : x - (wide ? 6.6 : mix(6.4, 2.6, narrow));
+    const was = me.value, target = shot ? x + (shot.me ?? -99) : parked(p);
     if (shot || calm) me.set(target); else me.to(target, .5, dt);
     const speed = dt > 0 && !shot ? (me.value - was) / dt : 0, dir = shot ? 1 : Math.abs(speed) < .4 ? scooter.userData.dir || 1 : Math.sign(speed);
     scooter.userData.dir = dir;
@@ -245,7 +248,7 @@ export function startStreet(stage, { stops, calm = false, onPick = () => {}, onF
 
   resize(); update();
   return {
-    go(p, now) { goal = p; if (now) { pos.set(p); me.set(p * GAP - 6.6); } if (calm) frame(0); },
+    go(p, now) { goal = p; if (now) { pos.set(p); me.set(parked(p)); } if (calm) frame(0); },
     at: () => pos.value,
     fix(i, quiet) {
       const a = acts[i]; if (!a || a.fixed) return; a.fixed = true; a.since = 0;

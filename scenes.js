@@ -29,7 +29,7 @@ export const SCENES = {
     return { head: V(-.4, 2.7, 2.4), update: (k, t) => a.pose({ t, mood: 1, right: 2.6, outR: .3 + Math.sin(t * 5) * .25 }) };
   } },
 
-  vitafit: { make(g) {
+  vitafit: { park: [-4.2, -3.6], make(g) {
     prop(g, (b) => b.soft(3.2, .1, 1.5, '#39c2b0', 3, .02, 2.4, { r: .05 }).cyl(.09, .09, 4.1, INK, 2.1, 0, -.2).cyl(.09, .09, 4.1, INK, 5.5, 0, -.2).soft(4.6, 1.5, .22, WHITE, 3.8, 4, -.2, { r: .1 }));
     const tick = (c, mark) => (b) => { b.cyl(.44, .44, .12, c, 0, -.06, 0, { rx: Math.PI / 2 }); mark(b); };
     const yes = (b) => b.soft(.12, .26, .08, WHITE, -.12, -.16, .1, { rz: .75, r: .03 }).soft(.12, .44, .08, WHITE, .08, -.18, .1, { rz: -.65, r: .03 }), no = (b) => b.soft(.11, .5, .08, WHITE, 0, -.25, .1, { rz: .78, r: .03 }).soft(.11, .5, .08, WHITE, 0, -.25, .1, { rz: -.78, r: .03 });
@@ -46,7 +46,7 @@ export const SCENES = {
     } };
   } },
 
-  blitz: { shop: -1.9, make(g) {
+  blitz: { park: [3, -2.9], shop: -1.9, make(g) {
     prop(g, (b) => { tree(b, 6.4, -.6, 1.25, '#57b947'); tree(b, 4.6, -2, 1, '#2f8f4e'); });
     const shut = prop(g, (b) => { for (let i = 0; i < 6; i++) b.soft(4.5, .34, .12, i % 2 ? '#e2e6ec' : '#cfd5de', 0, -i * .34 - .34, 0, { r: .05 }); }, -1.9, 3.5, 0);
     const bottle = (c) => (b) => b.cyl(.17, .17, .48, c, 0, 0, 0).cyl(.08, .17, .14, c, 0, .48, 0).cyl(.08, .08, .12, WHITE, 0, .62, 0).cyl(.176, .176, .18, WHITE, 0, .15, 0);
@@ -62,7 +62,7 @@ export const SCENES = {
     } };
   } },
 
-  zepto: { shop: -3, make(g) {
+  zepto: { park: [3, -2.9], shop: -3, make(g) {
     prop(g, (b) => table(b, 3.2, 2.3, 2.4, 1.3, WHITE));
     prop(g, (b) => { b.soft(1.7, .14, 1, '#6b35c9', 0, 0, 0, { r: .05 }); for (const s of [-1, 1]) b.soft(.1, .5, 1, '#6b35c9', s * .82, 0, 0, { r: .04 }).soft(1.7, .5, .1, '#8450e0', 0, 0, s * .46, { r: .04 }); b.ring(.72, .06, '#4a1f96', 0, .45, 0, { arc: Math.PI }); }, 3.2, 1.12, 2.3);
     const milk = (b) => b.soft(.36, .66, .3, WHITE, 0, 0, 0, { r: .05 }).soft(.37, .2, .31, BLUE, 0, .2, 0, { r: .04 });
@@ -79,17 +79,17 @@ export const SCENES = {
 
   digest: { shop: -3.2, make(g) {
     const sheet = (c) => (b) => b.soft(.72, .04, .95, c, 0, 0, 0, { r: .02 }).box(.48, .02, .07, '#b9c2cf', 0, .035, -.22).box(.48, .02, .07, '#b9c2cf', 0, .035, 0).box(.3, .02, .07, '#b9c2cf', -.09, .035, .2);
-    const N = 22, sheets = Array.from({ length: N }, (_, i) => { const a = i * 2.4, r = .25 + (i % 6) * .27, s = prop(g, sheet([WHITE, WHITE, '#ffe9a6', '#ffd0c4'][i % 4]), 3.6 + Math.cos(a) * r * 1.3, .1 + Math.max(0, 1.5 - r) * (i / N) * 1.15, 2.5 + Math.sin(a) * r * .7); s.userData = { x: s.position.x, y: s.position.y, z: s.position.z, a }; return s; });
-    const boards = [POP, SUN, BLUE].map((c, i) => prop(g, (b) => b.soft(1.35, 1.75, .16, WHITE, 0, 0, 0, { r: .08 }).soft(1.35, .42, .18, c, 0, 1.33, 0, { r: .06 }).box(.95, .12, .04, '#b9c2cf', 0, .95, .09).box(.95, .12, .04, '#b9c2cf', 0, .65, .09).box(.6, .12, .04, '#b9c2cf', -.17, .35, .09), 2.1 + i * 1.5, .2, 2));
-    const p = put(g, 'aarav', 6.2, 2.6, -.35);
-    return { head: V(6.2, 2.6, 2.6), update(k, t) {
+    const N = 22, sheets = Array.from({ length: N }, (_, i) => { const a = i * 2.4, r = .25 + (i % 6) * .27, s = prop(g, sheet([WHITE, WHITE, '#ffe9a6', '#ffd0c4'][i % 4]), 3.9 + Math.cos(a) * r * 1.3, .1 + Math.max(0, 1.5 - r) * (i / N) * 1.15, 2.5 + Math.sin(a) * r * .7); s.userData = { x: s.position.x, y: s.position.y, z: s.position.z, a }; return s; });
+    const boards = [POP, SUN, BLUE].map((c, i) => prop(g, (b) => b.soft(1.35, 1.75, .16, WHITE, 0, 0, 0, { r: .08 }).soft(1.35, .42, .18, c, 0, 1.33, 0, { r: .06 }).box(.95, .12, .04, '#b9c2cf', 0, .95, .09).box(.95, .12, .04, '#b9c2cf', 0, .65, .09).box(.6, .12, .04, '#b9c2cf', -.17, .35, .09), 2.7 + i * 1.5, .2, 2));
+    const p = put(g, 'aarav', .9, 2.8, .35);
+    return { head: V(.9, 2.6, 2.8), update(k, t) {
       sheets.forEach((s, i) => { const u = s.userData, q = part(clamp(k * 1.5), i, N, .7); s.position.set(mix(u.x, -3.2, q), mix(u.y, 4.6, q) + Math.sin(q * Math.PI) * 2.2, mix(u.z, -2.2, q)); s.rotation.set(Math.sin(u.a) * .18 + q * 7, u.a, Math.cos(u.a) * .18 + q * 4); size(s, 1 - ease(q * 6 - 5)); });
       boards.forEach((b, i) => size(b, pop(k * 3.2 - 1.7 - i * .25)));
       p.pose({ t, mood: mix(-1, 1, k), left: mix(2.5, .2, ease(k * 2)), right: mix(2.5, 1.5, ease(k * 2)), outL: mix(-.35, .12, k), outR: mix(-.35, -.3, k) });
     } };
   } },
 
-  uber: { shop: .3, make(g) {
+  uber: { park: [-4.1, -2.9], shop: .3, make(g) {
     const car = prop(g, carBody(WHITE), 12, -.12, 6); car.rotation.y = Math.PI;
     const pin = prop(g, (b) => b.ball(.66, POP, 0, 1.75, 0).add(new THREE.ConeGeometry(.6, 1.45, 24), POP, 0, .72, 0, { rx: Math.PI }).ball(.27, WHITE, 0, 1.8, .5), -3.4, 0, 7);
     const spot = prop(g, (b) => b.cyl(1, 1, .04, SUN, 0, .04, 0), 1.6, 0, 3, false);
@@ -103,7 +103,7 @@ export const SCENES = {
     } };
   } },
 
-  skills: { shop: -3, make(g) {
+  skills: { park: [3, -4.6], shop: -3, make(g) {
     prop(g, (b) => { table(b, 3.3, 2.1, 3.4, 1.4, '#c98f52'); b.soft(.5, 1.1, .5, '#a9562a', 4.9, 1.1, 1.7, { r: .08 }); });
     const page = prop(g, (b) => { b.soft(1.7, 2.1, .1, WHITE, 0, 0, 0, { r: .04 }); for (let i = 0; i < 6; i++) b.box(i % 3 === 2 ? .7 : 1.2, .09, .02, '#b9c2cf', i % 3 === 2 ? -.25 : 0, 1.72 - i * .2, .06); }, 2.9, 1.12, 2.1); page.rotation.x = -.16;
     const bad = [0, 1, 2].map((i) => prop(g, (b) => b.soft(1.2 - i * .25, .16, .04, '#ff8a78', 0, 0, 0, { r: .02 }), 2.9 - i * .1, 2.78 - i * .4, 2.14 - i * -.05, false));
@@ -117,7 +117,7 @@ export const SCENES = {
     } };
   } },
 
-  zomato: { shop: -3.1, make(g) {
+  zomato: { park: [3, -4.6], shop: -3.1, make(g) {
     prop(g, (b) => { b.cyl(1.05, 1.05, .14, WHITE, 3.5, 1, 2.4, { seg: 32 }).cyl(.09, .09, 1, '#7d1515', 3.5, 0, 2.4).cyl(.5, .5, .06, '#7d1515', 3.5, 0, 2.4); });
     const bowl = (c, d) => (b) => b.cyl(.42, .24, .26, WHITE, 0, 0, 0).dome(.37, c, 0, .24, 0, { sy: .6 }).ball(.08, d, .1, .46, .1, { seg: 8 }).ball(.07, d, -.12, .44, .05, { seg: 8 });
     const cols = ['#ffc94d', '#e8703a', '#57b947', '#f4dfb8', '#c2255c', '#f0932b'], all = Array.from({ length: 12 }, (_, i) => prop(g, bowl(cols[i % 6], cols[(i + 2) % 6])));
@@ -145,7 +145,7 @@ export const SCENES = {
     } };
   } },
 
-  learning: { shop: -3.2, make(g) {
+  learning: { park: [2.9, -2.9], shop: -3.2, make(g) {
     prop(g, (b) => b.soft(5.2, .2, 1.8, '#dfe3ea', 2.5, 0, .9, { r: .08 }));
     const bar = (c, x) => prop(g, (b) => b.soft(1.25, 1, 1.1, c, 0, 0, 0, { r: .07 }), x, .2, .9), bars = [bar('#ff8a78', 1), bar(SUN, 2.5), bar(BLUE, 4)];
     const tops = [(b) => b.soft(1, .72, .2, '#d8352a', 0, 0, 0, { r: .1 }).add(new THREE.ConeGeometry(.2, .34, 3), WHITE, 0, .36, .12, { rz: -Math.PI / 2, sz: .2 }), (b) => b.ring(.3, .09, '#8a5a00', 0, .4, 0).cyl(.05, .05, .3, '#8a5a00', 0, .36, 0), (b) => b.soft(1, .2, .76, WHITE, 0, 0, 0, { r: .05 }).soft(.9, .2, .7, POP, .03, .2, 0, { ry: .15, r: .05 }).soft(.9, .2, .7, '#57b947', -.02, .4, 0, { ry: -.1, r: .05 })].map((f) => prop(g, f));
@@ -171,7 +171,7 @@ export const SCENES = {
     } };
   } },
 
-  mmt: { shop: -3.3, make(g) {
+  mmt: { park: [3.4, -2.9], shop: -3.3, make(g) {
     const plane = prop(g, (b) => { b.pill(.55, 3, WHITE, 0, 0, 0, { rz: Math.PI / 2 }).add(new THREE.ConeGeometry(.5, 1.4, 20), WHITE, -2.5, .12, 0, { rz: Math.PI / 2 }).soft(1, .12, 5, POP, 0, -.15, 0, { r: .05 }).soft(.8, 1.3, .14, POP, -2.6, .2, 0, { r: .05, rz: .35 }).soft(.6, .1, 1.9, POP, -2.7, .2, 0, { r: .04 }).soft(.5, .3, .7, INK, 1.75, .12, 0, { r: .1 }); for (let i = 0; i < 5; i++) b.ball(.11, '#9ed8e6', -1.3 + i * .55, .12, .5, { seg: 8 }); });
     const cards = [0, 1, 2].map((i) => prop(g, (b) => { b.soft(1.5, 2.5, .14, WHITE, 0, 0, 0, { r: .08 }).soft(1.5, .5, .16, BLUE, 0, 2, 0, { r: .06 }); }, 2 + i * 1.72, .5, 1.3));
     const same = cards.map((c) => prop(c, (b) => { for (let r = 0; r < 4; r++) b.box(1.1, .14, .04, '#b9c2cf', 0, .35 + r * .4, .08); }, 0, 0, 0, false));
@@ -184,7 +184,7 @@ export const SCENES = {
     } };
   } },
 
-  airbnb: { shop: -2.6, make(g) {
+  airbnb: { park: [-3.5, -3.3], shop: -2.6, make(g) {
     const who = ['priya', 'rohan', 'isha', 'kabir'], from = [[1.6, 3.2, .9], [3.4, 3.1, -2.2], [5.1, 3.2, 2.4], [6.8, 3.1, -.8]], to = [[1.2, 2.7, .5], [2.8, 3.1, .2], [5.4, 3.1, -.2], [6.9, 2.7, -.5]];
     const crew = who.map((w, i) => put(g, w, from[i][0], from[i][1], from[i][2])), ideas = [POP, '#39c2b0', '#9b6bff', '#57b947'].map((c) => prop(g, (b) => b.ball(.34, c, 0, 0, 0).ball(.1, WHITE, -.3, -.45, 0, { seg: 8 }).ball(.06, WHITE, -.4, -.68, 0, { seg: 8 })));
     const star = prop(g, (b) => { for (let i = 0; i < 5; i++) b.add(new THREE.ConeGeometry(.26, .62, 4), SUN, Math.sin(i * TAU / 5) * .4, Math.cos(i * TAU / 5) * .4, 0, { rz: -i * TAU / 5, sz: .6, kind: 'glow', on: true }); b.ball(.38, SUN, 0, 0, 0, { sz: .55, kind: 'glow', on: true }); });
@@ -197,7 +197,7 @@ export const SCENES = {
     } };
   } },
 
-  pulse: { shop: -2.9, make(g) {
+  pulse: { park: [-4.8, -4.8], shop: -2.9, make(g) {
     const ring = (c) => toy((b) => b.ring(1, .05, c, 0, 0, 0, { seg: 48 }), false), hot = [0, 1, 2, 3].map(() => { const r = ring('#ff4a3a'); g.add(r); return r; }), cool = [0, 1].map(() => { const r = ring(SUN); g.add(r); return r; });
     const phone = prop(g, (b) => b.soft(1.9, 3.3, .22, INK, 0, 0, 0, { r: .18 }).soft(1.6, 2.8, .24, '#ff7fab', 0, .25, 0, { r: .08, kind: 'glow', on: true }).add(new THREE.ConeGeometry(.42, .7, 3), WHITE, 0, 1.75, .16, { rz: -Math.PI / 2, sz: .2 }), 2, .1, 1.2);
     const tag = prop(g, (b) => { b.soft(2.1, .66, .2, SUN, 0, 0, 0, { r: .09 }); b.box(.12, .26, .04, INK, -.72, .26, .11).box(.12, .09, .04, INK, -.72, .12, .11).box(1.15, .12, .04, INK, .14, .26, .11); }, 2, 2.3, 1.45);
